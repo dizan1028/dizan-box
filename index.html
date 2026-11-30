@@ -1,1264 +1,2381 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>12월 한정! 우리 커플 맞춤 일본 여행지 테스트</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Noto Sans KR & Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Noto Sans KR"', 'Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        sakura: {
-                            50: '#FFF1F2',
-                            100: '#FFE4E6',
-                            200: '#FECDD3',
-                            400: '#FB7185',
-                            500: '#F43F5E',
-                            600: '#E11D48',
-                        },
-                        washi: '#FAF8F5',
-                        ink: '#1E293B',
-                    },
-                    keyframes: {
-                        fadeInUp: {
-                            '0%': { opacity: '0', transform: 'translateY(16px)' },
-                            '100%': { opacity: '1', transform: 'translateY(0)' },
-                        },
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0px)' },
-                            '50%': { transform: 'translateY(-6px)' },
-                        },
-                        pulseSoft: {
-                            '0%, 100%': { opacity: '1' },
-                            '50%': { opacity: '0.5' },
-                        }
-                    },
-                    animation: {
-                        'fade-in-up': 'fadeInUp 0.45s ease-out forwards',
-                        'float': 'float 3s ease-in-out infinite',
-                        'pulse-soft': 'pulseSoft 1.8s ease-in-out infinite',
-                    }
-                }
-            }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>일본 규슈 & 간사이 여행 인포그래픽 가이드</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans KR & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans KR"', 'Inter', 'sans-serif'],
+          },
         }
-    </script>
+      }
+    }
+  </script>
+  <style>
+    /* 인포그래픽 지도 폴리곤 인터랙션 */
+    .pref-group {
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .pref-group:hover {
+      transform: translateY(-4px) scale(1.02);
+      filter: drop-shadow(0 10px 16px rgba(15, 23, 42, 0.16));
+    }
+    .pref-group.dimmed {
+      opacity: 0.32;
+      filter: grayscale(45%);
+    }
+    .pref-group.active-ring path.main-poly {
+      stroke: #0f172a;
+      stroke-width: 3.5;
+    }
+
+    /* 부드러운 화면 전환 애니메이션 */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* 가로 스크롤바 숨김 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
 </head>
-<body class="bg-washi text-ink font-sans antialiased min-h-screen flex flex-col selection:bg-sakura-200 selection:text-sakura-600">
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-indigo-100 selection:text-indigo-900">
 
-    <!-- 상단 네비게이션 헤더 -->
-    <header class="w-full sticky top-0 z-30 bg-washi/85 backdrop-blur-md border-b border-stone-200/70">
-        <div class="max-w-3xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-            <button onclick="resetToHome()" class="flex items-center gap-2 group focus:outline-none">
-                <span class="w-8 h-8 rounded-xl bg-sakura-500 text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
-                    <!-- 미니 토리이/나침반 아이콘 -->
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18z" />
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M16.24 7.76l-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z" />
-                    </svg>
-                </span>
-                <span class="font-bold text-base sm:text-lg tracking-tight text-slate-800">12월 일본 여행지 테스트</span>
-            </button>
-
-            <button onclick="openAllDestinationsModal()" class="text-xs sm:text-sm font-semibold text-slate-600 hover:text-sakura-600 bg-white border border-stone-200 hover:border-sakura-200 px-3.5 py-2 rounded-full shadow-xs transition-all">
-                12월 여행지 보기
-            </button>
+  <!-- ========================================================= -->
+  <!-- 상단 고정 네비게이션 헤더 -->
+  <!-- ========================================================= -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+      <!-- 브랜드 로고 (클릭 시 첫 소개 페이지로 이동) -->
+      <button onclick="navigateToIntro()" class="flex items-center gap-2.5 text-left group focus:outline-none shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center shadow-sm group-hover:bg-indigo-600 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+          </svg>
         </div>
-    </header>
-
-    <!-- 메인 컨테이너 -->
-    <main class="flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12 flex flex-col justify-center">
-
-        <!-- 1. 인트로 화면 -->
-        <section id="screen-intro" class="animate-fade-in-up">
-            <div class="bg-white rounded-3xl shadow-xl shadow-stone-200/60 border border-stone-100 overflow-hidden">
-                <!-- 상단 비주얼 배너 -->
-                <div class="relative bg-gradient-to-br from-rose-50 via-orange-50/70 to-indigo-50 px-6 pt-10 pb-8 sm:px-10 sm:pt-12 sm:pb-10 text-center overflow-hidden">
-                    <!-- 장식용 배경 원 -->
-                    <div class="absolute -top-12 -right-12 w-44 h-44 bg-sakura-200/40 rounded-full blur-2xl pointer-events-none"></div>
-                    <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-amber-200/30 rounded-full blur-2xl pointer-events-none"></div>
-
-                    <div class="relative z-10">
-                        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/90 text-sakura-600 text-xs font-bold tracking-wide shadow-xs border border-sakura-100 mb-5">
-                            <span>🎄</span> 12월 한정 · 우리 커플을 위한 겨울 일본 여행
-                        </span>
-
-                        <!-- 메인 일러스트 SVG (후지산 & 겨울 눈꽃 모티브) -->
-                        <div class="w-28 h-28 mx-auto mb-5 animate-float">
-                            <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full drop-shadow-md">
-                                <circle cx="60" cy="60" r="56" fill="#FFFFFF" stroke="#FFE4E6" stroke-width="3"/>
-                                <circle cx="82" cy="36" r="12" fill="#FB7185"/>
-                                <path d="M18 86L56 38C58 35.5 62 35.5 64 38L102 86H18Z" fill="#334155"/>
-                                <path d="M46.5 50L56 38C58 35.5 62 35.5 64 38L73.5 50L66 54L60 48L54 54L46.5 50Z" fill="#F8FAFC"/>
-                                <path d="M14 86H106" stroke="#CBD5E1" stroke-width="4" stroke-linecap="round"/>
-                                <!-- 겨울 눈송이 포인트 -->
-                                <circle cx="34" cy="40" r="3" fill="#93C5FD"/>
-                                <circle cx="28" cy="52" r="2.2" fill="#BFDBFE"/>
-                                <circle cx="92" cy="58" r="2.5" fill="#93C5FD"/>
-                            </svg>
-                        </div>
-
-                        <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-snug mb-3">
-                            12월, 우리 둘과 가장 잘 어울리는<br>
-                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-sakura-600 to-orange-500">일본 여행지</span>는 어디일까?
-                        </h1>
-                        <p class="text-slate-600 text-sm sm:text-base max-w-md mx-auto leading-relaxed">
-                            예산이나 뻔한 테마 선택은 그만!<br class="hidden sm:inline">
-                            <strong>도보·추위·숙소·웨이팅 허용치</strong>와 <strong>필수 미식</strong>을 무작위로 테스트해 12월에 딱 맞는 도시를 찾아드려요.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- 하단 안내 및 시작 버튼 -->
-                <div class="p-6 sm:p-8 bg-white">
-                    <div class="grid grid-cols-3 gap-3 mb-7 text-center">
-                        <div class="p-3 rounded-2xl bg-stone-50 border border-stone-100">
-                            <div class="text-lg mb-1">🎲</div>
-                            <div class="text-xs font-bold text-slate-700">무작위 7문항</div>
-                            <div class="text-[11px] text-slate-500 mt-0.5">편견 없는 매칭</div>
-                        </div>
-                        <div class="p-3 rounded-2xl bg-stone-50 border border-stone-100">
-                            <div class="text-lg mb-1">📏</div>
-                            <div class="text-xs font-bold text-slate-700">여행 허용치</div>
-                            <div class="text-[11px] text-slate-500 mt-0.5">도보·숙소·추위·인파</div>
-                        </div>
-                        <div class="p-3 rounded-2xl bg-stone-50 border border-stone-100">
-                            <div class="text-lg mb-1">🍲</div>
-                            <div class="text-xs font-bold text-slate-700">필수 미식·풍경</div>
-                            <div class="text-[11px] text-slate-500 mt-0.5">12월 맞춤 6선</div>
-                        </div>
-                    </div>
-
-                    <button onclick="startQuiz()" class="w-full py-4 px-6 rounded-2xl bg-sakura-500 hover:bg-sakura-600 active:scale-[0.99] text-white font-bold text-base sm:text-lg shadow-lg shadow-sakura-500/25 transition-all flex items-center justify-center gap-2">
-                        <span>테스트 시작하기</span>
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                        </svg>
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <!-- 2. 퀴즈 진행 화면 -->
-        <section id="screen-quiz" class="hidden">
-            <div class="bg-white rounded-3xl shadow-xl shadow-stone-200/60 border border-stone-100 p-6 sm:p-9">
-                <!-- 상단 진행률 바 및 이전 버튼 -->
-                <div class="flex items-center justify-between mb-4">
-                    <button id="btn-prev" onclick="prevQuestion()" class="inline-flex items-center gap-1 text-sm font-semibold text-slate-500 hover:text-slate-800 px-2 py-1 -ml-2 rounded-lg transition-colors">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-                        </svg>
-                        <span>이전</span>
-                    </button>
-                    <span id="quiz-step-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-sakura-50 text-sakura-600">
-                        1 / 7
-                    </span>
-                </div>
-
-                <!-- 프로그레스 바 -->
-                <div class="w-full h-2.5 bg-stone-100 rounded-full overflow-hidden mb-8">
-                    <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-sakura-400 to-sakura-600 rounded-full transition-all duration-300 ease-out" style="width: 14.3%;"></div>
-                </div>
-
-                <!-- 질문 영역 -->
-                <div id="quiz-question-container" class="animate-fade-in-up">
-                    <span id="quiz-category" class="inline-block text-xs font-bold uppercase tracking-wider text-orange-500 mb-2">
-                        즐길거리
-                    </span>
-                    <h2 id="quiz-title" class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug mb-2">
-                        질문 제목이 여기에 표시됩니다.
-                    </h2>
-                    <p id="quiz-subtitle" class="text-sm text-slate-500 mb-6">
-                        가장 끌리는 선택지 하나를 골라주세요.
-                    </p>
-
-                    <!-- 선택지 버튼 리스트 -->
-                    <div id="quiz-options" class="space-y-3">
-                        <!-- 자바스크립트로 동적 생성 -->
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 3. 결과 분석 중 로딩 화면 -->
-        <section id="screen-loading" class="hidden text-center py-16 animate-fade-in-up">
-            <div class="bg-white rounded-3xl shadow-xl shadow-stone-200/60 border border-stone-100 p-10 max-w-md mx-auto">
-                <div class="w-16 h-16 mx-auto mb-6 rounded-2xl bg-sakura-50 text-sakura-500 flex items-center justify-center animate-bounce">
-                    <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                </div>
-                <h2 class="text-xl font-extrabold text-slate-900 mb-2">최적의 일본 여행지를 분석 중...</h2>
-                <p id="loading-text" class="text-sm text-slate-500 animate-pulse-soft">선택하신 예산과 즐길거리를 조합하고 있어요</p>
-            </div>
-        </section>
-
-        <!-- 4. 결과 화면 -->
-        <section id="screen-result" class="hidden animate-fade-in-up space-y-6">
-            <!-- 메인 결과 카드 -->
-            <div class="bg-white rounded-3xl shadow-xl shadow-stone-200/60 border border-stone-100 overflow-hidden">
-                <!-- 도시별 컬러 및 대표 사진 히어로 영역 -->
-                <div id="result-hero" class="relative px-6 py-10 sm:px-10 sm:py-12 text-white text-center overflow-hidden">
-                    <!-- 도시 대표 배경 사진 -->
-                    <img id="result-hero-img" src="" alt="추천 여행지 대표 사진" class="absolute inset-0 w-full h-full object-cover opacity-35 mix-blend-luminosity scale-105 transition-transform duration-700 pointer-events-none">
-                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/65 via-slate-900/20 to-transparent pointer-events-none"></div>
-
-                    <div class="relative z-10">
-                        <span class="inline-block px-3.5 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-bold tracking-wide mb-4">
-                            🎄 12월 한정 · 우리 커플 맞춤 일본 여행지
-                        </span>
-
-                        <!-- 도시 커스텀 SVG 아이콘 -->
-                        <div id="result-svg-icon" class="w-24 h-24 mx-auto mb-4 drop-shadow-md"></div>
-
-                        <p id="result-tagline" class="text-sm sm:text-base font-medium text-white/90 mb-1"></p>
-                        <h2 id="result-city-name" class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-3"></h2>
-
-                        <!-- 키워드 해시태그 -->
-                        <div id="result-tags" class="flex flex-wrap justify-center gap-2 mt-4"></div>
-                    </div>
-                </div>
-
-                <!-- 상세 설명 및 핵심 정보 -->
-                <div class="p-6 sm:p-8 space-y-7">
-                    <!-- 추천 이유 요약 -->
-                    <div class="bg-stone-50 rounded-2xl p-5 border border-stone-100">
-                        <h3 class="text-sm font-bold text-slate-900 mb-2 flex items-center gap-1.5">
-                            <span>📌</span> 왜 이곳이 딱 맞을까요?
-                        </h3>
-                        <p id="result-description" class="text-sm sm:text-base text-slate-700 leading-relaxed"></p>
-                        <!-- 사용자의 선택 허용치 요약 뱃지 -->
-                        <div id="result-user-profile" class="hidden mt-4 pt-4 border-t border-stone-200/70">
-                            <div class="text-xs font-bold text-slate-500 mb-2">📏 내가 선택한 여행 허용치 & 필수 취향</div>
-                            <div id="result-profile-tags" class="flex flex-wrap gap-1.5"></div>
-                        </div>
-                    </div>
-
-                    <!-- 핵심 요약 그리드 (예산 / 추천 일정 / 비행시간) -->
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                        <div class="p-4 rounded-2xl bg-rose-50/60 border border-rose-100">
-                            <div class="text-xs font-semibold text-rose-600 mb-1">💰 예상 경비 (1인)</div>
-                            <div id="result-budget" class="text-sm font-bold text-slate-900"></div>
-                        </div>
-                        <div class="p-4 rounded-2xl bg-amber-50/60 border border-amber-100">
-                            <div class="text-xs font-semibold text-amber-700 mb-1">🗓️ 추천 일정</div>
-                            <div id="result-duration" class="text-sm font-bold text-slate-900"></div>
-                        </div>
-                        <div class="p-4 rounded-2xl bg-indigo-50/60 border border-indigo-100">
-                            <div class="text-xs font-semibold text-indigo-600 mb-1">✈️ 비행 시간 (인천 기준)</div>
-                            <div id="result-flight" class="text-sm font-bold text-slate-900"></div>
-                        </div>
-                    </div>
-
-                    <!-- 즐길거리 & 먹거리 2단 구성 -->
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                        <div class="rounded-2xl border border-stone-200/80 p-5">
-                            <h3 class="text-sm font-bold text-slate-900 mb-3 flex items-center gap-1.5">
-                                <span>❄️</span> 12월에 놓치면 안 될 즐길거리
-                            </h3>
-                            <ul id="result-activities" class="space-y-2.5 text-sm text-slate-700"></ul>
-                        </div>
-                        <div class="rounded-2xl border border-stone-200/80 p-5">
-                            <h3 class="text-sm font-bold text-slate-900 mb-3 flex items-center gap-1.5">
-                                <span>🍲</span> 12월에 꼭 먹어야 할 겨울 미식
-                            </h3>
-                            <ul id="result-foods" class="space-y-2.5 text-sm text-slate-700"></ul>
-                        </div>
-                    </div>
-
-                    <!-- 여행 꿀팁 -->
-                    <div class="rounded-2xl bg-emerald-50/70 border border-emerald-100 p-4 sm:p-5 flex items-start gap-3">
-                        <span class="text-xl leading-none mt-0.5">💡</span>
-                        <div>
-                            <div class="text-xs font-bold text-emerald-800 mb-1">12월 현지 여행 꿀팁</div>
-                            <p id="result-tip" class="text-sm text-emerald-950/80 leading-relaxed"></p>
-                        </div>
-                    </div>
-
-                    <!-- 도시별 궁합도 분석 그래프 -->
-                    <div class="pt-2">
-                        <h3 class="text-sm font-bold text-slate-900 mb-4 flex items-center justify-between">
-                            <span>📊 나의 취향과 도시별 매칭률</span>
-                            <span class="text-xs font-normal text-slate-500">선택 항목 기준</span>
-                        </h3>
-                        <div id="result-compatibility-bars" class="space-y-3"></div>
-                    </div>
-
-                    <!-- 차선 추천 여행지 -->
-                    <div id="runner-up-card" class="rounded-2xl bg-stone-50 border border-stone-200/80 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <div>
-                            <span class="text-xs font-bold text-slate-500">🥈 두 번째로 잘 어울리는 여행지</span>
-                            <div id="runner-up-name" class="text-base font-extrabold text-slate-900 mt-0.5"></div>
-                            <p id="runner-up-desc" class="text-xs text-slate-600 mt-0.5"></p>
-                        </div>
-                        <button id="runner-up-btn" class="shrink-0 text-xs font-bold text-sakura-600 bg-white border border-sakura-200 hover:bg-sakura-50 px-4 py-2.5 rounded-xl transition-colors">
-                            자세히 보기
-                        </button>
-                    </div>
-
-                    <!-- 하단 액션 버튼들 -->
-                    <div class="flex flex-col sm:flex-row gap-3 pt-2">
-                        <button onclick="copyResultToClipboard()" class="flex-1 py-3.5 px-5 rounded-2xl bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-2">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
-                            </svg>
-                            <span>결과 텍스트 복사하기</span>
-                        </button>
-                        <button onclick="startQuiz()" class="flex-1 py-3.5 px-5 rounded-2xl bg-sakura-50 hover:bg-sakura-100 text-sakura-600 font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-2">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-                            </svg>
-                            <span>테스트 다시하기</span>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- 푸터 -->
-    <footer class="w-full py-6 text-center text-xs text-slate-400">
-        <p>© 2026 12월 일본 여행지 테스트 · 로맨틱한 겨울 일본 여행을 계획해 보세요 ✈️</p>
-    </footer>
-
-    <!-- 전체 여행지 탐색 모달 -->
-    <div id="modal-destinations" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
-        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden animate-fade-in-up">
-            <div class="px-6 py-4 border-b border-stone-100 flex items-center justify-between">
-                <h3 class="font-extrabold text-lg text-slate-900">❄️ 12월 일본 대표 여행지 6선</h3>
-                <button onclick="closeAllDestinationsModal()" class="p-2 rounded-full hover:bg-stone-100 text-slate-500 transition-colors" aria-label="닫기">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                </button>
-            </div>
-            <div id="modal-destinations-list" class="p-6 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <!-- 자바스크립트로 동적 생성 -->
-            </div>
+        <div>
+          <span class="block text-sm sm:text-base font-extrabold tracking-tight text-slate-900 leading-none">JAPAN REGION GUIDE</span>
+          <span class="block text-[11px] font-medium text-slate-500 mt-0.5">규슈 · 간사이 인포그래픽 지도</span>
         </div>
+      </button>
+
+      <!-- 중앙 빠른 지방 전환 탭 (데스크톱 & 모바일) -->
+      <nav class="hidden md:flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
+        <button onclick="navigateToIntro()" id="navIntroBtn" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-white text-slate-900 shadow-sm">
+          지역 선택 홈
+        </button>
+        <button onclick="selectRegion('kyushu')" id="navKyushuBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all">
+          🌋 규슈 (7현)
+        </button>
+        <button onclick="selectRegion('kansai')" id="navKansaiBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all">
+          ⛩️ 간사이 (2부 4현)
+        </button>
+      </nav>
+
+      <!-- 우측 액션: 지역 선택 홈 / 내 관심 명소 -->
+      <div class="flex items-center gap-2">
+        <button id="headerHomeBtn" onclick="navigateToIntro()" class="hidden md:hidden items-center gap-1 px-2.5 py-2 rounded-xl text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors">
+          <span>지역 홈</span>
+        </button>
+
+        <button onclick="openPlanModal()" class="relative inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 transition-colors shadow-sm">
+          <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M5 4a2 2 0 012-2h6a2 2 0 012 2v14l-5-2.5L5 18V4z" />
+          </svg>
+          <span>내 관심 명소</span>
+          <span id="savedCountBadge" class="ml-0.5 px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-amber-400 text-slate-900">0</span>
+        </button>
+      </div>
     </div>
+  </header>
 
-    <!-- 토스트 알림 (alert 대신 사용) -->
-    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-2">
-        <div class="bg-slate-900 text-white text-sm font-medium px-5 py-3 rounded-2xl shadow-xl flex items-center gap-2">
-            <span>✅</span>
-            <span id="toast-message">결과가 클립보드에 복사되었습니다!</span>
+  <!-- 메인 컨테이너 -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+
+    <!-- ========================================================= -->
+    <!-- STEP 1: 첫 소개 페이지 (규슈 vs 간사이 지역 선택) -->
+    <!-- ========================================================= -->
+    <section id="introView" class="animate-fade-up">
+      <!-- 인트로 타이틀 영역 -->
+      <div class="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold mb-3">
+          <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+          STEP 01 · 여행 지역 선택하기
         </div>
+        <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
+          어디로 떠나볼까요?<br class="sm:hidden" /> 규슈 & 간사이 인포그래픽
+        </h1>
+        <p class="text-sm sm:text-base text-slate-500 mt-3 leading-relaxed">
+          온천과 대자연의 <strong class="text-slate-800">규슈 지방</strong>, 전통 사찰과 화려한 도심이 어우러진 <strong class="text-slate-800">간사이 지방</strong> 중 한 곳을 선택해 보세요.<br class="hidden sm:inline" />
+          각 지역의 인터랙티브 지도에서 원하는 부·현을 클릭하면 대표 사진과 상세 여행 가이드를 확인할 수 있습니다.
+        </p>
+      </div>
+
+      <!-- 2대 지역 비교 카드 그리드 -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
+
+        <!-- 카드 1: 규슈 지방 (Kyushu) -->
+        <div onclick="selectRegion('kyushu')" class="group cursor-pointer bg-white rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-rose-300 transition-all duration-300 overflow-hidden flex flex-col">
+          <!-- 대표 사진 배너 -->
+          <div class="relative h-56 sm:h-64 overflow-hidden bg-slate-200">
+            <img
+              src="https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&w=1000&q=80"
+              alt="규슈 지방 대표 풍경"
+              onerror="this.onerror=null; this.src='https://placehold.co/1000x600/ffe4e6/be123c?text=KYUSHU+REGION';"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-900/20 to-transparent"></div>
+            <div class="absolute top-4 left-4 flex items-center gap-2">
+              <span class="px-3 py-1 rounded-full bg-rose-500 text-white text-xs font-extrabold shadow-sm">KYUSHU · 규슈 지방</span>
+              <span class="px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-sm text-slate-800 text-xs font-bold">7개 현</span>
+            </div>
+            <div class="absolute bottom-4 left-5 right-5 text-white">
+              <p class="text-xs font-semibold text-rose-200">♨️ 온천 힐링 · 🌋 활화산 대자연 · 🍜 로컬 미식</p>
+              <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-0.5">규슈 지방 (九州)</h2>
+            </div>
+          </div>
+
+          <!-- 소개 본문 & 인포그래픽 지표 -->
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <p class="text-sm sm:text-base font-bold text-slate-900">
+                한국에서 가장 가까운 일본, 뜨거운 온천과 웅장한 화산 지형이 살아 숨 쉬는 휴양지
+              </p>
+              <p class="text-xs sm:text-sm text-slate-500 mt-2 leading-relaxed">
+                후쿠오카의 미식과 쇼핑부터 유후인·벳푸·구로카와의 명품 료칸 온천, 아소산과 다카치호 협곡의 대자연, 이국적인 나가사키와 남국 가고시마까지 다채로운 매력이 모여 있습니다.
+              </p>
+
+              <!-- 핵심 수치 3칸 -->
+              <div class="grid grid-cols-3 gap-2.5 mt-5">
+                <div class="bg-rose-50/70 rounded-2xl p-3 text-center border border-rose-100">
+                  <div class="text-[11px] font-semibold text-rose-600">비행시간</div>
+                  <div class="text-sm font-extrabold text-slate-900 mt-0.5">약 1시간 20분</div>
+                </div>
+                <div class="bg-rose-50/70 rounded-2xl p-3 text-center border border-rose-100">
+                  <div class="text-[11px] font-semibold text-rose-600">추천 일정</div>
+                  <div class="text-sm font-extrabold text-slate-900 mt-0.5">2박 3일 ~ 4박</div>
+                </div>
+                <div class="bg-rose-50/70 rounded-2xl p-3 text-center border border-rose-100">
+                  <div class="text-[11px] font-semibold text-rose-600">핵심 키워드</div>
+                  <div class="text-sm font-extrabold text-slate-900 mt-0.5">온천 · 소도시</div>
+                </div>
+              </div>
+
+              <!-- 소속 7개 현 배지 -->
+              <div class="mt-4 pt-4 border-t border-slate-100">
+                <div class="text-[11px] font-bold text-slate-400 mb-2">포함된 행정구역 (7현)</div>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">후쿠오카</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">사가</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">나가사키</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">오이타</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">구마모토</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">미야자키</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">가고시마</span>
+                </div>
+              </div>
+            </div>
+
+            <button class="mt-6 w-full py-3.5 px-5 rounded-2xl bg-rose-500 group-hover:bg-rose-600 text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-sm transition-colors">
+              <span>규슈 지방 지도에서 현 선택하기</span>
+              <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- 카드 2: 간사이 지방 (Kansai) -->
+        <div onclick="selectRegion('kansai')" class="group cursor-pointer bg-white rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-indigo-300 transition-all duration-300 overflow-hidden flex flex-col">
+          <!-- 대표 사진 배너 -->
+          <div class="relative h-56 sm:h-64 overflow-hidden bg-slate-200">
+            <img
+              src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1000&q=80"
+              alt="간사이 지방 대표 풍경"
+              onerror="this.onerror=null; this.src='https://placehold.co/1000x600/e0e7ff/3730a3?text=KANSAI+REGION';"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-900/20 to-transparent"></div>
+            <div class="absolute top-4 left-4 flex items-center gap-2">
+              <span class="px-3 py-1 rounded-full bg-indigo-600 text-white text-xs font-extrabold shadow-sm">KANSAI · 간사이 지방</span>
+              <span class="px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-sm text-slate-800 text-xs font-bold">2부 4현</span>
+            </div>
+            <div class="absolute bottom-4 left-5 right-5 text-white">
+              <p class="text-xs font-semibold text-indigo-200">⛩️ 천년 고도 · 🎡 테마파크 & 쇼핑 · 🦌 사슴 공원 & 온천</p>
+              <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-0.5">간사이 지방 (関西)</h2>
+            </div>
+          </div>
+
+          <!-- 소개 본문 & 인포그래픽 지표 -->
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <p class="text-sm sm:text-base font-bold text-slate-900">
+                일본 문화의 심장부, 화려한 미식 도시 오사카와 천년 고도 교토·나라가 공존하는 핵심 권역
+              </p>
+              <p class="text-xs sm:text-sm text-slate-500 mt-2 leading-relaxed">
+                도톤보리의 활기와 유니버설 스튜디오 재팬(오사카), 세계유산 사찰과 고즈넉한 골목(교토), 항구 야경과 고베규(효고), 사슴 공원(나라), 비와호(시가), 성지 구마노(와카야마)까지 풍성합니다.
+              </p>
+
+              <!-- 핵심 수치 3칸 -->
+              <div class="grid grid-cols-3 gap-2.5 mt-5">
+                <div class="bg-indigo-50/70 rounded-2xl p-3 text-center border border-indigo-100">
+                  <div class="text-[11px] font-semibold text-indigo-600">비행시간</div>
+                  <div class="text-sm font-extrabold text-slate-900 mt-0.5">약 1시간 45분</div>
+                </div>
+                <div class="bg-indigo-50/70 rounded-2xl p-3 text-center border border-indigo-100">
+                  <div class="text-[11px] font-semibold text-indigo-600">추천 일정</div>
+                  <div class="text-sm font-extrabold text-slate-900 mt-0.5">3박 4일 ~ 4박</div>
+                </div>
+                <div class="bg-indigo-50/70 rounded-2xl p-3 text-center border border-indigo-100">
+                  <div class="text-[11px] font-semibold text-indigo-600">핵심 키워드</div>
+                  <div class="text-sm font-extrabold text-slate-900 mt-0.5">전통 · 도시 · 테마파크</div>
+                </div>
+              </div>
+
+              <!-- 소속 2부 4현 배지 -->
+              <div class="mt-4 pt-4 border-t border-slate-100">
+                <div class="text-[11px] font-bold text-slate-400 mb-2">포함된 행정구역 (2부 4현)</div>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">오사카부</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">교토부</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">효고현</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">나라현</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">시가현</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">와카야마현</span>
+                </div>
+              </div>
+            </div>
+
+            <button class="mt-6 w-full py-3.5 px-5 rounded-2xl bg-indigo-600 group-hover:bg-indigo-700 text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-sm transition-colors">
+              <span>간사이 지방 지도에서 부·현 선택하기</span>
+              <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- STEP 2: 선택된 지방의 인포그래픽 지도 화면 -->
+    <!-- ========================================================= -->
+    <section id="mapView" class="hidden animate-fade-up">
+      <!-- 상단 브레드크럼 & 지방 전환 바 -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <button onclick="navigateToIntro()" class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 transition-colors">
+          <span class="w-8 h-8 rounded-xl bg-white border border-slate-200 flex items-center justify-center shadow-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </span>
+          <span>지역 선택 화면으로</span>
+        </button>
+
+        <!-- 규슈 / 간사이 빠른 전환 필 -->
+        <div class="inline-flex items-center gap-1.5 bg-white p-1 rounded-2xl border border-slate-200 shadow-sm">
+          <button onclick="selectRegion('kyushu')" id="mapSwitchKyushu" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all">
+            🌋 규슈 지방 (7현)
+          </button>
+          <button onclick="selectRegion('kansai')" id="mapSwitchKansai" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all">
+            ⛩️ 간사이 지방 (6부·현)
+          </button>
+        </div>
+      </div>
+
+      <!-- 인트로 헤더 & 테마 필터 -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
+        <div>
+          <div id="mapRegionBadge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold mb-2">
+            STEP 02 · 부/현 선택하기
+          </div>
+          <h1 id="mapRegionTitle" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+            규슈 지방 인포그래픽 지도
+          </h1>
+          <p id="mapRegionSubtitle" class="text-sm text-slate-500 mt-1">
+            지도에서 궁금한 지역을 클릭하면 대표 사진과 상세 관광명소가 담긴 세부 페이지로 이동합니다.
+          </p>
+        </div>
+
+        <!-- 테마별 하이라이트 필터 -->
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1" id="themeFilterBar">
+          <button onclick="filterByTheme('all')" data-theme="all" class="theme-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white shadow-sm whitespace-nowrap transition-all">
+            전체 지역
+          </button>
+          <button onclick="filterByTheme('onsen')" data-theme="onsen" class="theme-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:border-slate-300 whitespace-nowrap transition-all">
+            ♨️ 온천·휴양
+          </button>
+          <button onclick="filterByTheme('nature')" data-theme="nature" class="theme-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:border-slate-300 whitespace-nowrap transition-all">
+            🌿 대자연·절경
+          </button>
+          <button onclick="filterByTheme('city')" data-theme="city" class="theme-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:border-slate-300 whitespace-nowrap transition-all">
+            🛍️ 미식·도심
+          </button>
+          <button onclick="filterByTheme('history')" data-theme="history" class="theme-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:border-slate-300 whitespace-nowrap transition-all">
+            ⛩️ 역사·전통
+          </button>
+        </div>
+      </div>
+
+      <!-- 메인 2단 그리드: 좌측 SVG 인포그래픽 지도 + 우측 대표 사진 프리뷰 & 빠른 선택 리스트 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- 좌측: 인터랙티브 SVG 지도 카드 -->
+        <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200/80 shadow-sm p-4 sm:p-6 relative overflow-hidden">
+          <div class="flex items-center justify-between mb-3">
+            <span id="svgMapHeaderLabel" class="text-xs font-bold uppercase tracking-wider text-slate-400">KYUSHU MAP · 7 PREFECTURES</span>
+            <span class="text-xs font-semibold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-lg">클릭 시 세부 페이지 이동</span>
+          </div>
+
+          <!-- 규슈 인포그래픽 SVG -->
+          <div id="kyushuMapContainer" class="relative w-full bg-gradient-to-br from-sky-50/90 via-blue-50/50 to-indigo-50/60 rounded-2xl border border-sky-100/80 p-2 sm:p-4">
+            <svg viewBox="0 0 600 670" class="w-full h-auto max-h-[590px] mx-auto select-none" role="img" aria-label="규슈 7현 인터랙티브 관광 지도">
+              <defs>
+                <pattern id="seaGridKyushu" width="32" height="32" patternUnits="userSpaceOnUse">
+                  <circle cx="2" cy="2" r="1" fill="#94a3b8" fill-opacity="0.22" />
+                </pattern>
+                <filter id="softShadowKyushu" x="-10%" y="-10%" width="120%" height="120%">
+                  <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.08" />
+                </filter>
+              </defs>
+
+              <rect width="600" height="670" rx="16" fill="url(#seaGridKyushu)" />
+
+              <!-- 방위표 -->
+              <g transform="translate(530, 58)" opacity="0.65">
+                <circle cx="0" cy="0" r="22" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+                <polygon points="0,-16 4,0 0,3 -4,0" fill="#ef4444" />
+                <polygon points="0,16 4,0 0,-3 -4,0" fill="#94a3b8" />
+                <text x="0" y="-26" text-anchor="middle" font-size="10" font-weight="800" fill="#475569">N</text>
+              </g>
+
+              <!-- 바다 지명 라벨 -->
+              <text x="86" y="455" font-size="11" font-weight="600" fill="#64748b" letter-spacing="1" opacity="0.75">EAST CHINA SEA</text>
+              <text x="86" y="471" font-size="10" font-weight="500" fill="#94a3b8">동중국해</text>
+              <text x="455" y="545" font-size="11" font-weight="600" fill="#64748b" letter-spacing="1" opacity="0.75">PACIFIC OCEAN</text>
+              <text x="455" y="561" font-size="10" font-weight="500" fill="#94a3b8">태평양</text>
+              <text x="175" y="65" font-size="10" font-weight="600" fill="#94a3b8">대한해협 (부산 ↔ 후쿠오카)</text>
+
+              <g filter="url(#softShadowKyushu)">
+                <!-- 후쿠오카현 -->
+                <g class="pref-group" data-region="kyushu" data-pref="fukuoka" onclick="openPrefecture('fukuoka')" onmouseenter="previewPrefecture('fukuoka')" tabindex="0" role="button" aria-label="후쿠오카현 상세 보기">
+                  <path class="main-poly" d="M235,122 L272,88 L335,76 L385,96 L392,135 L368,162 L352,195 L312,214 L276,204 L256,178 L232,160 Z"
+                        fill="#FB7185" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" />
+                  <g transform="translate(314, 144)">
+                    <rect x="-42" y="-14" width="84" height="28" rx="14" fill="#ffffff" fill-opacity="0.95" />
+                    <text x="0" y="4" text-anchor="middle" font-size="12.5" font-weight="800" fill="#BE123C">후쿠오카</text>
+                    <text x="0" y="26" text-anchor="middle" font-size="9.5" font-weight="700" fill="#881337">Fukuoka</text>
+                  </g>
+                </g>
+
+                <!-- 사가현 -->
+                <g class="pref-group" data-region="kyushu" data-pref="saga" onclick="openPrefecture('saga')" onmouseenter="previewPrefecture('saga')" tabindex="0" role="button" aria-label="사가현 상세 보기">
+                  <path class="main-poly" d="M168,145 L212,124 L235,122 L232,160 L256,178 L276,204 L242,226 L195,222 L162,192 Z"
+                        fill="#FBBF24" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" />
+                  <g transform="translate(212, 178)">
+                    <rect x="-32" y="-13" width="64" height="26" rx="13" fill="#ffffff" fill-opacity="0.95" />
+                    <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="800" fill="#B45309">사가</text>
+                    <text x="0" y="25" text-anchor="middle" font-size="9.5" font-weight="700" fill="#78350F">Saga</text>
+                  </g>
+                </g>
+
+                <!-- 나가사키현 -->
+                <g class="pref-group" data-region="kyushu" data-pref="nagasaki" onclick="openPrefecture('nagasaki')" onmouseenter="previewPrefecture('nagasaki')" tabindex="0" role="button" aria-label="나가사키현 상세 보기">
+                  <path class="main-poly" d="M126,184 L162,192 L195,222 L212,248 L195,274 L224,296 L205,332 L164,335 L146,302 L124,274 L138,242 L114,222 Z"
+                        fill="#A78BFA" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" />
+                  <path d="M74,238 L92,228 L98,256 L82,272 L68,260 Z" fill="#A78BFA" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round" />
+                  <path d="M62,286 L78,280 L82,306 L64,312 Z" fill="#A78BFA" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round" />
+                  <path d="M122,95 L138,84 L145,115 L128,125 Z" fill="#C4B5FD" stroke="#ffffff" stroke-width="2" stroke-linejoin="round" />
+                  <g transform="translate(166, 266)">
+                    <rect x="-42" y="-13" width="84" height="26" rx="13" fill="#ffffff" fill-opacity="0.95" />
+                    <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="800" fill="#6D28D9">나가사키</text>
+                    <text x="0" y="25" text-anchor="middle" font-size="9.5" font-weight="700" fill="#4C1D95">Nagasaki</text>
+                  </g>
+                </g>
+
+                <!-- 오이타현 -->
+                <g class="pref-group" data-region="kyushu" data-pref="oita" onclick="openPrefecture('oita')" onmouseenter="previewPrefecture('oita')" tabindex="0" role="button" aria-label="오이타현 상세 보기">
+                  <path class="main-poly" d="M368,162 L392,135 L452,146 L484,182 L456,204 L488,236 L472,282 L416,294 L374,264 L352,232 L352,195 Z"
+                        fill="#34D399" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" />
+                  <g transform="translate(418, 222)">
+                    <rect x="-36" y="-13" width="72" height="26" rx="13" fill="#ffffff" fill-opacity="0.95" />
+                    <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="800" fill="#047857">오이타</text>
+                    <text x="0" y="25" text-anchor="middle" font-size="9.5" font-weight="700" fill="#064E3B">Oita</text>
+                  </g>
+                </g>
+
+                <!-- 구마모토현 -->
+                <g class="pref-group" data-region="kyushu" data-pref="kumamoto" onclick="openPrefecture('kumamoto')" onmouseenter="previewPrefecture('kumamoto')" tabindex="0" role="button" aria-label="구마모토현 상세 보기">
+                  <path class="main-poly" d="M276,204 L312,214 L352,195 L352,232 L374,264 L392,298 L368,358 L334,398 L286,412 L252,394 L256,342 L274,306 L256,262 Z"
+                        fill="#38BDF8" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" />
+                  <path d="M214,344 L242,334 L248,376 L220,392 L202,374 Z" fill="#38BDF8" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round" />
+                  <g transform="translate(316, 308)">
+                    <rect x="-42" y="-13" width="84" height="26" rx="13" fill="#ffffff" fill-opacity="0.95" />
+                    <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="800" fill="#0369A1">구마모토</text>
+                    <text x="0" y="25" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0C4A6E">Kumamoto</text>
+                  </g>
+                </g>
+
+                <!-- 미야자키현 -->
+                <g class="pref-group" data-region="kyushu" data-pref="miyazaki" onclick="openPrefecture('miyazaki')" onmouseenter="previewPrefecture('miyazaki')" tabindex="0" role="button" aria-label="미야자키현 상세 보기">
+                  <path class="main-poly" d="M374,264 L416,294 L472,282 L464,346 L444,418 L430,486 L396,522 L372,492 L354,442 L334,398 L368,358 L392,298 Z"
+                        fill="#FB923C" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" />
+                  <g transform="translate(410, 392)">
+                    <rect x="-42" y="-13" width="84" height="26" rx="13" fill="#ffffff" fill-opacity="0.95" />
+                    <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="800" fill="#C2410C">미야자키</text>
+                    <text x="0" y="25" text-anchor="middle" font-size="9.5" font-weight="700" fill="#7C2D12">Miyazaki</text>
+                  </g>
+                </g>
+
+                <!-- 가고시마현 -->
+                <g class="pref-group" data-region="kyushu" data-pref="kagoshima" onclick="openPrefecture('kagoshima')" onmouseenter="previewPrefecture('kagoshima')" tabindex="0" role="button" aria-label="가고시마현 상세 보기">
+                  <path class="main-poly" d="M252,394 L286,412 L334,398 L354,442 L372,492 L396,522 L364,578 L334,606 L318,572 L328,504 L306,492 L292,516 L300,564 L276,596 L236,574 L232,512 L248,452 Z"
+                        fill="#F43F5E" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" />
+                  <circle cx="312" cy="518" r="9" fill="#9F1239" stroke="#ffffff" stroke-width="2" />
+                  <circle cx="292" cy="634" r="14" fill="#FDA4AF" stroke="#ffffff" stroke-width="2.5" />
+                  <text x="314" y="638" font-size="9" font-weight="700" fill="#9F1239">야쿠시마</text>
+                  <g transform="translate(296, 466)">
+                    <rect x="-42" y="-13" width="84" height="26" rx="13" fill="#ffffff" fill-opacity="0.95" />
+                    <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="800" fill="#BE123C">가고시마</text>
+                    <text x="0" y="25" text-anchor="middle" font-size="9.5" font-weight="700" fill="#881337">Kagoshima</text>
+                  </g>
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <!-- 간사이 인포그래픽 SVG (초기 숨김) -->
+          <div id="kansaiMapContainer" class="hidden relative w-full bg-gradient-to-br from-indigo-50/90 via-sky-50/50 to-teal-50/60 rounded-2xl border border-indigo-100/80 p-2 sm:p-4">
+            <svg viewBox="0 0 600 670" class="w-full h-auto max-h-[590px] mx-auto select-none" role="img" aria-label="간사이 2부 4현 인터랙티브 관광 지도">
+              <defs>
+                <pattern id="seaGridKansai" width="32" height="32" patternUnits="userSpaceOnUse">
+                  <circle cx="2" cy="2" r="1" fill="#94a3b8" fill-opacity="0.22" />
+                </pattern>
+                <filter id="softShadowKansai" x="-10%" y="-10%" width="120%" height="120%">
+                  <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.08" />
+                </filter>
+              </defs>
+
+              <rect width="600" height="670" rx="16" fill="url(#seaGridKansai)" />
+
+              <!-- 방위표 -->
+              <g transform="translate(530, 58)" opacity="0.65">
+                <circle cx="0" cy="0" r="22" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+                <polygon points="0,-16 4,0 0,3 -4,0" fill="#ef4444" />
+                <polygon points="0,16 4,0 0,-3 -4,0" fill="#94a3b8" />
+                <text x="0" y="-26" text-anchor="middle" font-size="10" font-weight="800" fill="#475569">N</text>
+              </g>
+
+              <!-- 바다 지명 라벨 -->
+              <text x="155" y="65" font-size="11" font-weight="600" fill="#64748b" letter-spacing="1" opacity="0.75">SEA OF JAPAN (동해)</text>
+              <text x="48" y="345" font-size="10" font-weight="600" fill="#64748b" letter-spacing="0.5" opacity="0.8">세토 내해</text>
+              <text x="200" y="395" font-size="10" font-weight="700" fill="#0284c7" opacity="0.85">오사카만</text>
+              <text x="435" y="565" font-size="11" font-weight="600" fill="#64748b" letter-spacing="1" opacity="0.75">PACIFIC OCEAN</text>
+              <text x="435" y="581" font-size="10" font-weight="500" fill="#94a3b8">태평양</text>
+
+              <g filter="url(#softShadowKansai)">
+                <!-- 1. 효고현 (Hyogo) - 서부 -->
+                <g class="pref-group" data-region="kansai" data-pref="hyogo" onclick="openPrefecture('hyogo')" onmouseenter="previewPrefecture('hyogo')" tabindex="0" role="button" aria-label="효고현 상세 보기">
+                  <path class="main-poly" d="M88,136 L168,124 L208,162 L222,226 L246,274 L238,314 L184,322 L124,334 L82,312 L74,234 Z"
+                        fill="#38BDF8" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" />
+                  <!-- 아와지섬 (효고현 소속) -->
+                  <path d="M188,338 L214,332 L212,386 L182,402 L174,372 Z" fill="#38BDF8" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round" />
+                  <g transform="translate(154, 232)">
+                    <rect x="-38" y="-14" width="76" height="28" rx="14" fill="#ffffff" fill-opacity="0.95" />
+                    <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="800" fill="#0369A1">효고현</text>
+                    <text x="0" y="25" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0C4A6E">Hyogo · 고베</text>
+                  </g>
+                </g>
+
+                <!-- 2. 교토부 (Kyoto) - 북부~중부 -->
+                <g class="pref-group" data-region="kansai" data-pref="kyoto" onclick="openPrefecture('kyoto')" onmouseenter="previewPrefecture('kyoto')" tabindex="0" role="button" aria-label="교토부 상세 보기">
+                  <path class="main-poly" d="M168,124 L236,104 L276,136 L332,148 L358,204 L356,286 L318,314 L286,294 L246,274 L222,226 L208,162 Z"
+                        fill="#A78BFA" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" />
+                  <g transform="translate(278, 218)">
+                    <rect x="-38" y="-14" width="76" height="28" rx="14" fill="#ffffff" fill-opacity="0.95" />
+                    <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="800" fill="#6D28D9">교토부</text>
+                    <text x="0" y="25" text-anchor="middle" font-size="9.5" font-weight="700" fill="#4C1D95">Kyoto</text>
+                  </g>
+                </g>
+
+                <!-- 3. 시가현 (Shiga) - 북동부 & 비와호 -->
+                <g class="pref-group" data-region="kansai" data-pref="shiga" onclick="openPrefecture('shiga')" onmouseenter="previewPrefecture('shiga')" tabindex="0" role="button" aria-label="시가현 상세 보기">
+                  <path class="main-poly" d="M332,148 L412,118 L474,158 L488,236 L448,296 L382,302 L356,286 L358,204 Z"
+                        fill="#34D399" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" />
+                  <!-- 비와호 호수 그래픽 -->
+                  <path d="M406,166 C424,162 436,184 432,212 C428,238 412,262 394,258 C382,254 386,226 394,202 C398,186 396,170 406,166 Z"
+                        fill="#BAE6FD" stroke="#ffffff" stroke-width="2" />
+                  <g transform="translate(416, 224)">
+                    <rect x="-38" y="-14" width="76" height="28" rx="14" fill="#ffffff" fill-opacity="0.95" />
+                    <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="800" fill="#047857">시가현</text>
+                    <text x="0" y="25" text-anchor="middle" font-size="9.5" font-weight="700" fill="#064E3B">Shiga · 비와호</text>
+                  </g>
+                </g>
+
+                <!-- 4. 오사카부 (Osaka) - 중앙 해안 -->
+                <g class="pref-group" data-region="kansai" data-pref="osaka" onclick="openPrefecture('osaka')" onmouseenter="previewPrefecture('osaka')" tabindex="0" role="button" aria-label="오사카부 상세 보기">
+                  <path class="main-poly" d="M238,314 L246,274 L286,294 L318,314 L314,376 L296,426 L236,444 L216,422 L248,376 L254,336 Z"
+                        fill="#FB7185" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" />
+                  <g transform="translate(276, 358)">
+                    <rect x="-40" y="-14" width="80" height="28" rx="14" fill="#ffffff" fill-opacity="0.95" />
+                    <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="800" fill="#BE123C">오사카부</text>
+                    <text x="0" y="25" text-anchor="middle" font-size="9.5" font-weight="700" fill="#881337">Osaka</text>
+                  </g>
+                </g>
+
+                <!-- 5. 나라현 (Nara) - 중앙 내륙 -->
+                <g class="pref-group" data-region="kansai" data-pref="nara" onclick="openPrefecture('nara')" onmouseenter="previewPrefecture('nara')" tabindex="0" role="button" aria-label="나라현 상세 보기">
+                  <path class="main-poly" d="M318,314 L356,286 L408,304 L424,386 L402,478 L352,496 L326,454 L296,426 L314,376 Z"
+                        fill="#FBBF24" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" />
+                  <g transform="translate(364, 392)">
+                    <rect x="-38" y="-14" width="76" height="28" rx="14" fill="#ffffff" fill-opacity="0.95" />
+                    <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="800" fill="#B45309">나라현</text>
+                    <text x="0" y="25" text-anchor="middle" font-size="9.5" font-weight="700" fill="#78350F">Nara</text>
+                  </g>
+                </g>
+
+                <!-- 6. 와카야마현 (Wakayama) - 남부 반도 -->
+                <g class="pref-group" data-region="kansai" data-pref="wakayama" onclick="openPrefecture('wakayama')" onmouseenter="previewPrefecture('wakayama')" tabindex="0" role="button" aria-label="와카야마현 상세 보기">
+                  <path class="main-poly" d="M216,422 L236,444 L296,426 L326,454 L352,496 L396,514 L374,586 L314,616 L256,578 L228,512 L204,458 Z"
+                        fill="#FB923C" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" />
+                  <g transform="translate(292, 524)">
+                    <rect x="-44" y="-14" width="88" height="28" rx="14" fill="#ffffff" fill-opacity="0.95" />
+                    <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="800" fill="#C2410C">와카야마현</text>
+                    <text x="0" y="25" text-anchor="middle" font-size="9.5" font-weight="700" fill="#7C2D12">Wakayama</text>
+                  </g>
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <!-- 지도 하단 요약 인포그래픽 수치 -->
+          <div id="mapBottomStats" class="grid grid-cols-3 gap-3 mt-4">
+            <!-- JS 동적 업데이트 -->
+          </div>
+        </div>
+
+        <!-- 우측: 호버 프리뷰 카드 (대표 사진 포함) + 소속 부·현 빠른 선택 리스트 -->
+        <div class="lg:col-span-5 flex flex-col gap-5">
+          <!-- 실시간 선택/호버 프리뷰 인포그래픽 카드 -->
+          <div id="previewCard" class="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden transition-all">
+            <!-- JS로 동적 렌더링 -->
+          </div>
+
+          <!-- 해당 지방 소속 부/현 빠른 선택 리스트 -->
+          <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-5">
+            <div class="flex items-center justify-between mb-3.5">
+              <h2 id="quickListHeading" class="text-sm font-extrabold text-slate-900">규슈 7개 현 바로가기</h2>
+              <span class="text-xs text-slate-400">클릭 시 세부 페이지 이동</span>
+            </div>
+            <div id="prefQuickList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2">
+              <!-- JS로 동적 렌더링 -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- STEP 3: 부/현별 세부 인포그래픽 페이지 (대표 사진 포함) -->
+    <!-- ========================================================= -->
+    <section id="detailView" class="hidden animate-fade-up">
+      <!-- 상단 브레드크럼 & 같은 지방 내 다른 현 빠른 전환 바 -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+        <div class="flex items-center gap-2">
+          <button onclick="backToRegionMap()" class="inline-flex items-center gap-2 text-sm font-bold text-slate-600 hover:text-slate-900 transition-colors">
+            <span class="w-8 h-8 rounded-xl bg-white border border-slate-200 flex items-center justify-center shadow-sm">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+            </span>
+            <span id="backToMapLabel">규슈 전체 지도로 돌아가기</span>
+          </button>
+        </div>
+
+        <!-- 같은 지방 소속 부/현 빠른 스위처 -->
+        <div id="detailSwitcher" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+          <!-- JS로 렌더링 -->
+        </div>
+      </div>
+
+      <!-- 세부 페이지 본문 컨테이너 (JS 동적 렌더링) -->
+      <div id="detailContent"></div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- MODAL: 내 관심 명소 (규슈 & 간사이 통합 버킷리스트) -->
+  <!-- ========================================================= -->
+  <div id="planModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden animate-fade-up">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-extrabold text-slate-900">내 일본 여행 관심 명소</h3>
+          <p class="text-xs text-slate-500 mt-0.5">규슈와 간사이 세부 페이지에서 담은 명소를 한눈에 모아보세요.</p>
+        </div>
+        <button onclick="closePlanModal()" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="planModalList" class="p-6 overflow-y-auto flex-1 space-y-3">
+        <!-- JS 동적 렌더링 -->
+      </div>
+
+      <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between gap-2">
+        <button onclick="clearSavedSpots()" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 transition-colors">
+          전체 비우기
+        </button>
+        <button onclick="copySavedSpots()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-900 text-white hover:bg-slate-800 transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 0 002 2z" />
+          </svg>
+          <span>일정 텍스트 복사</span>
+        </button>
+      </div>
     </div>
+  </div>
 
-    <script>
-        /**
-         * 1. 12월 한정 일본 대표 여행지 6선 데이터
-         */
-        const DESTINATIONS = {
-            tokyo: {
-                id: 'tokyo',
-                name: '도쿄',
-                enName: 'Tokyo',
-                tagline: '반짝이는 크리스마스 일루미네이션과 트렌디한 연말 데이트',
-                description: '화려한 도심 야경과 탄탄한 대중교통, 미슐랭 미식까지 모두 갖춘 12월 최고의 커플 여행지입니다. 맑은 겨울 하늘 아래 선명하게 보이는 후지산과 도심 곳곳의 크리스마스 마켓이 연말 분위기를 극대화해 줍니다.',
-                tags: ['#롯폰기일루미네이션', '#연말도심데이트', '#오마카세', '#겨울후지산뷰'],
-                budget: '110~150만원',
-                duration: '3박 4일',
-                flight: '약 2시간 20분',
-                activities: [
-                    '롯폰기 힐즈 케야키자카 & 마루노우치 거리 일루미네이션 산책',
-                    '시부야 스카이 전망대에서 감상하는 맑은 12월 석양과 도쿄 야경',
-                    '도쿄 디즈니씨 또는 아자부다이 힐즈 크리스마스 마켓 방문'
-                ],
-                foods: [
-                    '겨울 제철 생선으로 즐기는 정통 오마카세 스시',
-                    '추운 밤 몸을 녹여주는 고급 와규 스키야키 & 몬자야키',
-                    '오모테산도·긴자 감성 카페의 12월 한정 딸기 파르페'
-                ],
-                tip: '12월 도쿄는 서울보다 덜 춥지만(평균 5~12℃) 일교차가 크고 해가 오후 4시 반경 일찍 집니다. 일루미네이션 명소와 전망대 티켓은 최소 2~3주 전에 예약하세요.',
-                heroClass: 'bg-gradient-to-br from-rose-600 via-pink-600 to-indigo-700',
-                badgeColor: 'bg-rose-500',
-                image: 'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=1000&q=80',
-                fallbackText: 'Tokyo+Winter',
-                svg: `<svg viewBox="0 0 100 100" fill="none" class="w-full h-full"><circle cx="50" cy="50" r="46" fill="rgba(255,255,255,0.18)"/><path d="M50 16L43 52H57L50 16Z" fill="#FFF"/><path d="M41 52L34 82H44L47 68H53L56 82H66L59 52H41Z" fill="#FFE4E6"/><rect x="38" y="48" width="24" height="5" rx="2" fill="#FFF"/><circle cx="30" cy="30" r="3" fill="#FDE047"/><circle cx="72" cy="36" r="2.5" fill="#FDE047"/></svg>`
-            },
-            osaka: {
-                id: 'osaka',
-                name: '오사카',
-                enName: 'Osaka',
-                tagline: '활기찬 연말 빛 축제와 실패 없는 겨울 먹방 천국',
-                description: '화려한 네온사인과 미도스지 일루미네이션, 유니버설 스튜디오 재팬의 크리스마스까지 즐길 거리가 넘치는 도시입니다. 찬 바람을 맞으며 따끈한 길거리 음식과 철판 요리를 나누어 먹는 재미가 쏠쏠합니다.',
-                tags: ['#미도스지빛축제', '#USJ크리스마스', '#겨울먹방', '#활기찬연말'],
-                budget: '85~120만원',
-                duration: '2박 3일 ~ 3박 4일',
-                flight: '약 1시간 50분',
-                activities: [
-                    '유니버설 스튜디오 재팬(USJ) 12월 한정 크리스마스 트리 & 퍼레이드',
-                    '도톤보리 강변 야경 & 미도스지 일루미네이션 거리 걷기',
-                    '우메다 공중정원 전망대 & 독일식 크리스마스 마켓 구경'
-                ],
-                foods: [
-                    '갓 구워 김이 모락모락 나는 타코야키 & 철판 오코노미야키',
-                    '겨울밤 웨이팅도 아깝지 않은 로컬 오뎅바 & 꼬치튀김(쿠시카츠)',
-                    '진한 국물의 우동·라멘과 따뜻한 갓 구운 치즈케이크'
-                ],
-                tip: '12월 USJ와 도톤보리 인기 맛집은 연말 인파가 매우 많습니다. 익스프레스 패스나 식당 사전 예약을 활용하면 추위 속 웨이팅을 크게 줄일 수 있어요.',
-                heroClass: 'bg-gradient-to-br from-orange-500 via-rose-500 to-purple-700',
-                badgeColor: 'bg-orange-500',
-                image: 'https://images.unsplash.com/photo-1590559899731-a382839e5549?auto=format&fit=crop&w=1000&q=80',
-                fallbackText: 'Osaka+Winter',
-                svg: `<svg viewBox="0 0 100 100" fill="none" class="w-full h-full"><circle cx="50" cy="50" r="46" fill="rgba(255,255,255,0.18)"/><path d="M26 76H74L68 58H32L26 76Z" fill="#FFF"/><path d="M34 58L38 42H62L66 58H34Z" fill="#FFEDD5"/><path d="M30 42H70L64 34H36L30 42Z" fill="#FFF"/><path d="M40 34L50 22L60 34H40Z" fill="#FDE047"/></svg>`
-            },
-            kyoto: {
-                id: 'kyoto',
-                name: '교토',
-                enName: 'Kyoto',
-                tagline: '12월 초 늦단풍과 고요한 겨울 산책이 어우러진 전통 도시',
-                description: '복잡한 도심에서 벗어나 차분하게 걸으며 일본 특유의 고즈넉한 정취를 느끼고 싶은 커플에게 제격입니다. 12월 초의 마지막 단풍과 정갈한 전통 요리, 따뜻한 료칸 감성이 특별한 추억을 만들어 줍니다.',
-                tags: ['#12월늦단풍', '#고즈넉한산책', '#유도후맛집', '#전통감성'],
-                budget: '95~135만원',
-                duration: '2박 3일 ~ 3박 4일',
-                flight: '약 1시간 50분 (간사이 공항)',
-                activities: [
-                    '청수사(기요미즈데라) & 산넨자카·니넨자카 이른 아침 커플 산책',
-                    '아라시야마 대나무 숲길과 겨울 강변의 도게츠교 감상',
-                    '기온 거리와 카모가와 강변을 따라 걷는 로맨틱한 저녁 데이트'
-                ],
-                foods: [
-                    '차가운 겨울 공기에 딱 맞는 교토 명물 유도후(따뜻한 두부 전골)',
-                    '계절의 미학을 담은 정갈한 교토식 카이세키 & 오반자이 정식',
-                    '우지산 진한 말차 파르페, 호지차 라떼와 전통 화과자'
-                ],
-                tip: '교토는 분지 지형이라 12월 아침·저녁 체감 온도가 오사카보다 훨씬 낮습니다. 많이 걷게 되므로 편한 운동화와 따뜻한 핫팩, 목도리를 꼭 챙기세요.',
-                heroClass: 'bg-gradient-to-br from-emerald-700 via-teal-700 to-slate-800',
-                badgeColor: 'bg-emerald-600',
-                image: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1000&q=80',
-                fallbackText: 'Kyoto+Winter',
-                svg: `<svg viewBox="0 0 100 100" fill="none" class="w-full h-full"><circle cx="50" cy="50" r="46" fill="rgba(255,255,255,0.18)"/><path d="M22 36H78V42H22V36Z" fill="#FFF"/><path d="M28 48H72V53H28V48Z" fill="#D1FAE5"/><rect x="33" y="42" width="6" height="36" fill="#FFF"/><rect x="61" y="42" width="6" height="36" fill="#FFF"/><path d="M18 32C35 26 65 26 82 32L78 36H22L18 32Z" fill="#FDE68A"/></svg>`
-            },
-            fukuoka: {
-                id: 'fukuoka',
-                name: '후쿠오카',
-                enName: 'Fukuoka',
-                tagline: '짧은 동선, 따뜻한 겨울 국물, 크리스마스 마켓과 온천까지',
-                description: '공항에서 시내까지 지하철 5~10분! 이동 스트레스가 가장 적어 가볍게 떠나기 좋은 12월 최고의 휴식·미식 도시입니다. 하카타 크리스마스 마켓의 따뜻한 뱅쇼와 근교 유후인 노천탕까지 알차게 즐길 수 있습니다.',
-                tags: ['#초근접동선', '#하카타크리스마스마켓', '#모츠나베', '#유후인온천'],
-                budget: '70~105만원',
-                duration: '2박 3일',
-                flight: '약 1시간 20분',
-                activities: [
-                    '하카타역 & 텐진 크리스마스 마켓에서 한정판 머그컵에 뱅쇼 마시기',
-                    '유후인 또는 다자이후 근교 당일치기 & 노천 온천 힐링',
-                    '나카스 강변 야경 감상 및 캐널시티·텐진 지하상가 쇼핑'
-                ],
-                foods: [
-                    '겨울밤 소주·하이볼과 찰떡궁합인 진한 국물의 모츠나베(곱창전골)',
-                    '원조 하카타 돈코츠 라멘 & 나카스 야타이(포장마차) 꼬치구이',
-                    '12월 제철을 맞은 후쿠오카 특산품 아마오우 딸기 디저트'
-                ],
-                tip: '하카타와 텐진 크리스마스 마켓에서는 매년 디자인이 바뀌는 한정판 머그컵에 뱅쇼나 핫초코를 담아줍니다. 커플 기념품으로 딱 좋아요!',
-                heroClass: 'bg-gradient-to-br from-amber-600 via-rose-600 to-red-700',
-                badgeColor: 'bg-amber-500',
-                image: 'https://images.unsplash.com/photo-1578469645742-46cae010e5d4?auto=format&fit=crop&w=1000&q=80',
-                fallbackText: 'Fukuoka+Winter',
-                svg: `<svg viewBox="0 0 100 100" fill="none" class="w-full h-full"><circle cx="50" cy="50" r="46" fill="rgba(255,255,255,0.18)"/><path d="M24 56H76C76 70 64 78 50 78C36 78 24 70 24 56Z" fill="#FFF"/><path d="M36 44C36 38 40 36 40 30" stroke="#FEF08A" stroke-width="3.5" stroke-linecap="round"/><path d="M50 42C50 36 54 34 54 28" stroke="#FEF08A" stroke-width="3.5" stroke-linecap="round"/><path d="M64 44C64 38 68 36 68 30" stroke="#FEF08A" stroke-width="3.5" stroke-linecap="round"/></svg>`
-            },
-            sapporo: {
-                id: 'sapporo',
-                name: '삿포로 (홋카이도)',
-                enName: 'Sapporo',
-                tagline: '영화 속 화이트 크리스마스와 눈꽃 온천의 로맨틱한 겨울왕국',
-                description: '추위와 눈길마저 낭만으로 즐길 수 있다면 12월의 삿포로는 단연 압도적인 선택지입니다. 소복이 쌓인 눈밭을 걸으며 즐기는 오타루 운하, 비에이 설경 투어, 그리고 뜨끈한 수프카레와 털게 요리가 겨울 여행의 정점을 찍어줍니다.',
-                tags: ['#화이트크리스마스', '#오타루운하설경', '#수프카레', '#눈꽃온천'],
-                budget: '120~165만원',
-                duration: '3박 4일 ~ 4박 5일',
-                flight: '약 2시간 45분',
-                activities: [
-                    '오도리 공원 화이트 일루미네이션 & 뮌헨 크리스마스 마켓',
-                    '눈 덮인 오타루 운하 야경 산책 & 오르골당 구경',
-                    '비에이·후라노 설원 일일 버스 투어 & 조잔케이 설경 노천탕'
-                ],
-                foods: [
-                    '살이 꽉 찬 홋카이도 겨울 제철 털게·대게 요리 & 카이센동',
-                    '얼어붙은 몸을 단번에 녹여주는 향긋한 삿포로 수프카레 & 미소라멘',
-                    '화롯불에 구워 먹는 징기스칸 양고기와 삿포로 클래식 생맥주'
-                ],
-                tip: '12월 삿포로는 눈길이 매우 미끄럽습니다. 방수·방한 부츠를 신거나 현지 편의점에서 신발용 아이젠을 구매해 착용하면 훨씬 안전하게 다닐 수 있어요.',
-                heroClass: 'bg-gradient-to-br from-sky-600 via-blue-700 to-indigo-900',
-                badgeColor: 'bg-sky-500',
-                image: 'https://images.unsplash.com/photo-1542640244-7e672d6cef4e?auto=format&fit=crop&w=1000&q=80',
-                fallbackText: 'Sapporo+Snow',
-                svg: `<svg viewBox="0 0 100 100" fill="none" class="w-full h-full"><circle cx="50" cy="50" r="46" fill="rgba(255,255,255,0.18)"/><path d="M50 20V80M24 35L76 65M76 35L24 65" stroke="#FFF" stroke-width="4.5" stroke-linecap="round"/><circle cx="50" cy="50" r="8" fill="#BAE6FD"/><circle cx="50" cy="24" r="3" fill="#FFF"/><circle cx="50" cy="76" r="3" fill="#FFF"/></svg>`
-            },
-            okinawa: {
-                id: 'okinawa',
-                name: '오키나와',
-                enName: 'Okinawa',
-                tagline: '한겨울 추위를 피해 떠나는 평균 19℃ 포근한 에메랄드빛 휴양',
-                description: '두꺼운 패딩과 인파를 피해 둘만의 여유로운 휴식을 원한다면 12월의 오키나와가 정답입니다. 선선한 가을 날씨 속에서 렌터카로 해안 도로를 달리고, 야자수 아래 이국적인 크리스마스 분위기를 만끽할 수 있습니다.',
-                tags: ['#따뜻한12월피한지', '#해안도로드라이브', '#여유로운휴양', '#아구흑돼지'],
-                budget: '95~135만원',
-                duration: '3박 4일',
-                flight: '약 2시간 20분',
-                activities: [
-                    '코우리 대교 & 만좌모 에메랄드빛 바다 렌터카 드라이브',
-                    '아메리칸 빌리지의 야자수 크리스마스 트리 & 이국적인 선셋 감상',
-                    '츄라우미 수족관 관람 및 오션뷰 리조트에서 여유로운 호캉스'
-                ],
-                foods: [
-                    '오키나와 특산 아구(흑돼지) 샤부샤부 & 스테이크',
-                    '담백하고 깊은 국물의 오키나와 로컬 소바 & 타코라이스',
-                    '바다를 보며 즐기는 블루씰 아이스크림과 오리온 생맥주'
-                ],
-                tip: '12월 오키나와는 해수욕은 어렵지만 낮 기온 18~21℃로 여행하기 가장 쾌적한 시기입니다. 바닷바람이 불 수 있으니 가벼운 바람막이나 가디건을 챙기세요.',
-                heroClass: 'bg-gradient-to-br from-cyan-500 via-teal-500 to-blue-600',
-                badgeColor: 'bg-cyan-500',
-                image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80',
-                fallbackText: 'Okinawa+Ocean',
-                svg: `<svg viewBox="0 0 100 100" fill="none" class="w-full h-full"><circle cx="50" cy="50" r="46" fill="rgba(255,255,255,0.18)"/><circle cx="64" cy="34" r="10" fill="#FDE047"/><path d="M20 62C28 56 36 56 44 62C52 68 60 68 68 62C74 58 78 58 82 60" stroke="#FFF" stroke-width="5" stroke-linecap="round"/><path d="M22 74C30 68 38 68 46 74C54 80 62 80 70 74C75 71 78 71 80 72" stroke="#CFFAFE" stroke-width="4" stroke-linecap="round"/></svg>`
-            }
-        };
+  <!-- 토스트 알림 -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl bg-slate-900 text-white text-xs sm:text-sm font-semibold shadow-xl opacity-0 pointer-events-none transition-all duration-300 translate-y-2">
+    알림 메시지
+  </div>
 
-        /**
-         * 2. 12월 여행 허용치 & 블라인드 취향 퀴즈 데이터 (총 7문항)
-         * - 테스트 시작 시 질문 순서가 무작위로 섞입니다.
-         * - shuffleOptions: true 인 문항은 도시 편견을 없애기 위해 선택지 순서도 무작위로 배치됩니다.
-         */
-        const QUESTIONS = [
-            {
-                id: 'walking',
-                category: '도보 허용치',
-                title: '12월 찬 바람 속에서 한 번에 걸을 수 있는 도보 허용치는?',
-                subtitle: '역에서 숙소나 다음 명소로 이동할 때 무리 없다고 느끼는 기준을 골라주세요.',
-                layout: 'list',
-                shuffleOptions: false,
-                options: [
-                    {
-                        emoji: '🚕',
-                        label: '도보 10분 이내! 많이 걷는 건 힘들어요',
-                        desc: '동선이 짧고 역 바로 앞이거나 차량으로 편하게 이동하는 게 최고',
-                        shortTag: '도보 10분 이내',
-                        scores: { fukuoka: 4, okinawa: 4, osaka: 2 }
-                    },
-                    {
-                        emoji: '👟',
-                        label: '15~20분 정도는 구경하며 걸을 수 있어요',
-                        desc: '적당히 걸으며 거리 풍경도 보고 중간중간 카페에서 쉬는 스타일',
-                        shortTag: '도보 20분 OK',
-                        scores: { osaka: 3, sapporo: 3, fukuoka: 2, tokyo: 2 }
-                    },
-                    {
-                        emoji: '🥾',
-                        label: '30분 이상 산책도 거뜬해요!',
-                        desc: '골목길, 사찰, 도심 야경을 두 발로 누비는 게 진짜 여행이죠',
-                        shortTag: '도보 30분+ 거뜬',
-                        scores: { kyoto: 5, tokyo: 4, sapporo: 2 }
-                    }
-                ]
-            },
-            {
-                id: 'weather',
-                category: '12월 추위 & 눈길 허용치',
-                title: '12월 현지 날씨, 어느 정도의 추위까지 괜찮으신가요?',
-                subtitle: '겨울 옷차림과 체감 추위에 대한 나의 허용 범위를 선택해 주세요.',
-                layout: 'list',
-                shuffleOptions: false,
-                options: [
-                    {
-                        emoji: '🌤️',
-                        label: '추운 건 딱 질색! 가벼운 외투로 다닐 수 있었으면',
-                        desc: '두꺼운 패딩 대신 포근한 바람을 맞으며 여유롭게 다니고 싶어요',
-                        shortTag: '추위 NO·포근함 선호',
-                        scores: { okinawa: 5, fukuoka: 2 }
-                    },
-                    {
-                        emoji: '🧣',
-                        label: '서울보다 덜 추운 적당한 겨울 공기(5~12℃)면 OK',
-                        desc: '코트나 경량패딩에 목도리 정도면 충분히 돌아다닐 수 있어요',
-                        shortTag: '적당한 겨울 공기 OK',
-                        scores: { tokyo: 3, osaka: 3, fukuoka: 3, kyoto: 2 }
-                    },
-                    {
-                        emoji: '❄️',
-                        label: '영하권 추위와 미끄러운 눈길도 낭만이라면 완전 OK!',
-                        desc: '방한 부츠와 핫팩으로 무장하고 제대로 된 설경을 즐기고 싶어요',
-                        shortTag: '영하·눈길 낭만 OK',
-                        scores: { sapporo: 5, kyoto: 1 }
-                    }
-                ]
-            },
-            {
-                id: 'stay',
-                category: '숙소 형태 허용치',
-                title: '예산에 맞춰 숙소를 고를 때, 어떤 형태까지 허용 가능하신가요?',
-                subtitle: '숙소 크기, 위치, 분위기 중 타협할 수 있는 기준을 골라주세요.',
-                layout: 'list',
-                shuffleOptions: true,
-                options: [
-                    {
-                        emoji: '🏙️',
-                        label: '방이 좀 좁아도 역세권·도심 한복판이면 OK!',
-                        desc: '잠만 편히 자면 충분! 컴팩트한 비즈니스 호텔도 접근성만 좋으면 만족',
-                        shortTag: '역세권 소형숙소 OK',
-                        scores: { tokyo: 4, osaka: 4, fukuoka: 3 }
-                    },
-                    {
-                        emoji: '♨️',
-                        label: '번화가에서 조금 떨어져도 다다미·온천 감성이 좋아요',
-                        desc: '이동 시간이 조금 늘어나더라도 일본 전통 분위기나 온천욕이 중요해요',
-                        shortTag: '전통·온천 숙소 선호',
-                        scores: { kyoto: 4, fukuoka: 3, sapporo: 2 }
-                    },
-                    {
-                        emoji: '🛏️',
-                        label: '캐리어 2개 넉넉히 펼칠 넓은 객실·뷰가 중요해요',
-                        desc: '답답한 숙소는 싫어요! 리조트형이나 여유로운 크기의 숙소 선호',
-                        shortTag: '넓은 객실·뷰 중시',
-                        scores: { okinawa: 5, sapporo: 3, tokyo: 1 }
-                    }
-                ]
-            },
-            {
-                id: 'transport',
-                category: '이동 & 환승 허용치',
-                title: '현지에서 감당할 수 있는 이동 스트레스 허용치는?',
-                subtitle: '공항 이동부터 시내·근교 이동까지 편하게 느끼는 방식을 골라주세요.',
-                layout: 'list',
-                shuffleOptions: true,
-                options: [
-                    {
-                        emoji: '✈️',
-                        label: '복잡한 환승은 싫어요! 공항에서 가깝고 단순한 동선',
-                        desc: '비행기에서 내리자마자 금방 시내에 닿고 헤맬 일 없는 곳이 좋아요',
-                        shortTag: '단순 동선·초근접',
-                        scores: { fukuoka: 5, osaka: 2 }
-                    },
-                    {
-                        emoji: '🚇',
-                        label: '지하철 노선이 복잡해도 환승하며 다니는 건 자신 있어요',
-                        desc: '구글맵 보면서 척척 갈아타고 도시 구석구석 누비는 게 재밌어요',
-                        shortTag: '지하철 환승 거뜬',
-                        scores: { tokyo: 5, osaka: 4, kyoto: 3 }
-                    },
-                    {
-                        emoji: '🚗',
-                        label: '대중교통보다 렌터카 운전이나 일일투어 버스가 편해요',
-                        desc: '짐 싣고 자유롭게 드라이브하거나 버스로 편하게 명소만 쏙쏙!',
-                        shortTag: '렌터카·투어버스 선호',
-                        scores: { okinawa: 5, sapporo: 4 }
-                    }
-                ]
-            },
-            {
-                id: 'crowd',
-                category: '인파 & 웨이팅 허용치',
-                title: '12월 연말 시즌, 인기 맛집이나 명소 웨이팅은 어디까지 괜찮나요?',
-                subtitle: '북적이는 연말 분위기 속에서 기다릴 수 있는 한계치를 골라주세요.',
-                layout: 'list',
-                shuffleOptions: false,
-                options: [
-                    {
-                        emoji: '🔥',
-                        label: '30분~1시간 줄 서는 것도 핫플·맛집이라면 기꺼이 OK!',
-                        desc: '사람 많고 북적여야 연말 여행 기분이 나죠! 웨이팅 감수 가능',
-                        shortTag: '웨이팅 1시간 OK',
-                        scores: { tokyo: 4, osaka: 4, sapporo: 2 }
-                    },
-                    {
-                        emoji: '⏱️',
-                        label: '15~20분 정도만! 적당히 활기찬 분위기면 좋아요',
-                        desc: '너무 오래 기다리는 건 지치지만 어느 정도의 활기는 괜찮아요',
-                        shortTag: '웨이팅 20분 이내',
-                        scores: { fukuoka: 4, sapporo: 3, kyoto: 2 }
-                    },
-                    {
-                        emoji: '🍃',
-                        label: '줄 서고 인파에 치이는 건 딱 질색! 여유로운 게 최고',
-                        desc: '웨이팅 없이 한적하고 느긋하게 우리 둘만의 시간을 보내고 싶어요',
-                        shortTag: '웨이팅 NO·한적함 선호',
-                        scores: { okinawa: 5, kyoto: 4 }
-                    }
-                ]
-            },
-            {
-                id: 'food',
-                category: '12월 필수 미식',
-                title: '이번 12월 여행에서 "이 음식만큼은 꼭 먹고 싶다!" 하는 메뉴는?',
-                subtitle: '도시 이름은 숨겼어요! 예시 사진을 보고 가장 군침 도는 메뉴를 골라주세요.',
-                layout: 'grid',
-                shuffleOptions: true,
-                options: [
-                    {
-                        emoji: '🍲',
-                        label: '진한 곱창전골(모츠나베) & 원조 돈코츠 라멘',
-                        desc: '겨울밤 야타이(포장마차)에서 즐기는 따끈한 국물과 딸기 디저트',
-                        shortTag: '모츠나베·라멘 필수',
-                        image: 'https://images.unsplash.com/photo-1557872943-16a5ac26437e?auto=format&fit=crop&w=600&q=80',
-                        fallbackText: 'Motsunabe+Ramen',
-                        scores: { fukuoka: 5, osaka: 1 }
-                    },
-                    {
-                        emoji: '🐙',
-                        label: '갓 구운 타코야키, 철판 오코노미야키 & 오뎅바',
-                        desc: '찬 바람 맞으며 호호 불어 먹는 길거리 음식과 시원한 생맥주',
-                        shortTag: '타코야키·철판요리 필수',
-                        image: 'https://images.unsplash.com/photo-1580822184713-fc5400e7fe10?auto=format&fit=crop&w=600&q=80',
-                        fallbackText: 'Takoyaki+StreetFood',
-                        scores: { osaka: 5, fukuoka: 1 }
-                    },
-                    {
-                        emoji: '🍣',
-                        label: '겨울 제철 오마카세 스시 & 정통 와규 스키야키',
-                        desc: '연말 분위기를 제대로 살려줄 미슐랭 맛집과 트렌디한 디저트',
-                        shortTag: '오마카세·스키야키 필수',
-                        image: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=600&q=80',
-                        fallbackText: 'Omakase+Sukiyaki',
-                        scores: { tokyo: 5, kyoto: 1 }
-                    },
-                    {
-                        emoji: '🍵',
-                        label: '따뜻한 유도후(두부 전골), 카이세키 & 진한 말차',
-                        desc: '자극적이지 않고 정갈하게 속을 채워주는 일본 전통 겨울 미식',
-                        shortTag: '유도후·말차 필수',
-                        image: 'https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=600&q=80',
-                        fallbackText: 'Yudofu+Matcha',
-                        scores: { kyoto: 5 }
-                    },
-                    {
-                        emoji: '🦀',
-                        label: '살이 꽉 찬 제철 털게, 향긋한 수프카레 & 징기스칸',
-                        desc: '추운 겨울에 먹어야 제맛인 화롯불 양고기 구이와 신선한 해산물',
-                        shortTag: '털게·수프카레 필수',
-                        image: 'https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=600&q=80',
-                        fallbackText: 'Crab+SoupCurry',
-                        scores: { sapporo: 5 }
-                    },
-                    {
-                        emoji: '🥩',
-                        label: '부드러운 흑돼지 샤부샤부, 로컬 소바 & 블루씰 아이스크림',
-                        desc: '담백한 국물과 달콤한 남국 디저트로 즐기는 이국적인 미식',
-                        shortTag: '흑돼지 샤부·소바 필수',
-                        image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80',
-                        fallbackText: 'Pork+ShabuShabu',
-                        scores: { okinawa: 5 }
-                    }
-                ]
-            },
-            {
-                id: 'scene',
-                category: '12월 필수 풍경',
-                title: '12월 여행 중, 연인과 꼭 마주하고 싶은 순간은?',
-                subtitle: '무작위로 배치된 6가지 겨울 장면 중 가장 설레는 한 가지를 골라주세요.',
-                layout: 'grid',
-                shuffleOptions: true,
-                options: [
-                    {
-                        emoji: '✨',
-                        label: '빌딩 숲을 수놓는 화려한 크리스마스 일루미네이션',
-                        desc: '반짝이는 대도시 거리와 맑은 겨울 하늘 너머 선명한 후지산 뷰',
-                        shortTag: '도심 일루미네이션',
-                        image: 'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=600&q=80',
-                        fallbackText: 'City+Illumination',
-                        scores: { tokyo: 4, osaka: 2 }
-                    },
-                    {
-                        emoji: '☃️',
-                        label: '눈이 소복이 쌓인 운하와 화이트 크리스마스 설원',
-                        desc: '영화 속 한 장면처럼 새하얀 눈밭을 함께 걷는 로맨틱한 겨울',
-                        shortTag: '화이트 크리스마스 설경',
-                        image: 'https://images.unsplash.com/photo-1542640244-7e672d6cef4e?auto=format&fit=crop&w=600&q=80',
-                        fallbackText: 'Snow+Canal',
-                        scores: { sapporo: 5 }
-                    },
-                    {
-                        emoji: '🍁',
-                        label: '12월 초 마지막 늦단풍과 고요한 대나무 숲 산책',
-                        desc: '차분한 겨울 공기 속 전통 거리와 고즈넉한 사찰 데이트',
-                        shortTag: '늦단풍·전통 산책',
-                        image: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=600&q=80',
-                        fallbackText: 'Winter+Temple',
-                        scores: { kyoto: 5 }
-                    },
-                    {
-                        emoji: '🍷',
-                        label: '크리스마스 마켓의 따뜻한 뱅쇼 & 노천 온천 물안개',
-                        desc: '유럽 감성 연말 마켓과 근교 온천 마을을 한 번에 즐기는 하루',
-                        shortTag: '크리스마스마켓·온천',
-                        image: 'https://images.unsplash.com/photo-1578469645742-46cae010e5d4?auto=format&fit=crop&w=600&q=80',
-                        fallbackText: 'Christmas+Market+Onsen',
-                        scores: { fukuoka: 5, kyoto: 1 }
-                    },
-                    {
-                        emoji: '🌊',
-                        label: '에메랄드빛 해안 도로 드라이브 & 야자수 트리',
-                        desc: '한겨울 추위를 잊게 해주는 포근한 햇살과 푸른 바다 전망',
-                        shortTag: '따뜻한 바다 드라이브',
-                        image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80',
-                        fallbackText: 'Warm+Ocean+Drive',
-                        scores: { okinawa: 5 }
-                    },
-                    {
-                        emoji: '🎢',
-                        label: '화려한 테마파크 크리스마스 & 네온사인 강변 야경',
-                        desc: '신나는 어트랙션과 활기찬 연말 빛 축제 속에서 에너지 충전',
-                        shortTag: '테마파크·활기찬 야경',
-                        image: 'https://images.unsplash.com/photo-1590559899731-a382839e5549?auto=format&fit=crop&w=600&q=80',
-                        fallbackText: 'ThemePark+Night',
-                        scores: { osaka: 5, tokyo: 1 }
-                    }
-                ]
-            }
-        ];
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT DATA & APPLICATION LOGIC -->
+  <!-- ========================================================= -->
+  <script>
+    /**
+     * 지방별 메타 데이터 (규슈 / 간사이)
+     */
+    const REGION_META = {
+      kyushu: {
+        id: 'kyushu',
+        name: '규슈 지방',
+        enName: 'KYUSHU',
+        countLabel: '7개 현',
+        badgeText: 'STEP 02 · 규슈 7현 선택',
+        title: '한눈에 보는 규슈 7개 현 관광 지도',
+        subtitle: '지도에서 궁금한 현을 클릭하면 대표 사진, 필수 명소, 로컬 미식이 정리된 세부 페이지로 이동합니다.',
+        svgHeader: 'KYUSHU MAP · 7 PREFECTURES',
+        listHeading: '규슈 7개 현 바로가기',
+        backLabel: '규슈 전체 지도로 돌아가기',
+        prefOrder: ['fukuoka', 'saga', 'nagasaki', 'oita', 'kumamoto', 'miyazaki', 'kagoshima'],
+        defaultPref: 'fukuoka',
+        stats: [
+          { value: '7개 현', label: '북부·중부·남부 규슈', color: 'text-slate-900' },
+          { value: '28+ 명소', label: '대표 사진 & 핵심 코스', color: 'text-rose-600' },
+          { value: '1시간 20분', label: '인천 → 후쿠오카 직항', color: 'text-emerald-600' }
+        ]
+      },
+      kansai: {
+        id: 'kansai',
+        name: '간사이 지방',
+        enName: 'KANSAI',
+        countLabel: '2부 4현',
+        badgeText: 'STEP 02 · 간사이 2부 4현 선택',
+        title: '한눈에 보는 간사이 2부 4현 관광 지도',
+        subtitle: '오사카·교토·효고·나라·시가·와카야마 중 원하는 지역을 클릭해 상세 가이드를 확인하세요.',
+        svgHeader: 'KANSAI MAP · 6 PREFECTURES',
+        listHeading: '간사이 2부 4현 바로가기',
+        backLabel: '간사이 전체 지도로 돌아가기',
+        prefOrder: ['osaka', 'kyoto', 'hyogo', 'nara', 'shiga', 'wakayama'],
+        defaultPref: 'osaka',
+        stats: [
+          { value: '2부 4현', label: '오사카·교토 및 인접 4현', color: 'text-slate-900' },
+          { value: '24+ 명소', label: '세계유산 & 테마파크', color: 'text-indigo-600' },
+          { value: '1시간 45분', label: '인천 → 간사이 공항 직항', color: 'text-emerald-600' }
+        ]
+      }
+    };
 
-        // 앱 상태 관리 변수
-        let activeQuestions = []; // 테스트 시작 시 무작위로 섞인 질문 배열
-        let currentQuestionIndex = 0;
-        let userAnswers = []; // 각 질문에서 선택한 옵션 인덱스 저장
-        let currentResultCityId = null;
-        let toastTimer = null;
+    /**
+     * 규슈(7현) + 간사이(6부·현) 전체 상세 데이터 (대표 사진 및 명소별 사진 포함)
+     */
+    const PREFECTURE_DATA = {
+      /* ==================== 규슈 지방 (KYUSHU) ==================== */
+      fukuoka: {
+        id: 'fukuoka',
+        regionGroup: 'kyushu',
+        name: '후쿠오카현',
+        shortName: '후쿠오카',
+        enName: 'Fukuoka',
+        jpName: '福岡県',
+        region: '규슈 · 북부',
+        themes: ['city', 'history'],
+        accentBg: 'bg-rose-500',
+        accentLight: 'bg-rose-50',
+        accentText: 'text-rose-700',
+        accentBorder: 'border-rose-200',
+        hex: '#FB7185',
+        emoji: '🍜',
+        heroImg: 'https://images.unsplash.com/photo-1570459027562-4a916cc6113f?auto=format&fit=crop&w=1000&q=80',
+        slogan: '규슈 여행의 관문, 미식과 쇼핑이 공존하는 컴팩트 시티',
+        summary: '공항에서 시내까지 지하철로 단 5분! 돈코츠 라멘과 모츠나베, 포장마차(야타이) 미식부터 다자이후 텐만구·모지코 레트로까지 알차게 즐길 수 있습니다.',
+        metrics: {
+          access: '공항 → 하카타역 5분',
+          stay: '추천 2박 3일',
+          bestSeason: '연중 무휴 (봄·가을 최적)',
+          transport: '지하철·니시테츠 버스'
+        },
+        tags: ['#미식천국', '#쇼핑메카', '#접근성최고'],
+        spots: [
+          {
+            id: 'fk-1',
+            name: '다자이후 텐만구',
+            category: '역사·신사',
+            img: 'https://images.unsplash.com/photo-1528360983277-13d401cdc186?auto=format&fit=crop&w=700&q=80',
+            desc: '학문의 신을 모시는 유서 깊은 신사로, 6,000여 그루의 매화나무와 건축가 쿠마 겐고가 설계한 스타벅스 매장이 유명합니다.',
+            tip: '참배길에서 갓 구운 명물 떡 "우메가에모치"를 꼭 맛보세요.'
+          },
+          {
+            id: 'fk-2',
+            name: '캐널시티 하카타 & 나카스 야타이',
+            category: '쇼핑·야경',
+            img: 'https://images.unsplash.com/photo-1554797589-7241bb691973?auto=format&fit=crop&w=700&q=80',
+            desc: '운하가 흐르는 대형 복합 쇼핑몰의 분수쇼를 즐긴 뒤, 해 질 녘 나카스 강변 포장마차 거리에서 현지 분위기를 만끽할 수 있습니다.',
+            tip: '야타이는 저녁 6시 30분 전후에 방문하면 대기 시간을 줄일 수 있습니다.'
+          },
+          {
+            id: 'fk-3',
+            name: '후쿠오카 타워 & 모모치 해변',
+            category: '전망·해변',
+            img: 'https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=700&q=80',
+            desc: '높이 234m의 해변 타워에서 하카타만의 탁 트인 일몰과 360도 파노라마 야경을 감상할 수 있는 대표 데이트 코스입니다.',
+            tip: '일몰 30분 전에 입장하면 노을과 야경을 한 번에 감상할 수 있습니다.'
+          },
+          {
+            id: 'fk-4',
+            name: '모지코 레트로 지구',
+            category: '근대건축',
+            img: 'https://images.unsplash.com/photo-1480796927426-f609979314bd?auto=format&fit=crop&w=700&q=80',
+            desc: '메이지·다이쇼 시대의 서양식 근대 건축물이 그대로 보존된 항구 마을로, 간몬 해협의 정취가 매력적입니다.',
+            tip: '하카타역에서 JR 특급 소닉 또는 신칸센으로 당일치기 코스로 인기입니다.'
+          }
+        ],
+        foods: [
+          { name: '하카타 돈코츠 라멘', desc: '진한 돼지뼈 육수와 얇은 면발의 조화' },
+          { name: '모츠나베', desc: '고소한 대창과 부추·양배추가 어우러진 전골' },
+          { name: '명란덮밥 (멘타이쥬)', desc: '후쿠오카 특산 명란젓을 통째로 올린 별미' }
+        ],
+        itinerary: [
+          { time: '오전', title: '다자이후 텐만구 산책', desc: '하카타역에서 직행 버스로 이동, 신사 참배 및 참배길 디저트' },
+          { time: '오후', title: '텐진 지하상가 & 캐널시티', desc: '트렌디한 편집숍 쇼핑 및 분수쇼 관람' },
+          { time: '일몰', title: '모모치 해변 & 후쿠오카 타워', desc: '해변 산책 후 전망대에서 야경 감상' },
+          { time: '저녁', title: '나카스 강변 모츠나베 & 야타이', desc: '현지 미식으로 하루 마무리' }
+        ],
+        travelTip: '후쿠오카 시내 이동은 교통카드(스이카/하야카켄) 또는 후쿠오카 투어리스트 시티 패스를 활용하면 매우 편리합니다.'
+      },
 
-        /**
-         * 배열 무작위 셔플 헬퍼 (Fisher-Yates 알고리즘)
-         */
-        function shuffleArray(array) {
-            const copy = [...array];
-            for (let i = copy.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [copy[i], copy[j]] = [copy[j], copy[i]];
-            }
-            return copy;
-        }
+      saga: {
+        id: 'saga',
+        regionGroup: 'kyushu',
+        name: '사가현',
+        shortName: '사가',
+        enName: 'Saga',
+        jpName: '佐賀県',
+        region: '규슈 · 북서부',
+        themes: ['onsen', 'history'],
+        accentBg: 'bg-amber-500',
+        accentLight: 'bg-amber-50',
+        accentText: 'text-amber-700',
+        accentBorder: 'border-amber-200',
+        hex: '#FBBF24',
+        emoji: '🏺',
+        heroImg: 'https://images.unsplash.com/photo-1524413840807-0c3cb6fa808d?auto=format&fit=crop&w=1000&q=80',
+        slogan: '천년 미인 온천과 일본 도자기 예술이 숨 쉬는 고요한 소도시',
+        summary: '화려한 대도시에서 벗어나 한적한 료칸 온천, 붉은 도리이가 장관인 신사, 400년 역사의 아리타·이마리 도자기 마을을 여유롭게 즐길 수 있습니다.',
+        metrics: {
+          access: '하카타역 → 특급 50분',
+          stay: '추천 1박 2일',
+          bestSeason: '가을(열기구 축제)·겨울',
+          transport: 'JR 특급·렌터카 추천'
+        },
+        tags: ['#미인온천', '#도자기마을', '#소도시힐링'],
+        spots: [
+          {
+            id: 'sg-1',
+            name: '다케오 온천 & 다케오 시립도서관',
+            category: '온천·건축',
+            img: 'https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=700&q=80',
+            desc: '1,300년 역사의 붉은 누문(로몬)이 상징인 온천 마을과, 스타벅스가 입점한 감각적인 목조 디자인의 시립도서관이 유명합니다.',
+            tip: '온천 후 도서관에서 커피 한 잔과 함께 여유를 즐기는 코스를 추천합니다.'
+          },
+          {
+            id: 'sg-2',
+            name: '유토쿠 이나리 신사',
+            category: '역사·신사',
+            img: 'https://images.unsplash.com/photo-1478436127897-769e1b3f0f36?auto=format&fit=crop&w=700&q=80',
+            desc: '일본 3대 이나리 신사 중 하나로, 가파른 산 중턱에 세워진 붉은 본전과 끝없이 이어지는 도리이 길이 압도적입니다.',
+            tip: '신사 위쪽 전망대까지 오르면 아리아케해와 마을 전경이 한눈에 펼쳐집니다.'
+          },
+          {
+            id: 'sg-3',
+            name: '우레시노 온천 마을',
+            category: '온천·힐링',
+            img: 'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=700&q=80',
+            desc: '일본 3대 미인 온천으로 꼽히며, 피부가 매끄러워지는 탄산수소염 온천수와 고소한 온천 두부로 사랑받습니다.',
+            tip: '무료 족욕탕 "시볼트의 족욕탕"에서 가볍게 피로를 풀어보세요.'
+          },
+          {
+            id: 'sg-4',
+            name: '아리타 & 이마리 도자기 마을',
+            category: '공예·문화',
+            img: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=700&q=80',
+            desc: '일본 최초의 백자 발상지로, 전통 가마터와 감성적인 도자기 갤러리, 도자기 토리이가 있는 도잔 신사를 둘러볼 수 있습니다.',
+            tip: '매년 봄 아리타 도자기 시장 기간에는 전 세계 애호가들이 모입니다.'
+          }
+        ],
+        foods: [
+          { name: '사가규 (최고급 와규)', desc: '입안에서 녹는 마블링의 일본 최상급 소고기' },
+          { name: '우레시노 온천 두부', desc: '온천수로 끓여 뽀얗고 부드럽게 녹아내리는 두부' },
+          { name: '요부코 오징어 활어회', desc: '투명하고 쫄깃한 식감의 명물 활어회' }
+        ],
+        itinerary: [
+          { time: '오전', title: '유토쿠 이나리 신사', desc: '붉은 본전과 도리이 산책길 탐방' },
+          { time: '점심', title: '사가규 철판구이 또는 요부코 오징어', desc: '사가 대표 로컬 미식 체험' },
+          { time: '오후', title: '다케오 시립도서관 & 아리타 마을', desc: '감성 도서관 및 도자기 공방 구경' },
+          { time: '저녁', title: '우레시노·다케오 료칸 온천', desc: '미인 온천수와 가이세키 요리로 휴식' }
+        ],
+        travelTip: '명소들이 사가현 전역에 퍼져 있어 렌터카 여행이 가장 효율적이며, JR 니시큐슈 신칸센을 이용하면 다케오온센·우레시노온센 접근성이 좋습니다.'
+      },
 
-        // DOM 요소 참조
-        const screens = {
-            intro: document.getElementById('screen-intro'),
-            quiz: document.getElementById('screen-quiz'),
-            loading: document.getElementById('screen-loading'),
-            result: document.getElementById('screen-result')
-        };
+      nagasaki: {
+        id: 'nagasaki',
+        regionGroup: 'kyushu',
+        name: '나가사키현',
+        shortName: '나가사키',
+        enName: 'Nagasaki',
+        jpName: '長崎県',
+        region: '규슈 · 서부',
+        themes: ['history', 'city'],
+        accentBg: 'bg-violet-500',
+        accentLight: 'bg-violet-50',
+        accentText: 'text-violet-700',
+        accentBorder: 'border-violet-200',
+        hex: '#A78BFA',
+        emoji: '⛵',
+        heroImg: 'https://images.unsplash.com/photo-1513407030348-c983a97b98d8?auto=format&fit=crop&w=1000&q=80',
+        slogan: '유럽과 일본이 만나는 이국적 항구 도시와 세계 3대 야경',
+        summary: '오랜 개항의 역사가 빚어낸 서양식 저택과 성당, 네덜란드풍 테마파크 하우스텐보스, 그리고 보석처럼 빛나는 이나사야마 야경이 기다립니다.',
+        metrics: {
+          access: '하카타역 → 신칸센 1시간 20분',
+          stay: '추천 1박 2일 ~ 2박',
+          bestSeason: '봄(튤립)·가을·겨울(야경)',
+          transport: '노면전차(트램)·JR'
+        },
+        tags: ['#세계3대야경', '#이국적정취', '#하우스텐보스'],
+        spots: [
+          {
+            id: 'ng-1',
+            name: '하우스텐보스',
+            category: '테마파크',
+            img: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=80',
+            desc: '중세 네덜란드의 운하와 풍차, 유럽식 거리를 그대로 재현한 일본 최대 규모의 리조트형 테마파크입니다.',
+            tip: '밤에는 일본 최대급 일루미네이션 "빛의 왕국"이 펼쳐지니 저녁까지 머무는 것을 추천합니다.'
+          },
+          {
+            id: 'ng-2',
+            name: '이나사야마 전망대',
+            category: '야경·전망',
+            img: 'https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?auto=format&fit=crop&w=700&q=80',
+            desc: '모나코, 상하이와 함께 세계 신(新) 3대 야경으로 선정된 명소로, 항구 지형이 만들어내는 입체적인 야경이 황홀합니다.',
+            tip: '로프웨이나 슬로프카를 이용해 정상 전망대까지 편리하게 오를 수 있습니다.'
+          },
+          {
+            id: 'ng-3',
+            name: '글로버 가든 & 오우라 천주당',
+            category: '역사·건축',
+            img: 'https://images.unsplash.com/photo-1526481280693-3bfa7568e0f3?auto=format&fit=crop&w=700&q=80',
+            desc: '일본 최고(最古)의 목조 서양식 저택 정원과 국보로 지정된 고딕 양식 성당이 언덕 위에 어우러져 있습니다.',
+            tip: '글로버 가든 바닥에 숨겨진 "하트 스톤"을 찾는 재미가 쏠쏠합니다.'
+          },
+          {
+            id: 'ng-4',
+            name: '메가네바시 (안경다리)',
+            category: '포토스팟',
+            img: 'https://images.unsplash.com/photo-1492571350019-22de08371fd3?auto=format&fit=crop&w=700&q=80',
+            desc: '강물에 비친 두 개의 아치가 안경 모양을 이루는 일본 최초의 아치형 석조 다리입니다.',
+            tip: '시내 노면전차를 타고 이동하며 신치 차이나타운과 묶어 둘러보기 좋습니다.'
+          }
+        ],
+        foods: [
+          { name: '나가사키 짬뽕', desc: '해산물과 채소를 듬뿍 넣고 끓인 깊은 백탕 국물' },
+          { name: '나가사키 카스테라', desc: '바닥의 자라메 설탕이 바삭하게 씹히는 원조 디저트' },
+          { name: '토르코 라이스', desc: '돈가스·필라프·스파게티를 한 접시에 담은 양식' }
+        ],
+        itinerary: [
+          { time: '오전', title: '오우라 천주당 & 글로버 가든', desc: '노면전차로 이동해 이국적인 언덕 산책' },
+          { time: '점심', title: '신치 차이나타운 나가사키 짬뽕', desc: '본고장에서 즐기는 진한 짬뽕과 카스테라 쇼핑' },
+          { time: '오후', title: '메가네바시 & 데지마', desc: '개항기 역사가 담긴 거리 산책' },
+          { time: '저녁', title: '이나사야마 전망대 야경', desc: '로프웨이 탑승 후 1,000만 달러 야경 감상' }
+        ],
+        travelTip: '나가사키 시내 주요 명소는 노면전차 1일 승차권(600엔대) 한 장으로 거의 모두 연결되어 매우 경제적입니다.'
+      },
 
-        /**
-         * 화면 전환 헬퍼 함수
-         */
-        function showScreen(screenName) {
-            Object.keys(screens).forEach(key => {
-                if (screens[key]) {
-                    screens[key].classList.add('hidden');
-                }
-            });
-            if (screens[screenName]) {
-                screens[screenName].classList.remove('hidden');
-            }
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
+      oita: {
+        id: 'oita',
+        regionGroup: 'kyushu',
+        name: '오이타현',
+        shortName: '오이타',
+        enName: 'Oita',
+        jpName: '大分県',
+        region: '규슈 · 북동부',
+        themes: ['onsen', 'nature'],
+        accentBg: 'bg-emerald-500',
+        accentLight: 'bg-emerald-50',
+        accentText: 'text-emerald-700',
+        accentBorder: 'border-emerald-200',
+        hex: '#34D399',
+        emoji: '♨️',
+        heroImg: 'https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&w=1000&q=80',
+        slogan: '원천 수와 용출량 일본 1위, 온천 애호가들의 영원한 성지',
+        summary: '물안개 피어오르는 감성 마을 유후인과 에메랄드빛 지옥 온천이 장관인 벳푸까지, 규슈 여행에서 절대 빠질 수 없는 온천의 왕국입니다.',
+        metrics: {
+          access: '하카타역 → 특급 2시간 10분',
+          stay: '추천 1박 2일 ~ 2박',
+          bestSeason: '가을(단풍)·겨울(온천)',
+          transport: '유후인노모리 열차·고속버스'
+        },
+        tags: ['#온천천국', '#유후인감성', '#벳푸지옥순례'],
+        spots: [
+          {
+            id: 'ot-1',
+            name: '유후인 긴린코 호수 & 유노쓰보 거리',
+            category: '온천·산책',
+            img: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=700&q=80',
+            desc: '온천수와 지하수가 섞여 새벽마다 신비로운 물안개가 피어오르는 호수와, 아기자기한 잡화점·디저트 카페가 이어진 거리입니다.',
+            tip: '물안개는 기온 차가 큰 이른 아침(오전 7~8시)에 가장 아름답게 볼 수 있습니다.'
+          },
+          {
+            id: 'ot-2',
+            name: '벳푸 지옥온천 순례 (7개 지옥)',
+            category: '자연·온천',
+            img: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=700&q=80',
+            desc: '코발트블루 빛깔의 바다 지옥(우미지고쿠), 붉은 피의 연못 지옥 등 100도 가까운 이색 천연 온천 7곳을 탐방하는 코스입니다.',
+            tip: '7곳 모두 돌아볼 계획이라면 공통 관람권을 구매하는 것이 훨씬 저렴합니다.'
+          },
+          {
+            id: 'ot-3',
+            name: '벳푸 로프웨이 (쓰루미다케)',
+            category: '전망·자연',
+            img: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=700&q=80',
+            desc: '해발 1,375m 쓰루미다케 정상까지 10분 만에 올라 벳푸 시내와 바다, 유후다케 산맥을 파노라마로 조망합니다.',
+            tip: '봄 벚꽃, 가을 단풍, 겨울 상고대 등 사계절 내내 장관을 이룹니다.'
+          },
+          {
+            id: 'ot-4',
+            name: '구주 꿈의 대현수교',
+            category: '자연·액티비티',
+            img: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=700&q=80',
+            desc: '높이 173m, 길이 390m의 보행자 전용 현수교로, 아찔한 다리 위에서 일본 100대 폭포인 신도 폭포를 감상할 수 있습니다.',
+            tip: '렌터카로 유후인에서 구마모토 아소산으로 넘어가는 드라이브 코스에 넣기 좋습니다.'
+          }
+        ],
+        foods: [
+          { name: '분고규 마부시', desc: '오이타산 고급 소고기를 숯불에 구워 3단계로 즐기는 덮밥' },
+          { name: '벳푸 지옥찜 요리', desc: '천연 온천 증기로 쪄내어 담백한 해산물·채소·달걀' },
+          { name: '유후인 금상 고로케 & 롤케이크', desc: '유노쓰보 거리 산책하며 즐기는 필수 길거리 간식' }
+        ],
+        itinerary: [
+          { time: '오전', title: '유후인노모리 열차 탑승', desc: '하카타역에서 숲속 감성 관광열차로 유후인 이동' },
+          { time: '오후', title: '유노쓰보 거리 & 긴린코 호수', desc: '아기자기한 상점 구경 및 호수 산책' },
+          { time: '저녁', title: '유후인 프라이빗 료칸 숙박', desc: '유후다케를 바라보며 노천탕 힐링' },
+          { time: '익일', title: '벳푸 지옥온천 순례 & 지옥찜', desc: '버스로 50분 이동해 바다 지옥 등 관람' }
+        ],
+        travelTip: '인기 관광열차 "유후인노모리"는 전석 지정석이므로 출발 한 달 전 오전 10시에 미리 예약하는 것이 좋습니다.'
+      },
 
-        /**
-         * 홈(인트로) 화면으로 이동
-         */
-        function resetToHome() {
-            closeAllDestinationsModal();
-            showScreen('intro');
-        }
+      kumamoto: {
+        id: 'kumamoto',
+        regionGroup: 'kyushu',
+        name: '구마모토현',
+        shortName: '구마모토',
+        enName: 'Kumamoto',
+        jpName: '熊本県',
+        region: '규슈 · 중부',
+        themes: ['nature', 'onsen', 'history'],
+        accentBg: 'bg-sky-500',
+        accentLight: 'bg-sky-50',
+        accentText: 'text-sky-700',
+        accentBorder: 'border-sky-200',
+        hex: '#38BDF8',
+        emoji: '🌋',
+        heroImg: 'https://images.unsplash.com/photo-1590559899731-a382839e5549?auto=format&fit=crop&w=1000&q=80',
+        slogan: '살아 숨 쉬는 거대 칼데라 아소산과 검은 위용의 구마모토성',
+        summary: '세계 최대급 칼데라 초원 아소산의 대자연, 일본 3대 명성 구마모토성, 그리고 숲속 노천탕으로 유명한 구로카와 온천까지 규슈의 매력이 집약된 중심지입니다.',
+        metrics: {
+          access: '하카타역 → 신칸센 35분',
+          stay: '추천 1박 2일 ~ 2박',
+          bestSeason: '봄(벚꽃)·여름(초원)·가을',
+          transport: '신칸센·시내전차·렌터카'
+        },
+        tags: ['#아소산초원', '#구마모토성', '#구로카와온천'],
+        spots: [
+          {
+            id: 'km-1',
+            name: '구마모토성',
+            category: '역사·성곽',
+            img: 'https://images.unsplash.com/photo-1590559899731-a382839e5549?auto=format&fit=crop&w=700&q=80',
+            desc: '웅장한 검은색 천수각과 무사반환(무샤가에시)이라 불리는 곡선형 돌담이 인상적인 일본 3대 명성입니다.',
+            tip: '복구된 천수각 내부 전시와 최상층 시내 전망을 꼭 둘러보세요.'
+          },
+          {
+            id: 'km-2',
+            name: '아소산 나카다케 화구 & 쿠사센리',
+            category: '화산·대자연',
+            img: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=700&q=80',
+            desc: '하얀 연기를 뿜어내는 활화산 분화구와, 말들이 한가로이 풀을 뜯는 드넓은 초원 쿠사센리가 압도적인 풍경을 선사합니다.',
+            tip: '화산가스 농도에 따라 화구 접근이 통제될 수 있으니 출발 전 실시간 개방 여부를 확인하세요.'
+          },
+          {
+            id: 'km-3',
+            name: '구로카와 온천 마을',
+            category: '온천·힐링',
+            img: 'https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=700&q=80',
+            desc: '깊은 산골 계곡을 따라 전통 목조 료칸들이 모여 있는 곳으로, "입욕 마패(뉴토 테가타)"를 사서 3곳의 노천탕을 자유롭게 즐길 수 있습니다.',
+            tip: '시끌벅적한 관광지보다 조용하고 운치 있는 온천을 선호한다면 최고의 선택입니다.'
+          },
+          {
+            id: 'km-4',
+            name: '스이젠지 조주엔',
+            category: '정원·산책',
+            img: 'https://images.unsplash.com/photo-1528360983277-13d401cdc186?auto=format&fit=crop&w=700&q=80',
+            desc: '아소산의 맑은 복류수가 솟아나는 연못을 중심으로, 후지산 모양의 축산을 빚어놓은 아름다운 에도 시대 회유식 정원입니다.',
+            tip: '정원 내 전통 찻집에서 연못을 바라보며 말차와 화과자를 즐길 수 있습니다.'
+          }
+        ],
+        foods: [
+          { name: '아카우시 덮밥', desc: '아소산 초원에서 자란 붉은 소고기 스테이크 덮밥' },
+          { name: '구마모토 라멘', desc: '구운 마늘 기름(마유)을 더해 고소하고 깊은 돈코츠 라멘' },
+          { name: '바사시 (말고기 회)', desc: '신선하고 담백한 구마모토의 대표 향토 요리' }
+        ],
+        itinerary: [
+          { time: '오전', title: '구마모토성 & 사쿠라노바바 조사이엔', desc: '천수각 관람 및 성곽 아래 전통 먹거리 거리 산책' },
+          { time: '점심', title: '구마모토 라멘 또는 아카우시 덮밥', desc: '구마모토 대표 미식 즐기기' },
+          { time: '오후', title: '아소산 쿠사센리 & 다이칸보 전망대', desc: '칼데라 초원 드라이브 및 대자연 감상' },
+          { time: '저녁', title: '구로카와 온천 료칸', desc: '입욕 마패로 숲속 노천탕 투어' }
+        ],
+        travelTip: '하카타에서 구마모토역까지 신칸센으로 35분이면 도착합니다. 아소산과 구로카와 온천은 렌터카나 일일 버스투어를 이용하면 가장 편합니다.'
+      },
 
-        /**
-         * 테스트 시작 (질문 및 블라인드 선택지 무작위 배치)
-         */
-        function startQuiz() {
-            activeQuestions = shuffleArray(QUESTIONS).map(q => ({
-                ...q,
-                options: q.shuffleOptions ? shuffleArray(q.options) : [...q.options]
-            }));
-            currentQuestionIndex = 0;
-            userAnswers = new Array(activeQuestions.length).fill(null);
-            renderQuestion();
-            showScreen('quiz');
-        }
+      miyazaki: {
+        id: 'miyazaki',
+        regionGroup: 'kyushu',
+        name: '미야자키현',
+        shortName: '미야자키',
+        enName: 'Miyazaki',
+        jpName: '宮崎県',
+        region: '규슈 · 남동부',
+        themes: ['nature', 'history'],
+        accentBg: 'bg-orange-500',
+        accentLight: 'bg-orange-50',
+        accentText: 'text-orange-700',
+        accentBorder: 'border-orange-200',
+        hex: '#FB923C',
+        emoji: '🌴',
+        heroImg: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1000&q=80',
+        slogan: '신화가 깃든 신비의 협곡과 야자수가 펼쳐진 남국 해안',
+        summary: '깎아지른 주상절리 사이로 에메랄드빛 폭포가 떨어지는 다카치호 협곡부터, 따뜻한 남국 태평양 해안 드라이브까지 이색적인 대자연을 만날 수 있습니다.',
+        metrics: {
+          access: '미야자키 공항 직항 / 렌터카',
+          stay: '추천 1박 2일 ~ 2박',
+          bestSeason: '연중 온화 (봄·가을·겨울)',
+          transport: '렌터카 강력 추천'
+        },
+        tags: ['#다카치호협곡', '#남국해안', '#일본신화'],
+        spots: [
+          {
+            id: 'mz-1',
+            name: '다카치호 협곡',
+            category: '협곡·보트',
+            img: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=700&q=80',
+            desc: '아소산 용암이 식어 만들어진 높이 80~100m의 주상절리 협곡과, 17m 높이에서 떨어지는 마나이 폭포가 환상적인 절경을 이룹니다.',
+            tip: '협곡 아래에서 노를 젓는 대여 보트는 인기가 매우 많으므로 공식 사이트에서 사전 예약이 필수입니다.'
+          },
+          {
+            id: 'mz-2',
+            name: '아오시마 신사 & 도깨비 빨래판',
+            category: '해안·신사',
+            img: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=700&q=80',
+            desc: '아열대 식물로 뒤덮인 작은 섬 안의 붉은 신사와, 파도 침식으로 빨래판처럼 깎인 기이한 해안 지형이 어우러진 명소입니다.',
+            tip: '썰물 시간에 맞춰 가면 도깨비 빨래판 지형을 더욱 선명하게 볼 수 있습니다.'
+          },
+          {
+            id: 'mz-3',
+            name: '선메세 니치난 (모아이 석상)',
+            category: '해안·포토스팟',
+            img: 'https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=700&q=80',
+            desc: '칠레 이스터섬 장로회의 정식 허가를 받아 복원된 7개의 모아이 석상이 태평양을 등지고 서 있는 이색 테마파크입니다.',
+            tip: '각 모아이 석상마다 연애운, 금전운 등 다른 소원이 담겨 있어 인증샷 명소로 유명합니다.'
+          },
+          {
+            id: 'mz-4',
+            name: '우도 신궁',
+            category: '신사·절경',
+            img: 'https://images.unsplash.com/photo-1478436127897-769e1b3f0f36?auto=format&fit=crop&w=700&q=80',
+            desc: '태평양 파도가 부딪히는 해안 절벽 동굴 안에 본전이 자리 잡은 신비로운 신사입니다.',
+            tip: '절벽 아래 바위 구멍에 소원 돌(운다마)을 던져 넣는 체험을 해보세요.'
+          }
+        ],
+        foods: [
+          { name: '치킨 난반', desc: '바삭한 닭튀김에 새콤달콤한 간장 소스와 타르타르 소스를 듬뿍' },
+          { name: '미야자키 지토리 숯불구이', desc: '강한 숯불 향을 입혀 쫄깃하게 구워낸 토종닭 요리' },
+          { name: '완숙 망고 디저트', desc: '미야자키의 따뜻한 햇살을 받고 자란 최고급 당도의 망고' }
+        ],
+        itinerary: [
+          { time: '오전', title: '다카치호 협곡 보트 체험', desc: '마나이 폭포 아래에서 즐기는 신비로운 보트 투어' },
+          { time: '점심', title: '원조 치킨 난반 정식', desc: '미야자키 시내 노포에서 즐기는 로컬 소울푸드' },
+          { time: '오후', title: '니치난 해안 드라이브', desc: '아오시마 신사 → 선메세 니치난 → 우도 신궁 코스' },
+          { time: '저녁', title: '지토리 숯불구이 & 야경', desc: '남국 리조트 또는 시내에서 여유로운 저녁' }
+        ],
+        travelTip: '다카치호 협곡(북부)과 니치난 해안(남부)은 거리가 상당하므로, 다카치호는 구마모토 아소산과 묶고 남부 해안은 미야자키 시내 기점으로 묶는 것이 동선상 유리합니다.'
+      },
 
-        /**
-         * 현재 질문 렌더링
-         */
-        function renderQuestion() {
-            const q = activeQuestions[currentQuestionIndex];
-            const total = activeQuestions.length;
+      kagoshima: {
+        id: 'kagoshima',
+        regionGroup: 'kyushu',
+        name: '가고시마현',
+        shortName: '가고시마',
+        enName: 'Kagoshima',
+        jpName: '鹿児島県',
+        region: '규슈 · 남부',
+        themes: ['nature', 'onsen'],
+        accentBg: 'bg-rose-600',
+        accentLight: 'bg-rose-50',
+        accentText: 'text-rose-700',
+        accentBorder: 'border-rose-200',
+        hex: '#F43F5E',
+        emoji: '🏝️',
+        heroImg: 'https://images.unsplash.com/photo-1542640244-7e672d6cef4e?auto=format&fit=crop&w=1000&q=80',
+        slogan: '활화산 사쿠라지마가 마주하는 남규슈의 낭만과 모래찜질 온천',
+        summary: '도시 바로 앞에서 연기를 피워 올리는 웅장한 화산섬 사쿠라지마, 세계적으로 희귀한 이부스키 천연 검은 모래찜질, 흑돼지 미식까지 남규슈 특유의 강렬한 매력이 가득합니다.',
+        metrics: {
+          access: '하카타역 → 신칸센 1시간 20분',
+          stay: '추천 2박 3일',
+          bestSeason: '가을·겨울(따뜻한 남규슈)',
+          transport: '신칸센·페리·관광열차'
+        },
+        tags: ['#사쿠라지마', '#모래찜질온천', '#흑돼지미식'],
+        spots: [
+          {
+            id: 'kg-1',
+            name: '사쿠라지마 화산섬',
+            category: '화산·페리',
+            img: 'https://images.unsplash.com/photo-1542640244-7e672d6cef4e?auto=format&fit=crop&w=700&q=80',
+            desc: '가고시마항에서 페리로 단 15분! 지금도 활발히 활동 중인 활화산으로, 용암 산책로와 바다를 보며 즐기는 무료 족욕탕이 일품입니다.',
+            tip: '24시간 운항하는 페리 선상에서 먹는 가성비 우동이 숨은 명물입니다.'
+          },
+          {
+            id: 'kg-2',
+            name: '이부스키 천연 모래찜질 온천',
+            category: '이색온천',
+            img: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=700&q=80',
+            desc: '해변 지하에서 솟아오르는 온천열로 데워진 검은 모래를 몸에 덮고 15분간 땀을 빼는 세계적으로 드문 웰니스 체험입니다.',
+            tip: '가고시마 중앙역에서 관광열차 "이부스키노 다마테바코"를 타고 가면 여행 기분이 배가 됩니다.'
+          },
+          {
+            id: 'kg-3',
+            name: '센간엔 (선암원)',
+            category: '정원·세계유산',
+            img: 'https://images.unsplash.com/photo-1528360983277-13d401cdc186?auto=format&fit=crop&w=700&q=80',
+            desc: '사쓰마 번주의 별장으로, 사쿠라지마와 가고시마만을 정원의 배경(차경)으로 삼아 웅장한 스케일을 자랑하는 유네스코 세계문화유산입니다.',
+            tip: '정원 내 100년 전통 가옥을 개조한 스타벅스 센간엔점도 들러보세요.'
+          },
+          {
+            id: 'kg-4',
+            name: '기리시마 신궁',
+            category: '역사·숲',
+            img: 'https://images.unsplash.com/photo-1478436127897-769e1b3f0f36?auto=format&fit=crop&w=700&q=80',
+            desc: '울창한 삼나무 숲속에 자리한 국보 지정 신사로, 화려한 붉은 칠과 정교한 조각이 어우러져 "서쪽의 닛코"라 불립니다.',
+            tip: '인근 기리시마 온천향의 유황 온천과 함께 반나절 코스로 묶기 좋습니다.'
+          }
+        ],
+        foods: [
+          { name: '가고시마 흑돼지 (쿠로부타)', desc: '부드럽고 고소한 풍미의 흑돼지 돈가스 & 샤부샤부' },
+          { name: '시로쿠마 빙수', desc: '연유와 과일로 백곰 얼굴을 만든 가고시마 원조 빙수' },
+          { name: '사쓰마아게', desc: '신선한 생선살을 튀겨낸 달콤짭짤한 수제 어묵' }
+        ],
+        itinerary: [
+          { time: '오전', title: '센간엔 정원 & 사쿠라지마 페리', desc: '화산 뷰 정원 관람 후 페리로 사쿠라지마 입도' },
+          { time: '점심', title: '가고시마 흑돼지 돈가스', desc: '덴몬칸 거리 유명 맛집에서 흑돼지 미식' },
+          { time: '오후', title: '이부스키 해변 모래찜질', desc: '특급 열차로 남하해 천연 검은 모래찜질 체험' },
+          { time: '저녁', title: '덴몬칸 시로쿠마 빙수 & 이자카야', desc: '고구마 소주와 흑돼지 샤부샤부로 마무리' }
+        ],
+        travelTip: '하카타역에서 규슈 신칸센(미즈호/사쿠라)을 타면 가고시마 중앙역까지 환승 없이 1시간 20분 만에 쾌적하게 이동할 수 있습니다.'
+      },
 
-            // 진행률 업데이트
-            document.getElementById('quiz-step-badge').textContent = `${currentQuestionIndex + 1} / ${total}`;
-            document.getElementById('quiz-progress-bar').style.width = `${((currentQuestionIndex + 1) / total) * 100}%`;
+      /* ==================== 간사이 지방 (KANSAI) ==================== */
+      osaka: {
+        id: 'osaka',
+        regionGroup: 'kansai',
+        name: '오사카부',
+        shortName: '오사카',
+        enName: 'Osaka',
+        jpName: '大阪府',
+        region: '간사이 · 중앙 해안',
+        themes: ['city', 'history'],
+        accentBg: 'bg-rose-500',
+        accentLight: 'bg-rose-50',
+        accentText: 'text-rose-700',
+        accentBorder: 'border-rose-200',
+        hex: '#FB7185',
+        emoji: '🐙',
+        heroImg: 'https://images.unsplash.com/photo-1590559899731-a382839e5549?auto=format&fit=crop&w=1000&q=80',
+        slogan: '먹다 망한다는 천하의 부엌, 에너지 넘치는 간사이 여행의 중심',
+        summary: '화려한 네온사인이 빛나는 도톤보리, 세계적인 테마파크 유니버설 스튜디오 재팬(USJ), 웅장한 오사카성까지 낮과 밤이 모두 즐거운 메가 시티입니다.',
+        metrics: {
+          access: '간사이 공항 → 난바 40분',
+          stay: '추천 2박 3일 ~ 3박',
+          bestSeason: '연중 무휴 (봄·가을 최적)',
+          transport: '오사카 메트로·JR 순환선'
+        },
+        tags: ['#도톤보리미식', '#USJ테마파크', '#쇼핑천국'],
+        spots: [
+          {
+            id: 'os-1',
+            name: '도톤보리 & 신사이바시',
+            category: '미식·쇼핑',
+            img: 'https://images.unsplash.com/photo-1554797589-7241bb691973?auto=format&fit=crop&w=700&q=80',
+            desc: '글리코상 대형 간판과 거대한 게·문어 조형물이 반기는 오사카의 심장부로, 타코야키·오코노미야키 등 길거리 미식과 쇼핑이 집약되어 있습니다.',
+            tip: '도톤보리 리버 크루즈를 타면 물 위에서 화려한 야경과 거리 풍경을 색다르게 즐길 수 있습니다.'
+          },
+          {
+            id: 'os-2',
+            name: '유니버설 스튜디오 재팬 (USJ)',
+            category: '테마파크',
+            img: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=80',
+            desc: '슈퍼 닌텐도 월드, 해리포터 위저딩 월드 등 압도적인 스케일의 어트랙션과 퍼레이드를 즐길 수 있는 아시아 대표 테마파크입니다.',
+            tip: '인기 어트랙션 대기 시간을 줄이려면 익스프레스 패스를 미리 예매하거나 오픈런을 추천합니다.'
+          },
+          {
+            id: 'os-3',
+            name: '오사카성 천수각 & 니시노마루 정원',
+            category: '역사·공원',
+            img: 'https://images.unsplash.com/photo-1590559899731-a382839e5549?auto=format&fit=crop&w=700&q=80',
+            desc: '금빛 장식이 빛나는 웅장한 천수각과 거대한 해자가 어우러진 오사카의 랜드마크로, 봄에는 3,000그루의 벚꽃이 만개합니다.',
+            tip: '오사카 주유패스를 소지하면 천수각 무료 입장과 고자부네 놀잇배 탑승 혜택을 받을 수 있습니다.'
+          },
+          {
+            id: 'os-4',
+            name: '우메다 스카이빌딩 & 하루카스 300',
+            category: '야경·전망',
+            img: 'https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=700&q=80',
+            desc: '두 빌딩을 연결한 공중정원 전망대(우메다)와 일본 초고층 빌딩 전망대(하루카스 300)에서 오사카 도심의 파노라마 야경을 감상할 수 있습니다.',
+            tip: '우메다 스카이빌딩 야외 루프탑에서는 유리창 반사 없이 360도 밤바람과 야경을 즐길 수 있습니다.'
+          }
+        ],
+        foods: [
+          { name: '타코야키 & 오코노미야키', desc: '겉은 바삭하고 속은 촉촉한 오사카 소울푸드 2대장' },
+          { name: '쿠시카츠 (꼬치튀김)', desc: '신세카이 거리에서 즐기는 바삭한 모둠 꼬치튀김' },
+          { name: '구로몬 시장 해산물 덮밥', desc: '오사카의 부엌이라 불리는 전통 시장의 신선한 회·와규 구이' }
+        ],
+        itinerary: [
+          { time: '오전', title: '오사카성 천수각 산책', desc: '성곽 공원 산책 및 천수각 전망대 관람' },
+          { time: '점심', title: '구로몬 시장 & 도톤보리 미식 투어', desc: '타코야키, 오코노미야키, 스시로 배 채우기' },
+          { time: '오후', title: '신사이바시 & 아메리카무라 쇼핑', desc: '드럭스토어 및 트렌디한 스트리트 숍 구경' },
+          { time: '저녁', title: '우메다 공중정원 야경', desc: '오사카만의 황홀한 야경으로 하루 마무리' }
+        ],
+        travelTip: '오사카 시내 주요 관광지와 지하철을 하루 동안 집중적으로 둘러볼 계획이라면 "오사카 주유패스"가 압도적인 가성비를 자랑합니다.'
+      },
 
-            // 이전 버튼 표시 제어
-            const btnPrev = document.getElementById('btn-prev');
-            btnPrev.style.visibility = currentQuestionIndex === 0 ? 'hidden' : 'visible';
+      kyoto: {
+        id: 'kyoto',
+        regionGroup: 'kansai',
+        name: '교토부',
+        shortName: '교토',
+        enName: 'Kyoto',
+        jpName: '京都府',
+        region: '간사이 · 북부~중부',
+        themes: ['history', 'nature'],
+        accentBg: 'bg-violet-500',
+        accentLight: 'bg-violet-50',
+        accentText: 'text-violet-700',
+        accentBorder: 'border-violet-200',
+        hex: '#A78BFA',
+        emoji: '⛩️',
+        heroImg: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1000&q=80',
+        slogan: '천년 고도의 품격, 붉은 도리이와 고즈넉한 정원이 살아 숨 쉬는 도시',
+        summary: '수천 개의 붉은 도리이가 이어지는 후시미 이나리 신사, 절벽 위 목조 사찰 기요미즈데라, 대나무 숲 아라시야마까지 일본 전통미의 정수를 만날 수 있습니다.',
+        metrics: {
+          access: '오사카역 → JR 특급 30분',
+          stay: '추천 2박 3일',
+          bestSeason: '봄(벚꽃)·가을(단풍)',
+          transport: '지하철·게이한/한큐 전철'
+        },
+        tags: ['#천년고도', '#세계문화유산', '#기모노산책'],
+        spots: [
+          {
+            id: 'ky-1',
+            name: '기요미즈데라 (청수사) & 산넨자카',
+            category: '세계유산·산책',
+            img: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=700&q=80',
+            desc: '못을 하나도 쓰지 않고 지은 절벽 위 목조 본당에서 교토 시내가 한눈에 내려다보이며, 이어지는 전통 돌계단 거리 산넨자카·니넨자카가 매력적입니다.',
+            tip: '인파가 몰리기 전인 오전 7~8시경에 방문하면 고요하고 운치 있는 사진을 남길 수 있습니다.'
+          },
+          {
+            id: 'ky-2',
+            name: '후시미 이나리 신사',
+            category: '신사·포토스팟',
+            img: 'https://images.unsplash.com/photo-1478436127897-769e1b3f0f36?auto=format&fit=crop&w=700&q=80',
+            desc: '산 전체를 뒤덮은 수천 개의 주홍빛 도리이 터널(센본 도리이)이 신비로운 분위기를 자아내는 교토 대표 명소입니다.',
+            tip: '입구 부근은 붐비지만 중턱 이상으로 조금만 올라가면 한적한 도리이 길을 독차지할 수 있습니다.'
+          },
+          {
+            id: 'ky-3',
+            name: '아라시야마 대나무숲 & 도게쓰교',
+            category: '자연·정원',
+            img: 'https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&w=700&q=80',
+            desc: '하늘을 찌를 듯 솟은 울창한 대나무 숲길(치쿠린)과 강을 가로지르는 목조 다리 도게쓰교, 세계유산 덴류지가 어우러진 자연 명소입니다.',
+            tip: '아라시야마의 명물 "% 아라비카(응커피)"에서 라떼를 들고 강변을 산책해 보세요.'
+          },
+          {
+            id: 'ky-4',
+            name: '킨카쿠지 (금각사)',
+            category: '세계유산·사찰',
+            img: 'https://images.unsplash.com/photo-1528360983277-13d401cdc186?auto=format&fit=crop&w=700&q=80',
+            desc: '연못 위에 금박을 입힌 누각이 거울처럼 비치는 화려하고 정교한 선종 사찰입니다.',
+            tip: '햇살이 비치는 오후 시간대에 방문하면 금각의 황금빛 반영이 가장 선명합니다.'
+          }
+        ],
+        foods: [
+          { name: '교토 우지 말차 디저트', desc: '진한 말차 파르페, 티라미수, 말차 소바 등 본고장 풍미' },
+          { name: '유도후 (두부 전골) & 가이세키', desc: '맑은 물로 빚은 교토 전통 두부 요리와 정갈한 코스' },
+          { name: '니시키 시장 길거리 미식', desc: '교토의 부엌에서 즐기는 계란말이, 장어 꼬치, 두유 도넛' }
+        ],
+        itinerary: [
+          { time: '오전', title: '후시미 이나리 신사', desc: '아침 일찍 주홍빛 도리이 터널 산책' },
+          { time: '점심', title: '기온 거리 & 니시키 시장', desc: '전통 목조 가옥 거리 구경 및 교토 미식' },
+          { time: '오후', title: '기요미즈데라 & 니넨자카·산넨자카', desc: '고즈넉한 골목 산책과 말차 카페 휴식' },
+          { time: '저녁', title: '폰토초 골목 야경 & 저녁 식사', desc: '가모강변 운치 있는 골목에서 저녁 식사' }
+        ],
+        travelTip: '교토는 시내버스보다 지하철과 사철(게이한·한큐선)을 중심으로 동선을 짜면 교통 체증 없이 훨씬 빠르고 쾌적하게 이동할 수 있습니다.'
+      },
 
-            // 애니메이션 재실행을 위한 클래스 리셋
-            const container = document.getElementById('quiz-question-container');
-            container.classList.remove('animate-fade-in-up');
-            void container.offsetWidth; // reflow
-            container.classList.add('animate-fade-in-up');
+      hyogo: {
+        id: 'hyogo',
+        regionGroup: 'kansai',
+        name: '효고현',
+        shortName: '효고',
+        enName: 'Hyogo',
+        jpName: '兵庫県',
+        region: '간사이 · 서부',
+        themes: ['city', 'onsen', 'history'],
+        accentBg: 'bg-sky-500',
+        accentLight: 'bg-sky-50',
+        accentText: 'text-sky-700',
+        accentBorder: 'border-sky-200',
+        hex: '#38BDF8',
+        emoji: '🥩',
+        heroImg: 'https://images.unsplash.com/photo-1526481280693-3bfa7568e0f3?auto=format&fit=crop&w=1000&q=80',
+        slogan: '백로의 우아함 히메지성부터 고베 항구 야경과 천년 아리마 온천까지',
+        summary: '일본 최초의 유네스코 세계문화유산 히메지성, 서양식 정취가 물씬 풍기는 항구 도시 고베, 일본 3대 고온천 아리마·기노사키 온천까지 반전 매력이 가득합니다.',
+        metrics: {
+          access: '오사카역 → 신쾌속 25분',
+          stay: '추천 1박 2일 ~ 2박',
+          bestSeason: '봄(벚꽃)·가을·겨울(온천)',
+          transport: 'JR 신쾌속·한큐 전철'
+        },
+        tags: ['#히메지성', '#고베항구야경', '#아리마온천'],
+        spots: [
+          {
+            id: 'hg-1',
+            name: '히메지성 (백로성)',
+            category: '세계유산·성곽',
+            img: 'https://images.unsplash.com/photo-1526481280693-3bfa7568e0f3?auto=format&fit=crop&w=700&q=80',
+            desc: '날개를 펼친 백로처럼 우아한 순백의 외관을 자랑하는 일본 국보이자 유네스코 세계문화유산으로, 원형 목조 천수각이 완벽히 보존되어 있습니다.',
+            tip: '성 바로 옆 일본식 정원 "고코엔" 통합권을 구매하면 한적한 정원 산책까지 함께 즐길 수 있습니다.'
+          },
+          {
+            id: 'hg-2',
+            name: '고베 하버랜드 & 메리켄 파크',
+            category: '항구·야경',
+            img: 'https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?auto=format&fit=crop&w=700&q=80',
+            desc: '붉은 고베 포트타워와 바다 위 유람선, 세련된 워터프론트 쇼핑몰이 어우러져 로맨틱한 항구 야경을 선사합니다.',
+            tip: '해 질 녘 크루즈 탑승이나 모자이크 광장 테라스 레스토랑에서 야경을 감상해 보세요.'
+          },
+          {
+            id: 'hg-3',
+            name: '아리마 온천 마을',
+            category: '온천·힐링',
+            img: 'https://images.unsplash.com/photo-1542051841857-5f90071e7989?auto=format&fit=crop&w=700&q=80',
+            desc: '고베 시내에서 전철·버스로 30~40분 거리에 위치한 일본 최고(最古) 온천 중 하나로, 철분이 풍부한 붉은 "금천(킨센)"과 투명한 "은천(긴센)"이 유명합니다.',
+            tip: '당일치기 온천 시설(킨노유·긴노유)을 이용하면 숙박하지 않고도 명품 온천수를 체험할 수 있습니다.'
+          },
+          {
+            id: 'hg-4',
+            name: '기타노 이진칸 거리',
+            category: '근대건축·카페',
+            img: 'https://images.unsplash.com/photo-1480796927426-f609979314bd?auto=format&fit=crop&w=700&q=80',
+            desc: '개항기 외국인들이 거주하던 유럽풍 저택들이 언덕길을 따라 보존된 곳으로, 등록유형문화재 건물에 입점한 스타벅스가 유명합니다.',
+            tip: '고베의 유명 베이커리와 치즈케이크 디저트 숍들을 함께 둘러보기 좋습니다.'
+          }
+        ],
+        foods: [
+          { name: '고베규 스테이크 (철판구이)', desc: '전 세계 미식가들이 극찬하는 최고급 와규의 정수' },
+          { name: '고베 디저트 & 베이커리', desc: '프란츠 항아리 푸딩, 보크스 치즈케이크 등 스위츠 천국' },
+          { name: '아카시야키', desc: '달걀 반죽으로 부드럽게 구워 따뜻한 다시 국물에 찍어 먹는 원조' }
+        ],
+        itinerary: [
+          { time: '오전', title: '히메지성 & 고코엔 정원', desc: '오사카/고베에서 JR 신쾌속으로 이동해 백로성 관람' },
+          { time: '점심', title: '고베 산노미야 고베규 런치', desc: '가성비 좋은 런치 타임 철판구이 스테이크' },
+          { time: '오후', title: '기타노 이진칸 거리 & 카페 투어', desc: '이국적인 언덕 산책 및 디저트 쇼핑' },
+          { time: '저녁', title: '고베 하버랜드 & 포트타워 야경', desc: '항구 바닷바람과 함께 야경 감상' }
+        ],
+        travelTip: '오사카(우메다)에서 고베 산노미야까지는 JR 신쾌속이나 한큐 전철로 단 20~25분이면 도착해 반나절 또는 1일 코스로도 매우 훌륭합니다.'
+      },
 
-            // 텍스트 세팅
-            document.getElementById('quiz-category').textContent = `Q${currentQuestionIndex + 1} · ${q.category}`;
-            document.getElementById('quiz-title').textContent = q.title;
-            document.getElementById('quiz-subtitle').textContent = q.subtitle;
+      nara: {
+        id: 'nara',
+        regionGroup: 'kansai',
+        name: '나라현',
+        shortName: '나라',
+        enName: 'Nara',
+        jpName: '奈良県',
+        region: '간사이 · 중앙 내륙',
+        themes: ['history', 'nature'],
+        accentBg: 'bg-amber-500',
+        accentLight: 'bg-amber-50',
+        accentText: 'text-amber-700',
+        accentBorder: 'border-amber-200',
+        hex: '#FBBF24',
+        emoji: '🦌',
+        heroImg: 'https://images.unsplash.com/photo-1524413840807-0c3cb6fa808d?auto=format&fit=crop&w=1000&q=80',
+        slogan: '푸른 잔디 위 사슴들과 세계 최대 목조 건축물이 반기는 고대 수도',
+        summary: '교토보다 앞선 일본 최초의 고정 수도로, 1,200여 마리의 야생 사슴이 노니는 나라 공원과 압도적 규모의 도다이지 대불전을 도보로 여유롭게 거닐 수 있습니다.',
+        metrics: {
+          access: '오사카 난바 → 긴테쓰 35분',
+          stay: '당일치기 또는 1박',
+          bestSeason: '봄(벚꽃)·가을(단풍)',
+          transport: '긴테쓰 전철·도보 산책'
+        },
+        tags: ['#나라사슴공원', '#도다이지세계유산', '#당일치기최적'],
+        spots: [
+          {
+            id: 'nr-1',
+            name: '나라 공원 & 사슴 센베이 체험',
+            category: '자연·체험',
+            img: 'https://images.unsplash.com/photo-1524413840807-0c3cb6fa808d?auto=format&fit=crop&w=700&q=80',
+            desc: '드넓은 잔디 공원 전역에서 천연기념물로 보호받는 야생 사슴들이 자유롭게 거닐며, 사슴 센베이를 건네면 고개를 숙여 인사하는 모습으로 유명합니다.',
+            tip: '사슴 센베이를 꺼내면 사슴들이 빠르게 몰려드니 가방에서 미리 한두 장씩 꺼내 주는 것이 좋습니다.'
+          },
+          {
+            id: 'nr-2',
+            name: '도다이지 (동대사) 대불전',
+            category: '세계유산·사찰',
+            img: 'https://images.unsplash.com/photo-1528360983277-13d401cdc186?auto=format&fit=crop&w=700&q=80',
+            desc: '세계 최대 규모의 목조 건축물인 대불전 안에 높이 약 15m에 달하는 거대한 청동 대불(비로자나불)이 봉안되어 있습니다.',
+            tip: '대불전 기둥 아래에 뚫린 구멍(대불의 콧구멍 크기)을 통과하면 무병장수한다는 전설이 있습니다.'
+          },
+          {
+            id: 'nr-3',
+            name: '가스가 타이샤',
+            category: '세계유산·신사',
+            img: 'https://images.unsplash.com/photo-1478436127897-769e1b3f0f36?auto=format&fit=crop&w=700&q=80',
+            desc: '원시림 속에 자리한 붉은 신사로, 참배길을 따라 늘어선 약 2,000개의 석등과 본전의 1,000개 청동 등롱이 몽환적인 풍경을 만듭니다.',
+            tip: '이른 아침 숲길을 걸으며 석등 사이로 비치는 햇살과 사슴을 함께 담으면 인생샷을 건질 수 있습니다.'
+          },
+          {
+            id: 'nr-4',
+            name: '나라마치 전통 거리 & 와카쿠사산',
+            category: '전통거리·전망',
+            img: 'https://images.unsplash.com/photo-1492571350019-22de08371fd3?auto=format&fit=crop&w=700&q=80',
+            desc: '에도 시대 목조 상가(마치야)를 개조한 감성 잡화점과 찻집이 모인 나라마치 거리와, 나라 분지를 한눈에 내려다보는 잔디 언덕 와카쿠사산이 인기입니다.',
+            tip: '와카쿠사산 정상은 일몰 명소로 꼽히며 사슴들과 함께 노을을 감상할 수 있습니다.'
+          }
+        ],
+        foods: [
+          { name: '가키노하즈시 (감잎 초밥)', desc: '고등어·연어 초밥을 향긋한 감잎으로 감싸 숙성시킨 명물' },
+          { name: '나카타니도 쑥떡 (요모기모치)', desc: '초고속 떡메치기 퍼포먼스로 유명한 갓 만든 쫄깃한 쑥떡' },
+          { name: '가마메시 (솥밥 정식)', desc: '각종 해산물과 산나물을 넣고 1인용 솥에 지어낸 영양 밥' }
+        ],
+        itinerary: [
+          { time: '오전', title: '긴테쓰 나라역 도착 & 나카타니도 쑥떡', desc: '상점가 초입에서 갓 만든 쑥떡 맛보기' },
+          { time: '점심', title: '나라 공원 사슴 산책 & 도다이지', desc: '사슴들과 교감하며 세계 최대 목조 대불전 관람' },
+          { time: '오후', title: '가스가 타이샤 & 나라마치 카페', desc: '등롱 숲길 산책 후 전통 가옥 카페 휴식' },
+          { time: '일몰', title: '와카쿠사산 노을 감상 후 복귀', desc: '오사카 난바 또는 교토로 35~45분 만에 복귀' }
+        ],
+        travelTip: 'JR 나라역보다 "긴테쓰 나라역"이 나라 공원과 도다이지에 훨씬 가까워 도보 이동 시간을 크게 줄일 수 있습니다.'
+      },
 
-            // 선택지 버튼 렌더링 (사진 포함 그리드형 / 텍스트 리스트형 자동 분기)
-            const optionsContainer = document.getElementById('quiz-options');
-            optionsContainer.innerHTML = '';
+      shiga: {
+        id: 'shiga',
+        regionGroup: 'kansai',
+        name: '시가현',
+        shortName: '시가',
+        enName: 'Shiga',
+        jpName: '滋賀県',
+        region: '간사이 · 북동부',
+        themes: ['nature', 'history'],
+        accentBg: 'bg-emerald-500',
+        accentLight: 'bg-emerald-50',
+        accentText: 'text-emerald-700',
+        accentBorder: 'border-emerald-200',
+        hex: '#34D399',
+        emoji: '🌊',
+        heroImg: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80',
+        slogan: '바다처럼 드넓은 일본 최대 호수 비와호와 국보 히코네성의 고요한 휴식',
+        summary: '교토에서 전철로 단 10~20분 거리! 호수 위에 붉은 도리이가 떠 있는 시라히게 신사, 국보 천수각 히코네성, 유럽풍 동화 마을 라 콜리나까지 숨은 보석 같은 여행지입니다.',
+        metrics: {
+          access: '교토역 → JR 15~45분',
+          stay: '당일치기 또는 1박',
+          bestSeason: '봄(벚꽃)·여름(호수)·가을',
+          transport: 'JR 비와코선·코세이선'
+        },
+        tags: ['#비와호절경', '#시라히게신사', '#숨은소도시'],
+        spots: [
+          {
+            id: 'sh-1',
+            name: '비와호 & 시라히게 신사',
+            category: '호수·신사',
+            img: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=700&q=80',
+            desc: '일본 최대 담수호 비와호 물 위에 붉은 도리이가 우뚝 서 있어 "오미의 이쓰쿠시마"라 불리는 절경 명소입니다.',
+            tip: '비와호 서쪽에서 동쪽을 바라보므로 이른 아침 일출 시간대에 가장 환상적인 빛을 만날 수 있습니다.'
+          },
+          {
+            id: 'sh-2',
+            name: '히코네성 & 겐큐엔 정원',
+            category: '국보·성곽',
+            img: 'https://images.unsplash.com/photo-1590559899731-a382839e5549?auto=format&fit=crop&w=700&q=80',
+            desc: '일본에 단 12개만 남아 있는 현존 천수각 중 하나로 국보로 지정되어 있으며, 비와호를 배경으로 고풍스러운 자태를 뽐냅니다.',
+            tip: '인기 마스코트 "히코냥"의 하루 3회 등장 시간에 맞춰 가면 귀여운 퍼포먼스를 볼 수 있습니다.'
+          },
+          {
+            id: 'sh-3',
+            name: '오미하치만 수향마을 & 라 콜리나',
+            category: '수향마을·건축',
+            img: 'https://images.unsplash.com/photo-1492571350019-22de08371fd3?auto=format&fit=crop&w=700&q=80',
+            desc: '운하를 따라 전통 목조 창고가 늘어선 수향마을과, 잔디 지붕이 동화 속 마을처럼 펼쳐진 디저트 테마파크 "라 콜리나 오미하치만"이 인기입니다.',
+            tip: '라 콜리나에서는 갓 구운 따끈한 바움쿠헨을 카페에서 바로 맛볼 수 있습니다.'
+          },
+          {
+            id: 'sh-4',
+            name: '비와코 밸리 (비와코 테라스)',
+            category: '전망·자연',
+            img: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=700&q=80',
+            desc: '해발 1,100m 산 정상까지 고속 로프웨이로 올라 비와호 전체를 발아래에 두고 인피니티 수반 테라스에서 휴식을 취하는 리조트입니다.',
+            tip: '날씨가 맑은 날 방문하면 푸른 호수와 하늘이 맞닿는 압도적인 개방감을 느낄 수 있습니다.'
+          }
+        ],
+        foods: [
+          { name: '오미규 (일본 3대 와규)', desc: '400년 역사를 지닌 최고급 브랜드 와규 스테이크 & 스키야키' },
+          { name: '클럽 하리에 바움쿠헨', desc: '라 콜리나 오미하치만에서 갓 구워내는 촉촉한 바움쿠헨' },
+          { name: '비와호 은어·송어 요리', desc: '맑은 호수에서 잡힌 신선한 민물 생선 구이와 조림' }
+        ],
+        itinerary: [
+          { time: '오전', title: '비와코 테라스 전망대', desc: '교토역에서 전철로 이동 후 로프웨이로 호수 조망' },
+          { time: '점심', title: '오미규 스테이크 또는 덮밥', desc: '일본 3대 와규 오미규 본고장 미식' },
+          { time: '오후', title: '라 콜리나 오미하치만 & 수향마을', desc: '잔디 지붕 디저트 카페 및 운하 나룻배 산책' },
+          { time: '일몰', title: '히코네성 천수각 산책', desc: '비와호로 지는 석양과 함께 국보 성곽 관람' }
+        ],
+        travelTip: '교토 여행 중 하루 정도 붐비는 도심을 벗어나 한적한 호수와 소도시 정취를 느끼고 싶을 때 가장 완벽한 근교 여행지입니다.'
+      },
 
-            const isGrid = q.layout === 'grid';
-            optionsContainer.className = isGrid
-                ? 'grid grid-cols-1 sm:grid-cols-2 gap-3.5'
-                : 'space-y-3';
+      wakayama: {
+        id: 'wakayama',
+        regionGroup: 'kansai',
+        name: '와카야마현',
+        shortName: '와카야마',
+        enName: 'Wakayama',
+        jpName: '和歌山県',
+        region: '간사이 · 남부 반도',
+        themes: ['nature', 'onsen', 'history'],
+        accentBg: 'bg-orange-500',
+        accentLight: 'bg-orange-50',
+        accentText: 'text-orange-700',
+        accentBorder: 'border-orange-200',
+        hex: '#FB923C',
+        emoji: '⛰️',
+        heroImg: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1000&q=80',
+        slogan: '유네스코 세계유산 순례길 구마노 고도와 태평양 절벽 온천의 비경',
+        summary: '천년 삼나무 숲속 성지 고야산과 구마노 나치 폭포의 신비로움부터, 에메랄드빛 시라하마 해변 온천과 고양이 역장 전철까지 간사이의 숨겨진 대자연이 펼쳐집니다.',
+        metrics: {
+          access: '오사카 난바 → 특급 1시간 30분',
+          stay: '추천 1박 2일 ~ 2박',
+          bestSeason: '봄·가을(순례길)·여름(해변)',
+          transport: 'JR 특급 구로시오·난카이 전철'
+        },
+        tags: ['#세계유산순례길', '#나치폭포', '#시라하마온천'],
+        spots: [
+          {
+            id: 'wk-1',
+            name: '구마노 나치 타이샤 & 나치 폭포',
+            category: '세계유산·폭포',
+            img: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=700&q=80',
+            desc: '붉은 삼중탑 너머로 낙차 133m의 일본 최고 높이 단일 폭포(나치 폭포)가 쏟아지는, 일본을 대표하는 신비로운 절경 명소입니다.',
+            tip: '세계유산 "구마노 고도"의 돌계단 숲길(다이몬자카)을 함께 걸으면 깊은 울림을 느낄 수 있습니다.'
+          },
+          {
+            id: 'wk-2',
+            name: '고야산 (오쿠노인 & 단조가란)',
+            category: '세계유산·사찰',
+            img: 'https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&w=700&q=80',
+            desc: '해발 800m 산상 분지에 100여 개의 사찰이 모인 일본 불교 성지로, 수백 년 된 삼나무 숲속 오쿠노인 참배길은 경건한 아름다움을 자랑합니다.',
+            tip: '사찰에서 하룻밤 묵으며 사찰 음식(쇼진료리)과 아침 예불을 체험하는 "슈쿠보(템플스테이)"가 인기입니다.'
+          },
+          {
+            id: 'wk-3',
+            name: '시라하마 해변 & 센조지키 절벽',
+            category: '해안·온천',
+            img: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=700&q=80',
+            desc: '새하얀 모래사장과 에메랄드빛 바다가 어우러진 휴양지로, 파도에 깎인 거대한 암반 절벽 센조지키와 바다를 바라보는 노천탕이 매력적입니다.',
+            tip: '바다 파도가 바로 앞까지 밀려오는 노천탕 "사키노유"는 일본에서 가장 오래된 해변 온천 중 하나입니다.'
+          },
+          {
+            id: 'wk-4',
+            name: '기시역 고양이 역장 전철 & 구로시오 시장',
+            category: '이색체험·시장',
+            img: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=700&q=80',
+            desc: '귀여운 고양이 테마 열차를 타고 고양이 역장을 만나러 가는 와카야마 전철과, 매일 참치 해체쇼가 열리는 구로시오 시장이 즐거움을 더합니다.',
+            tip: '구로시오 시장에서 갓 썰어낸 생참치 덮밥과 해산물 바비큐를 바로 즐길 수 있습니다.'
+          }
+        ],
+        foods: [
+          { name: '와카야마 라멘', desc: '진한 간장 돈코츠 국물에 고등어 초밥을 곁들여 먹는 로컬 스타일' },
+          { name: '가쓰우라 생참치 덮밥', desc: '일본 최대 생참치 어획량을 자랑하는 신선한 참치 미식' },
+          { name: '기슈 매실(우메보시) & 귤 디저트', desc: '일본 최고 품질의 와카야마산 매실과 달콤한 감귤 주스' }
+        ],
+        itinerary: [
+          { time: '오전', title: '고야산 오쿠노인 삼나무 숲길', desc: '난카이 전철과 케이블카를 타고 산상 성지 산책' },
+          { time: '점심', title: '고야산 정진요리 또는 와카야마 라멘', desc: '지역 특색이 담긴 정갈한 한 끼' },
+          { time: '오후', title: '시라하마 해변 & 센조지키 절벽', desc: '태평양 절벽 일몰 및 해변 온천 체험' },
+          { time: '익일', title: '구마노 나치 타이샤 & 나치 폭포', desc: '세계유산 순례길과 133m 폭포 절경 관람' }
+        ],
+        travelTip: '오사카에서 와카야마 시라하마·나치 방면으로 이동할 때는 JR 간사이 와이드 패스를 활용하면 특급 구로시오 열차를 무제한 이용할 수 있어 매우 유리합니다.'
+      }
+    };
 
-            q.options.forEach((opt, idx) => {
-                const isSelected = userAnswers[currentQuestionIndex] === idx;
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.onclick = () => selectOption(idx);
+    // 애플리케이션 상태 관리
+    let currentScreen = 'intro'; // 'intro' | 'map' | 'detail'
+    let currentRegion = 'kyushu'; // 'kyushu' | 'kansai'
+    let currentPrefId = 'fukuoka';
+    let currentTheme = 'all';
+    let savedSpotIds = [];
 
-                if (isGrid && opt.image) {
-                    const fallbackUrl = `https://placehold.co/600x400/FFE4E6/E11D48?text=${encodeURIComponent(opt.fallbackText || 'Japan+Travel')}`;
-                    btn.className = `w-full text-left rounded-2xl border-2 overflow-hidden transition-all duration-200 flex flex-col group active:scale-[0.99] ${
-                        isSelected
-                            ? 'border-sakura-500 bg-sakura-50/70 shadow-md ring-2 ring-sakura-200/70'
-                            : 'border-stone-200/80 bg-white hover:border-sakura-300 hover:shadow-md'
-                    }`;
+    // 로컬스토리지에서 저장된 관심 명소 불러오기
+    try {
+      const raw = localStorage.getItem('japan_region_saved_spots');
+      if (raw) savedSpotIds = JSON.parse(raw);
+    } catch (e) {
+      savedSpotIds = [];
+    }
 
-                    btn.innerHTML = `
-                        <div class="relative w-full h-36 sm:h-40 overflow-hidden bg-stone-100">
-                            <img src="${opt.image}" alt="${opt.label}" loading="lazy"
-                                onerror="this.onerror=null; this.src='${fallbackUrl}';"
-                                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/45 via-transparent to-transparent"></div>
-                            <span class="absolute top-2.5 left-2.5 w-9 h-9 rounded-xl bg-white/90 backdrop-blur-xs shadow-xs flex items-center justify-center text-lg">
-                                ${opt.emoji}
-                            </span>
-                            <span class="absolute top-2.5 right-2.5 w-6 h-6 rounded-full border-2 flex items-center justify-center transition-colors ${
-                                isSelected ? 'border-sakura-500 bg-sakura-500 text-white' : 'border-white/90 bg-slate-900/25'
-                            }">
-                                ${isSelected ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
-                            </span>
-                        </div>
-                        <div class="p-4 flex-1 flex flex-col justify-center">
-                            <div class="font-bold text-slate-900 text-sm sm:text-base leading-snug group-hover:text-sakura-600 transition-colors">${opt.label}</div>
-                            <div class="text-xs text-slate-500 mt-1 leading-relaxed">${opt.desc}</div>
-                        </div>
-                    `;
-                } else {
-                    btn.className = `w-full text-left p-4 sm:p-5 rounded-2xl border-2 transition-all duration-200 flex items-center gap-4 group active:scale-[0.99] ${
-                        isSelected
-                            ? 'border-sakura-500 bg-sakura-50/70 shadow-sm'
-                            : 'border-stone-200/80 bg-white hover:border-sakura-300 hover:bg-rose-50/30'
-                    }`;
+    /**
+     * 초기 실행
+     */
+    function init() {
+      updateSavedBadge();
+      updateHeaderNavState();
+      setupKeyboardAccessibility();
+    }
 
-                    btn.innerHTML = `
-                        <span class="w-11 h-11 sm:w-12 sm:h-12 shrink-0 rounded-xl flex items-center justify-center text-2xl transition-transform group-hover:scale-110 ${
-                            isSelected ? 'bg-white shadow-xs' : 'bg-stone-100/80 group-hover:bg-white'
-                        }">
-                            ${opt.emoji}
-                        </span>
-                        <div class="flex-1 min-w-0">
-                            <div class="font-bold text-slate-900 text-sm sm:text-base leading-snug">${opt.label}</div>
-                            <div class="text-xs sm:text-sm text-slate-500 mt-0.5 leading-snug">${opt.desc}</div>
-                        </div>
-                        <span class="shrink-0 w-6 h-6 rounded-full border-2 flex items-center justify-center transition-colors ${
-                            isSelected ? 'border-sakura-500 bg-sakura-500 text-white' : 'border-stone-300 group-hover:border-sakura-400'
-                        }">
-                            ${isSelected ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
-                        </span>
-                    `;
-                }
-                optionsContainer.appendChild(btn);
-            });
-        }
-
-        /**
-         * 선택지 클릭 처리
-         */
-        function selectOption(optionIndex) {
-            userAnswers[currentQuestionIndex] = optionIndex;
-
-            // 선택 효과를 잠시 보여준 뒤 다음 질문으로 이동
-            renderQuestion();
-
-            setTimeout(() => {
-                if (currentQuestionIndex < activeQuestions.length - 1) {
-                    currentQuestionIndex++;
-                    renderQuestion();
-                } else {
-                    analyzeAndShowResult();
-                }
-            }, 220);
-        }
-
-        /**
-         * 이전 질문으로 돌아가기
-         */
-        function prevQuestion() {
-            if (currentQuestionIndex > 0) {
-                currentQuestionIndex--;
-                renderQuestion();
-            }
-        }
-
-        /**
-         * 점수 계산 및 로딩 애니메이션 후 결과 출력
-         */
-        function analyzeAndShowResult() {
-            showScreen('loading');
-
-            // 각 도시별 점수 집계
-            const scores = {
-                tokyo: 0,
-                osaka: 0,
-                kyoto: 0,
-                fukuoka: 0,
-                sapporo: 0,
-                okinawa: 0
-            };
-
-            const selectedTags = [];
-            userAnswers.forEach((ansIdx, qIdx) => {
-                if (ansIdx !== null && activeQuestions[qIdx] && activeQuestions[qIdx].options[ansIdx]) {
-                    const selectedOpt = activeQuestions[qIdx].options[ansIdx];
-                    if (selectedOpt.shortTag) {
-                        selectedTags.push(selectedOpt.shortTag);
-                    }
-                    const optScores = selectedOpt.scores;
-                    Object.keys(optScores).forEach(cityId => {
-                        scores[cityId] += optScores[cityId];
-                    });
-                }
-            });
-
-            // 점수 높은 순으로 정렬
-            const sortedCities = Object.keys(scores)
-                .map(cityId => ({ id: cityId, score: scores[cityId] }))
-                .sort((a, b) => b.score - a.score);
-
-            const loadingMessages = [
-                '도보·추위·숙소 허용치와 필수 미식을 대조하고 있어요...',
-                '이번 12월, 두 분의 허용치에 딱 맞는 일본 도시를 찾았어요!'
-            ];
-            const loadingTextEl = document.getElementById('loading-text');
-            loadingTextEl.textContent = loadingMessages[0];
-
-            setTimeout(() => {
-                loadingTextEl.textContent = loadingMessages[1];
-            }, 600);
-
-            setTimeout(() => {
-                renderResult(sortedCities, selectedTags);
-                showScreen('result');
-            }, 1250);
-        }
-
-        /**
-         * 결과 화면 렌더링
-         */
-        function renderResult(sortedCities, selectedTags = []) {
-            const topCity = DESTINATIONS[sortedCities[0].id];
-            const runnerUp = DESTINATIONS[sortedCities[1].id];
-            currentResultCityId = topCity.id;
-
-            // 히어로 영역 세팅 (대표 사진 포함)
-            const heroEl = document.getElementById('result-hero');
-            heroEl.className = `relative px-6 py-10 sm:px-10 sm:py-12 text-white text-center overflow-hidden ${topCity.heroClass}`;
-            const heroImgEl = document.getElementById('result-hero-img');
-            heroImgEl.src = topCity.image;
-            heroImgEl.alt = `${topCity.name} 대표 사진`;
-            heroImgEl.onerror = function() {
-                this.onerror = null;
-                this.src = `https://placehold.co/900x500/334155/FFFFFF?text=${encodeURIComponent(topCity.fallbackText || topCity.enName)}`;
-            };
-
-            document.getElementById('result-svg-icon').innerHTML = topCity.svg;
-            document.getElementById('result-tagline').textContent = topCity.tagline;
-            document.getElementById('result-city-name').textContent = `${topCity.name} (${topCity.enName})`;
-
-            // 태그 렌더링
-            const tagsEl = document.getElementById('result-tags');
-            tagsEl.innerHTML = topCity.tags
-                .map(tag => `<span class="px-3 py-1 rounded-full bg-white/20 backdrop-blur-xs text-xs font-semibold">${tag}</span>`)
-                .join('');
-
-            // 상세 텍스트 세팅
-            document.getElementById('result-description').textContent = topCity.description;
-
-            // 사용자가 선택한 허용치 프로필 태그 렌더링 (직접 테스트 완료 시에만 표시)
-            const profileWrap = document.getElementById('result-user-profile');
-            const profileTagsEl = document.getElementById('result-profile-tags');
-            if (selectedTags && selectedTags.length > 0) {
-                profileWrap.classList.remove('hidden');
-                profileTagsEl.innerHTML = selectedTags
-                    .map(tag => `<span class="px-2.5 py-1 rounded-lg bg-white border border-stone-200 text-xs font-semibold text-slate-700">#${tag}</span>`)
-                    .join('');
-            } else {
-                profileWrap.classList.add('hidden');
-            }
-
-            document.getElementById('result-budget').textContent = topCity.budget;
-            document.getElementById('result-duration').textContent = topCity.duration;
-            document.getElementById('result-flight').textContent = topCity.flight;
-            document.getElementById('result-tip').textContent = topCity.tip;
-
-            // 즐길거리 리스트
-            document.getElementById('result-activities').innerHTML = topCity.activities
-                .map(item => `<li class="flex items-start gap-2"><span class="text-sakura-500 font-bold">•</span><span>${item}</span></li>`)
-                .join('');
-
-            // 먹거리 리스트
-            document.getElementById('result-foods').innerHTML = topCity.foods
-                .map(item => `<li class="flex items-start gap-2"><span class="text-orange-500 font-bold">•</span><span>${item}</span></li>`)
-                .join('');
-
-            // 도시별 매칭률 막대 그래프 계산 (1위 점수를 기준 94~98%로 정규화하여 직관적 시각화)
-            const maxScore = Math.max(sortedCities[0].score, 1);
-            const barsContainer = document.getElementById('result-compatibility-bars');
-            barsContainer.innerHTML = sortedCities.map((item, index) => {
-                const city = DESTINATIONS[item.id];
-                const rawRatio = item.score / maxScore;
-                const percent = index === 0 ? Math.min(98, Math.max(88, Math.round(rawRatio * 96))) : Math.max(25, Math.round(rawRatio * 92));
-                const barColor = index === 0 ? city.badgeColor : 'bg-slate-300';
-
-                return `
-                    <div>
-                        <div class="flex justify-between text-xs font-semibold mb-1">
-                            <span class="${index === 0 ? 'text-slate-900 font-bold' : 'text-slate-600'}">
-                                ${index === 0 ? '🏆 ' : ''}${city.name}
-                            </span>
-                            <span class="${index === 0 ? 'text-sakura-600 font-bold' : 'text-slate-500'}">${percent}%</span>
-                        </div>
-                        <div class="w-full h-2 bg-stone-100 rounded-full overflow-hidden">
-                            <div class="h-full ${barColor} rounded-full transition-all duration-700" style="width: ${percent}%"></div>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            // 차선 추천 여행지 세팅
-            document.getElementById('runner-up-name').textContent = `${runnerUp.name} (${runnerUp.enName})`;
-            document.getElementById('runner-up-desc').textContent = runnerUp.tagline;
-            document.getElementById('runner-up-btn').onclick = () => previewSpecificCity(runnerUp.id);
-        }
-
-        /**
-         * 특정 도시 결과를 바로 열어볼 수 있는 기능 (차선 추천 또는 전체 보기 모달에서 클릭 시)
-         */
-        function previewSpecificCity(cityId) {
-            closeAllDestinationsModal();
-            const otherCities = Object.keys(DESTINATIONS)
-                .filter(id => id !== cityId)
-                .map((id, idx) => ({ id, score: 10 - idx }));
-            const mockSorted = [{ id: cityId, score: 15 }, ...otherCities];
-            renderResult(mockSorted);
-            showScreen('result');
-        }
-
-        /**
-         * 결과 텍스트 클립보드 복사 (document.execCommand('copy') 사용)
-         */
-        function copyResultToClipboard() {
-            try {
-                const city = DESTINATIONS[currentResultCityId];
-                if (!city) return;
-
-                const shareText = `[12월 한정! 우리 커플 맞춤 일본 여행지 테스트]\n` +
-                    `🎄 12월 추천 여행지: ${city.name} (${city.enName})\n` +
-                    `💬 "${city.tagline}"\n` +
-                    `💰 예상 경비: ${city.budget} / 🗓️ 추천 일정: ${city.duration}\n` +
-                    `🏷️ ${city.tags.join(' ')}`;
-
-                const textarea = document.createElement('textarea');
-                textarea.value = shareText;
-                textarea.style.position = 'fixed';
-                textarea.style.opacity = '0';
-                document.body.appendChild(textarea);
-                textarea.focus();
-                textarea.select();
-
-                const successful = document.execCommand('copy');
-                document.body.removeChild(textarea);
-
-                if (successful) {
-                    showToast('결과가 클립보드에 복사되었습니다!');
-                } else {
-                    showToast('복사에 실패했습니다. 다시 시도해 주세요.');
-                }
-            } catch (err) {
-                showToast('복사 중 오류가 발생했습니다.');
-            }
-        }
-
-        /**
-         * 토스트 메시지 표시
-         */
-        function showToast(message) {
-            const toastEl = document.getElementById('toast');
-            const msgEl = document.getElementById('toast-message');
-            msgEl.textContent = message;
-
-            toastEl.classList.remove('opacity-0', 'translate-y-2');
-            toastEl.classList.add('opacity-100', 'translate-y-0');
-
-            if (toastTimer) clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                toastEl.classList.remove('opacity-100', 'translate-y-0');
-                toastEl.classList.add('opacity-0', 'translate-y-2');
-            }, 2500);
-        }
-
-        /**
-         * 전체 여행지 모달 열기 / 닫기
-         */
-        function openAllDestinationsModal() {
-            const modal = document.getElementById('modal-destinations');
-            const listEl = document.getElementById('modal-destinations-list');
-
-            listEl.innerHTML = Object.values(DESTINATIONS).map(city => {
-                const fallbackUrl = `https://placehold.co/600x360/FFE4E6/E11D48?text=${encodeURIComponent(city.fallbackText || city.enName)}`;
-                return `
-                    <button onclick="previewSpecificCity('${city.id}')" class="text-left rounded-2xl border border-stone-200 hover:border-sakura-300 hover:shadow-md transition-all bg-white group overflow-hidden flex flex-col">
-                        <div class="relative w-full h-32 bg-stone-100 overflow-hidden">
-                            <img src="${city.image}" alt="${city.name} 대표 사진" loading="lazy"
-                                onerror="this.onerror=null; this.src='${fallbackUrl}';"
-                                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-                            <span class="absolute top-2.5 right-2.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/90 text-slate-700 shadow-xs">${city.budget.split('~')[0].trim()}~</span>
-                        </div>
-                        <div class="p-4 flex-1 flex flex-col justify-between">
-                            <div>
-                                <div class="font-extrabold text-base text-slate-900 group-hover:text-sakura-600 transition-colors mb-1">${city.name}</div>
-                                <p class="text-xs text-slate-600 leading-relaxed mb-3">${city.tagline}</p>
-                            </div>
-                            <div class="flex flex-wrap gap-1">
-                                ${city.tags.slice(0, 3).map(t => `<span class="text-[11px] text-slate-500 bg-stone-50 px-2 py-0.5 rounded-md">${t}</span>`).join('')}
-                            </div>
-                        </div>
-                    </button>
-                `;
-            }).join('');
-
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeAllDestinationsModal() {
-            const modal = document.getElementById('modal-destinations');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        // 모달 배경 클릭 시 닫기
-        document.getElementById('modal-destinations').addEventListener('click', function(e) {
-            if (e.target === this) {
-                closeAllDestinationsModal();
-            }
+    /**
+     * SVG 폴리곤 키보드 접근성 지원
+     */
+    function setupKeyboardAccessibility() {
+      document.querySelectorAll('.pref-group').forEach(el => {
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openPrefecture(el.dataset.pref);
+          }
         });
-    </script>
+      });
+    }
+
+    /**
+     * 상단 헤더 내비게이션 활성 상태 갱신
+     */
+    function updateHeaderNavState() {
+      const navIntro = document.getElementById('navIntroBtn');
+      const navKyushu = document.getElementById('navKyushuBtn');
+      const navKansai = document.getElementById('navKansaiBtn');
+      const mobileHomeBtn = document.getElementById('headerHomeBtn');
+
+      const activeClass = 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-white text-slate-900 shadow-sm';
+      const inactiveClass = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all';
+
+      navIntro.className = currentScreen === 'intro' ? activeClass : inactiveClass;
+      navKyushu.className = (currentScreen !== 'intro' && currentRegion === 'kyushu') ? activeClass : inactiveClass;
+      navKansai.className = (currentScreen !== 'intro' && currentRegion === 'kansai') ? activeClass : inactiveClass;
+
+      if (currentScreen === 'intro') {
+        mobileHomeBtn.classList.add('hidden');
+        mobileHomeBtn.classList.remove('inline-flex');
+      } else {
+        mobileHomeBtn.classList.remove('hidden');
+        mobileHomeBtn.classList.add('inline-flex');
+      }
+    }
+
+    /**
+     * STEP 1: 첫 소개 페이지(지역 선택)로 이동
+     */
+    function navigateToIntro() {
+      currentScreen = 'intro';
+      document.getElementById('introView').classList.remove('hidden');
+      document.getElementById('mapView').classList.add('hidden');
+      document.getElementById('detailView').classList.add('hidden');
+      updateHeaderNavState();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /**
+     * STEP 2: 규슈 또는 간사이 지방 선택 후 해당 지도 화면 열기
+     */
+    function selectRegion(regionId) {
+      currentRegion = regionId;
+      currentScreen = 'map';
+      currentTheme = 'all';
+
+      const meta = REGION_META[regionId];
+      currentPrefId = meta.defaultPref;
+
+      // 뷰 전환
+      document.getElementById('introView').classList.add('hidden');
+      document.getElementById('detailView').classList.add('hidden');
+      document.getElementById('mapView').classList.remove('hidden');
+
+      // 지방 스위처 버튼 스타일
+      const btnKyushu = document.getElementById('mapSwitchKyushu');
+      const btnKansai = document.getElementById('mapSwitchKansai');
+      if (regionId === 'kyushu') {
+        btnKyushu.className = 'px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-rose-500 text-white shadow-sm transition-all';
+        btnKansai.className = 'px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all';
+      } else {
+        btnKyushu.className = 'px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all';
+        btnKansai.className = 'px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-indigo-600 text-white shadow-sm transition-all';
+      }
+
+      // 텍스트 및 SVG 컨테이너 전환
+      document.getElementById('mapRegionBadge').textContent = meta.badgeText;
+      document.getElementById('mapRegionTitle').textContent = meta.title;
+      document.getElementById('mapRegionSubtitle').textContent = meta.subtitle;
+      document.getElementById('svgMapHeaderLabel').textContent = meta.svgHeader;
+      document.getElementById('quickListHeading').textContent = meta.listHeading;
+
+      if (regionId === 'kyushu') {
+        document.getElementById('kyushuMapContainer').classList.remove('hidden');
+        document.getElementById('kansaiMapContainer').classList.add('hidden');
+      } else {
+        document.getElementById('kyushuMapContainer').classList.add('hidden');
+        document.getElementById('kansaiMapContainer').classList.remove('hidden');
+      }
+
+      // 하단 3칸 인포그래픽 수치 업데이트
+      document.getElementById('mapBottomStats').innerHTML = meta.stats.map(st => `
+        <div class="bg-slate-50 rounded-2xl p-3 text-center border border-slate-100">
+          <div class="text-base sm:text-lg font-extrabold ${st.color}">${st.value}</div>
+          <div class="text-[11px] font-medium text-slate-500 mt-0.5">${st.label}</div>
+        </div>
+      `).join('');
+
+      // 필터 초기화 및 프리뷰/리스트 렌더링
+      filterByTheme('all');
+      previewPrefecture(currentPrefId);
+      updateHeaderNavState();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /**
+     * 테마별 지도 및 리스트 하이라이트 필터링
+     */
+    function filterByTheme(theme) {
+      currentTheme = theme;
+
+      // 필터 버튼 스타일 갱신
+      document.querySelectorAll('.theme-btn').forEach(btn => {
+        const isActive = btn.dataset.theme === theme;
+        btn.className = isActive
+          ? 'theme-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white shadow-sm whitespace-nowrap transition-all'
+          : 'theme-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:border-slate-300 whitespace-nowrap transition-all';
+      });
+
+      // 현재 선택된 지방의 SVG 그룹만 필터 적용
+      let firstMatched = null;
+      document.querySelectorAll(`.pref-group[data-region="${currentRegion}"]`).forEach(group => {
+        const pref = PREFECTURE_DATA[group.dataset.pref];
+        const matches = theme === 'all' || pref.themes.includes(theme);
+        if (matches) {
+          group.classList.remove('dimmed');
+          if (!firstMatched) firstMatched = pref.id;
+        } else {
+          group.classList.add('dimmed');
+        }
+      });
+
+      renderQuickList();
+      if (firstMatched && (theme !== 'all' && !PREFECTURE_DATA[currentPrefId].themes.includes(theme))) {
+        previewPrefecture(firstMatched);
+      }
+    }
+
+    /**
+     * 지도 호버 시 우측 프리뷰 카드 갱신 (대표 사진 포함)
+     */
+    function previewPrefecture(prefId) {
+      currentPrefId = prefId;
+      renderPreviewCard(prefId);
+
+      document.querySelectorAll(`.pref-group[data-region="${currentRegion}"]`).forEach(g => {
+        if (g.dataset.pref === prefId) {
+          g.classList.add('active-ring');
+        } else {
+          g.classList.remove('active-ring');
+        }
+      });
+    }
+
+    /**
+     * 우측 프리뷰 카드 HTML 렌더링 (대표 사진 상단 배너 포함)
+     */
+    function renderPreviewCard(prefId) {
+      const p = PREFECTURE_DATA[prefId];
+      const container = document.getElementById('previewCard');
+      container.innerHTML = `
+        <!-- 대표 사진 배너 -->
+        <div class="relative h-44 sm:h-48 w-full bg-slate-200 overflow-hidden">
+          <img
+            src="${p.heroImg}"
+            alt="${p.name} 대표 사진"
+            onerror="this.onerror=null; this.src='https://placehold.co/800x450/e2e8f0/334155?text=${encodeURIComponent(p.enName)}';"
+            class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-900/20 to-transparent"></div>
+          <div class="absolute top-3 left-3 flex items-center gap-1.5">
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold text-white ${p.accentBg} shadow-sm">${p.region}</span>
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/90 text-slate-800">${p.jpName}</span>
+          </div>
+          <div class="absolute bottom-3 left-4 right-4 flex items-end justify-between text-white">
+            <div>
+              <span class="text-xs font-medium text-slate-200">${p.enName}</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold leading-tight flex items-center gap-2">
+                <span>${p.emoji}</span>
+                <span>${p.name}</span>
+              </h2>
+            </div>
+          </div>
+        </div>
+
+        <!-- 텍스트 & 명소 태그 -->
+        <div class="p-5">
+          <p class="text-sm font-bold text-slate-900 leading-snug">${p.slogan}</p>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1.5 leading-relaxed">${p.summary}</p>
+
+          <div class="mt-4 pt-3.5 border-t border-slate-100">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">대표 관광명소</div>
+            <div class="flex flex-wrap gap-1.5">
+              ${p.spots.map(s => `
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">
+                  ${s.name}
+                </span>
+              `).join('')}
+            </div>
+          </div>
+
+          <button onclick="openPrefecture('${p.id}')" class="mt-5 w-full py-3 px-4 rounded-2xl ${p.accentBg} hover:opacity-95 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition-all">
+            <span>${p.name} 사진 · 상세 가이드 보기</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+        </div>
+      `;
+    }
+
+    /**
+     * 우측 하단 소속 부/현 빠른 선택 리스트 렌더링
+     */
+    function renderQuickList() {
+      const listEl = document.getElementById('prefQuickList');
+      const order = REGION_META[currentRegion].prefOrder;
+
+      listEl.innerHTML = order.map(id => {
+        const p = PREFECTURE_DATA[id];
+        const matches = currentTheme === 'all' || p.themes.includes(currentTheme);
+        return `
+          <button
+            onclick="openPrefecture('${p.id}')"
+            onmouseenter="previewPrefecture('${p.id}')"
+            class="w-full flex items-center justify-between gap-3 p-2.5 rounded-2xl border border-slate-100 hover:border-slate-300 hover:bg-slate-50/80 transition-all text-left group ${matches ? '' : 'opacity-40'}"
+          >
+            <div class="flex items-center gap-3 min-w-0">
+              <img
+                src="${p.heroImg}"
+                alt="${p.shortName}"
+                onerror="this.onerror=null; this.src='https://placehold.co/120x120/e2e8f0/334155?text=${encodeURIComponent(p.enName)}';"
+                class="w-11 h-11 rounded-xl object-cover shrink-0 border border-slate-200/70"
+              />
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full shrink-0" style="background-color: ${p.hex};"></span>
+                  <span class="text-sm font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">${p.name}</span>
+                  <span class="text-[11px] text-slate-400 font-medium">${p.enName}</span>
+                </div>
+                <div class="text-xs text-slate-500 truncate mt-0.5">${p.tags.join(' ')}</div>
+              </div>
+            </div>
+            <svg class="w-4 h-4 text-slate-300 group-hover:text-slate-700 group-hover:translate-x-0.5 transition-all shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        `;
+      }).join('');
+    }
+
+    /**
+     * STEP 3: 부/현별 세부 페이지로 이동
+     */
+    function openPrefecture(prefId) {
+      const pref = PREFECTURE_DATA[prefId];
+      currentPrefId = prefId;
+      currentRegion = pref.regionGroup;
+      currentScreen = 'detail';
+
+      document.getElementById('introView').classList.add('hidden');
+      document.getElementById('mapView').classList.add('hidden');
+      document.getElementById('detailView').classList.remove('hidden');
+
+      document.getElementById('backToMapLabel').textContent = REGION_META[currentRegion].backLabel;
+
+      renderDetailSwitcher(prefId);
+      renderDetailContent(prefId);
+      updateHeaderNavState();
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /**
+     * 세부 페이지에서 해당 지방 지도 화면으로 복귀
+     */
+    function backToRegionMap() {
+      currentScreen = 'map';
+      document.getElementById('detailView').classList.add('hidden');
+      document.getElementById('mapView').classList.remove('hidden');
+
+      previewPrefecture(currentPrefId);
+      updateHeaderNavState();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /**
+     * 세부 페이지 상단 같은 지방 내 부/현 빠른 스위처 렌더링
+     */
+    function renderDetailSwitcher(activeId) {
+      const el = document.getElementById('detailSwitcher');
+      const order = REGION_META[currentRegion].prefOrder;
+
+      el.innerHTML = order.map(id => {
+        const p = PREFECTURE_DATA[id];
+        const isActive = id === activeId;
+        return `
+          <button onclick="openPrefecture('${id}')"
+            class="px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
+              isActive
+                ? `${p.accentBg} text-white shadow-sm`
+                : 'bg-white text-slate-600 border border-slate-200 hover:border-slate-300'
+            }">
+            ${p.shortName}
+          </button>
+        `;
+      }).join('');
+    }
+
+    /**
+     * STEP 3 세부 페이지 인포그래픽 본문 렌더링 (대표 사진 + 명소별 사진 포함)
+     */
+    function renderDetailContent(prefId) {
+      const p = PREFECTURE_DATA[prefId];
+      const container = document.getElementById('detailContent');
+
+      container.innerHTML = `
+        <!-- 1. 상단 히어로 인포그래픽 배너 (대표 사진 포함) -->
+        <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden mb-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12">
+            <!-- 좌측 텍스트 & 지표 -->
+            <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between" style="background: linear-gradient(135deg, ${p.hex}16 0%, #ffffff 70%);">
+              <div>
+                <div class="flex flex-wrap items-center gap-2 mb-3">
+                  <span class="px-3 py-1 rounded-full text-xs font-extrabold text-white ${p.accentBg}">${p.region}</span>
+                  <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-600">${p.jpName} · ${p.enName}</span>
+                  ${p.tags.map(t => `<span class="text-xs font-bold ${p.accentText}">${t}</span>`).join('')}
+                </div>
+                <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight flex items-center gap-3">
+                  <span>${p.emoji}</span>
+                  <span>${p.name}</span>
+                </h1>
+                <p class="text-base sm:text-lg font-bold text-slate-800 mt-2.5">${p.slogan}</p>
+                <p class="text-sm text-slate-600 mt-2 leading-relaxed">${p.summary}</p>
+              </div>
+
+              <!-- 핵심 여행 지표 4칸 -->
+              <div class="grid grid-cols-2 gap-3 mt-6 pt-5 border-t border-slate-200/70">
+                <div class="bg-white/90 rounded-2xl p-3 border border-slate-200/70">
+                  <div class="text-[11px] font-bold text-slate-400">🚆 주요 접근성</div>
+                  <div class="text-xs sm:text-sm font-extrabold text-slate-900 mt-0.5">${p.metrics.access}</div>
+                </div>
+                <div class="bg-white/90 rounded-2xl p-3 border border-slate-200/70">
+                  <div class="text-[11px] font-bold text-slate-400">🗓️ 추천 체류 일정</div>
+                  <div class="text-xs sm:text-sm font-extrabold text-slate-900 mt-0.5">${p.metrics.stay}</div>
+                </div>
+                <div class="bg-white/90 rounded-2xl p-3 border border-slate-200/70">
+                  <div class="text-[11px] font-bold text-slate-400">🌸 베스트 시즌</div>
+                  <div class="text-xs sm:text-sm font-extrabold text-slate-900 mt-0.5">${p.metrics.bestSeason}</div>
+                </div>
+                <div class="bg-white/90 rounded-2xl p-3 border border-slate-200/70">
+                  <div class="text-[11px] font-bold text-slate-400">🚌 추천 이동수단</div>
+                  <div class="text-xs sm:text-sm font-extrabold text-slate-900 mt-0.5">${p.metrics.transport}</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 우측 대표 풍경 사진 -->
+            <div class="lg:col-span-5 relative min-h-[240px] sm:min-h-[300px] bg-slate-200">
+              <img
+                src="${p.heroImg}"
+                alt="${p.name} 대표 풍경"
+                onerror="this.onerror=null; this.src='https://placehold.co/900x700/e2e8f0/334155?text=${encodeURIComponent(p.enName)}';"
+                class="w-full h-full object-cover"
+              />
+              <div class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-slate-900/70 backdrop-blur-sm text-white text-[11px] font-semibold">
+                📸 ${p.name} 대표 풍경
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. 대표 관광명소 TOP 4 (각 명소 대표 사진 + 관심 담기 기능) -->
+        <div class="mb-6">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">필수 방문 관광명소 TOP 4</h2>
+              <p class="text-xs text-slate-500 mt-0.5">실제 풍경 사진을 참고해 마음에 드는 장소를 '관심 담기'로 저장해 보세요.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            ${p.spots.map((spot, idx) => {
+              const isSaved = savedSpotIds.includes(spot.id);
+              return `
+                <div class="bg-white rounded-3xl border border-slate-200/80 overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+                  <div>
+                    <!-- 명소 대표 사진 -->
+                    <div class="relative h-48 sm:h-52 w-full bg-slate-200 overflow-hidden">
+                      <img
+                        src="${spot.img}"
+                        alt="${spot.name}"
+                        onerror="this.onerror=null; this.src='https://placehold.co/700x420/e2e8f0/334155?text=${encodeURIComponent(spot.name)}';"
+                        class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                      />
+                      <div class="absolute top-3 left-3 flex items-center gap-1.5">
+                        <span class="w-7 h-7 rounded-xl bg-slate-900/85 text-white font-extrabold text-xs flex items-center justify-center shadow-sm">0${idx + 1}</span>
+                        <span class="px-2.5 py-1 rounded-xl bg-white/90 backdrop-blur-sm text-slate-800 text-[11px] font-bold shadow-sm">${spot.category}</span>
+                      </div>
+                      <button onclick="toggleSaveSpot('${spot.id}', '${p.id}')"
+                        class="absolute top-3 right-3 inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold shadow-sm transition-all ${
+                          isSaved
+                            ? 'bg-amber-400 text-slate-900'
+                            : 'bg-white/90 backdrop-blur-sm text-slate-700 hover:bg-white'
+                        }">
+                        <svg class="w-3.5 h-3.5" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+                        </svg>
+                        <span>${isSaved ? '담김' : '관심 담기'}</span>
+                      </button>
+                    </div>
+
+                    <!-- 명소 설명 -->
+                    <div class="p-5 pb-3">
+                      <h3 class="text-base sm:text-lg font-extrabold text-slate-900">${spot.name}</h3>
+                      <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">${spot.desc}</p>
+                    </div>
+                  </div>
+
+                  <div class="px-5 pb-5">
+                    <div class="pt-3 border-t border-slate-100 flex items-start gap-2">
+                      <span class="text-xs font-extrabold ${p.accentText} shrink-0">TIP</span>
+                      <p class="text-xs text-slate-500 leading-relaxed">${spot.tip}</p>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        <!-- 3. 하단 2단 인포그래픽: 로컬 미식 + 추천 하이라이트 동선 -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- 로컬 미식 가이드 -->
+          <div class="lg:col-span-5 bg-white rounded-3xl border border-slate-200/80 p-6 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-2 mb-4">
+                <span class="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-base">🍽️</span>
+                <h2 class="text-lg font-extrabold text-slate-900">${p.shortName} 필수 로컬 미식</h2>
+              </div>
+              <div class="space-y-3">
+                ${p.foods.map((food, i) => `
+                  <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+                    <div class="flex items-center gap-2">
+                      <span class="text-xs font-extrabold ${p.accentText}">0${i + 1}</span>
+                      <span class="text-sm font-extrabold text-slate-900">${food.name}</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-1 pl-5">${food.desc}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- 교통 & 여행 꿀팁 박스 -->
+            <div class="mt-5 p-4 rounded-2xl ${p.accentLight} border ${p.accentBorder}">
+              <div class="text-xs font-extrabold ${p.accentText} mb-1">💡 현지 이동 & 여행 꿀팁</div>
+              <p class="text-xs text-slate-700 leading-relaxed">${p.travelTip}</p>
+            </div>
+          </div>
+
+          <!-- 추천 여행 타임라인 -->
+          <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200/80 p-6 shadow-sm">
+            <div class="flex items-center gap-2 mb-5">
+              <span class="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-base">🗺️</span>
+              <h2 class="text-lg font-extrabold text-slate-900">추천 하이라이트 동선</h2>
+            </div>
+
+            <div class="relative pl-6 space-y-5 before:content-[''] before:absolute before:left-[9px] before:top-2 before:bottom-2 before:w-0.5 before:bg-slate-200">
+              ${p.itinerary.map(step => `
+                <div class="relative">
+                  <span class="absolute -left-6 top-1 w-5 h-5 rounded-full border-4 border-white shadow-sm ${p.accentBg}"></span>
+                  <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100">
+                    <span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-extrabold ${p.accentLight} ${p.accentText} mb-1">${step.time}</span>
+                    <h3 class="text-sm font-extrabold text-slate-900">${step.title}</h3>
+                    <p class="text-xs text-slate-500 mt-1">${step.desc}</p>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * 관심 명소 담기 / 해제 토글
+     */
+    function toggleSaveSpot(spotId, prefId) {
+      const idx = savedSpotIds.indexOf(spotId);
+      if (idx > -1) {
+        savedSpotIds.splice(idx, 1);
+        showToast('관심 명소에서 제외했습니다.');
+      } else {
+        savedSpotIds.push(spotId);
+        showToast('내 관심 명소에 담았습니다!');
+      }
+
+      try {
+        localStorage.setItem('japan_region_saved_spots', JSON.stringify(savedSpotIds));
+      } catch (e) {}
+
+      updateSavedBadge();
+      if (currentScreen === 'detail') {
+        renderDetailContent(prefId);
+      }
+    }
+
+    /**
+     * 상단 저장 개수 배지 갱신
+     */
+    function updateSavedBadge() {
+      document.getElementById('savedCountBadge').textContent = savedSpotIds.length;
+    }
+
+    /**
+     * 관심 명소 모달 열기
+     */
+    function openPlanModal() {
+      renderPlanModalList();
+      const modal = document.getElementById('planModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    /**
+     * 관심 명소 모달 닫기
+     */
+    function closePlanModal() {
+      const modal = document.getElementById('planModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    /**
+     * 모달 내 저장된 명소 리스트 렌더링 (규슈 & 간사이 통합)
+     */
+    function renderPlanModalList() {
+      const container = document.getElementById('planModalList');
+      if (savedSpotIds.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-10">
+            <div class="text-4xl mb-2">🗺️</div>
+            <p class="text-sm font-bold text-slate-700">아직 담은 관심 명소가 없습니다.</p>
+            <p class="text-xs text-slate-400 mt-1">규슈 또는 간사이 지도에서 원하는 지역을 선택해 명소를 담아보세요!</p>
+          </div>
+        `;
+        return;
+      }
+
+      const items = [];
+      Object.values(PREFECTURE_DATA).forEach(pref => {
+        pref.spots.forEach(spot => {
+          if (savedSpotIds.includes(spot.id)) {
+            items.push({ pref, spot });
+          }
+        });
+      });
+
+      container.innerHTML = items.map(({ pref, spot }) => `
+        <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-200/70">
+          <div class="flex items-center gap-3 min-w-0">
+            <img
+              src="${spot.img}"
+              alt="${spot.name}"
+              onerror="this.onerror=null; this.src='https://placehold.co/100x100/e2e8f0/334155?text=SPOT';"
+              class="w-12 h-12 rounded-xl object-cover shrink-0"
+            />
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold text-white ${pref.accentBg}">${pref.region.split('·')[0].trim()} · ${pref.shortName}</span>
+                <span class="text-[11px] font-semibold text-slate-400">${spot.category}</span>
+              </div>
+              <button onclick="closePlanModal(); openPrefecture('${pref.id}');" class="text-sm font-extrabold text-slate-900 hover:text-indigo-600 mt-1 block text-left truncate">
+                ${spot.name}
+              </button>
+            </div>
+          </div>
+          <button onclick="removeSpotFromModal('${spot.id}')" class="p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors shrink-0" title="삭제">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    /**
+     * 모달 내에서 개별 명소 삭제
+     */
+    function removeSpotFromModal(spotId) {
+      savedSpotIds = savedSpotIds.filter(id => id !== spotId);
+      try {
+        localStorage.setItem('japan_region_saved_spots', JSON.stringify(savedSpotIds));
+      } catch (e) {}
+      updateSavedBadge();
+      renderPlanModalList();
+      if (currentScreen === 'detail') {
+        renderDetailContent(currentPrefId);
+      }
+    }
+
+    /**
+     * 관심 명소 전체 비우기
+     */
+    function clearSavedSpots() {
+      if (savedSpotIds.length === 0) return;
+      savedSpotIds = [];
+      try {
+        localStorage.setItem('japan_region_saved_spots', JSON.stringify(savedSpotIds));
+      } catch (e) {}
+      updateSavedBadge();
+      renderPlanModalList();
+      if (currentScreen === 'detail') {
+        renderDetailContent(currentPrefId);
+      }
+      showToast('관심 명소 목록을 비웠습니다.');
+    }
+
+    /**
+     * 관심 명소 일정 텍스트 복사 (iframe 호환 execCommand 사용)
+     */
+    function copySavedSpots() {
+      if (savedSpotIds.length === 0) {
+        showToast('복사할 관심 명소를 먼저 담아주세요.');
+        return;
+      }
+
+      let lines = ['[나만의 일본 여행 관심 명소 (규슈 & 간사이)]'];
+      Object.values(PREFECTURE_DATA).forEach(pref => {
+        const matched = pref.spots.filter(s => savedSpotIds.includes(s.id));
+        if (matched.length > 0) {
+          lines.push(`\n■ ${pref.name} (${pref.region})`);
+          matched.forEach(s => lines.push(`- ${s.name} (${s.category})`));
+        }
+      });
+
+      const textArea = document.createElement('textarea');
+      textArea.value = lines.join('\n');
+      textArea.style.position = 'fixed';
+      textArea.style.left = '-9999px';
+      document.body.appendChild(textArea);
+      textArea.select();
+      try {
+        document.execCommand('copy');
+        showToast('여행 일정 텍스트가 클립보드에 복사되었습니다!');
+      } catch (err) {
+        showToast('복사에 실패했습니다. 다시 시도해 주세요.');
+      }
+      document.body.removeChild(textArea);
+    }
+
+    /**
+     * 토스트 메시지 표시
+     */
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
+      }, 2200);
+    }
+
+    // 모달 배경 클릭 시 닫기
+    document.getElementById('planModal').addEventListener('click', (e) => {
+      if (e.target.id === 'planModal') closePlanModal();
+    });
+
+    // 앱 초기화
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
 </body>
 </html>
