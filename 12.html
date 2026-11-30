@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>12월 한정! 우리 커플 맞춤 일본 여행지 테스트</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans KR & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans KR"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        sakura: {
+                            50: '#FFF1F2',
+                            100: '#FFE4E6',
+                            200: '#FECDD3',
+                            400: '#FB7185',
+                            500: '#F43F5E',
+                            600: '#E11D48',
+                        },
+                        washi: '#FAF8F5',
+                        ink: '#1E293B',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(16px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-6px)' },
+                        },
+                        pulseSoft: {
+                            '0%, 100%': { opacity: '1' },
+                            '50%': { opacity: '0.5' },
+                        }
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.45s ease-out forwards',
+                        'float': 'float 3s ease-in-out infinite',
+                        'pulse-soft': 'pulseSoft 1.8s ease-in-out infinite',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-washi text-ink font-sans antialiased min-h-screen flex flex-col selection:bg-sakura-200 selection:text-sakura-600">
+
+    <!-- 상단 네비게이션 헤더 -->
+    <header class="w-full sticky top-0 z-30 bg-washi/85 backdrop-blur-md border-b border-stone-200/70">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <button onclick="resetToHome()" class="flex items-center gap-2 group focus:outline-none">
+                <span class="w-8 h-8 rounded-xl bg-sakura-500 text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+                    <!-- 미니 토리이/나침반 아이콘 -->
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16.24 7.76l-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z" />
+                    </svg>
+                </span>
+                <span class="font-bold text-base sm:text-lg tracking-tight text-slate-800">12월 일본 여행지 테스트</span>
+            </button>
+
+            <button onclick="openAllDestinationsModal()" class="text-xs sm:text-sm font-semibold text-slate-600 hover:text-sakura-600 bg-white border border-stone-200 hover:border-sakura-200 px-3.5 py-2 rounded-full shadow-xs transition-all">
+                12월 여행지 보기
+            </button>
+        </div>
+    </header>
+
+    <!-- 메인 컨테이너 -->
+    <main class="flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12 flex flex-col justify-center">
+
+        <!-- 1. 인트로 화면 -->
+        <section id="screen-intro" class="animate-fade-in-up">
+            <div class="bg-white rounded-3xl shadow-xl shadow-stone-200/60 border border-stone-100 overflow-hidden">
+                <!-- 상단 비주얼 배너 -->
+                <div class="relative bg-gradient-to-br from-rose-50 via-orange-50/70 to-indigo-50 px-6 pt-10 pb-8 sm:px-10 sm:pt-12 sm:pb-10 text-center overflow-hidden">
+                    <!-- 장식용 배경 원 -->
+                    <div class="absolute -top-12 -right-12 w-44 h-44 bg-sakura-200/40 rounded-full blur-2xl pointer-events-none"></div>
+                    <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-amber-200/30 rounded-full blur-2xl pointer-events-none"></div>
+
+                    <div class="relative z-10">
+                        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/90 text-sakura-600 text-xs font-bold tracking-wide shadow-xs border border-sakura-100 mb-5">
+                            <span>🎄</span> 12월 한정 · 우리 커플을 위한 겨울 일본 여행
+                        </span>
+
+                        <!-- 메인 일러스트 SVG (후지산 & 겨울 눈꽃 모티브) -->
+                        <div class="w-28 h-28 mx-auto mb-5 animate-float">
+                            <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full drop-shadow-md">
+                                <circle cx="60" cy="60" r="56" fill="#FFFFFF" stroke="#FFE4E6" stroke-width="3"/>
+                                <circle cx="82" cy="36" r="12" fill="#FB7185"/>
+                                <path d="M18 86L56 38C58 35.5 62 35.5 64 38L102 86H18Z" fill="#334155"/>
+                                <path d="M46.5 50L56 38C58 35.5 62 35.5 64 38L73.5 50L66 54L60 48L54 54L46.5 50Z" fill="#F8FAFC"/>
+                                <path d="M14 86H106" stroke="#CBD5E1" stroke-width="4" stroke-linecap="round"/>
+                                <!-- 겨울 눈송이 포인트 -->
+                                <circle cx="34" cy="40" r="3" fill="#93C5FD"/>
+                                <circle cx="28" cy="52" r="2.2" fill="#BFDBFE"/>
+                                <circle cx="92" cy="58" r="2.5" fill="#93C5FD"/>
+                            </svg>
+                        </div>
+
+                        <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-snug mb-3">
+                            12월, 우리 둘과 가장 잘 어울리는<br>
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-sakura-600 to-orange-500">일본 여행지</span>는 어디일까?
+                        </h1>
+                        <p class="text-slate-600 text-sm sm:text-base max-w-md mx-auto leading-relaxed">
+                            예산이나 뻔한 테마 선택은 그만!<br class="hidden sm:inline">
+                            <strong>도보·추위·숙소·웨이팅 허용치</strong>와 <strong>필수 미식</strong>을 무작위로 테스트해 12월에 딱 맞는 도시를 찾아드려요.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 하단 안내 및 시작 버튼 -->
+                <div class="p-6 sm:p-8 bg-white">
+                    <div class="grid grid-cols-3 gap-3 mb-7 text-center">
+                        <div class="p-3 rounded-2xl bg-stone-50 border border-stone-100">
+                            <div class="text-lg mb-1">🎲</div>
+                            <div class="text-xs font-bold text-slate-700">무작위 7문항</div>
+                            <div class="text-[11px] text-slate-500 mt-0.5">편견 없는 매칭</div>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-stone-50 border border-stone-100">
+                            <div class="text-lg mb-1">📏</div>
+                            <div class="text-xs font-bold text-slate-700">여행 허용치</div>
+                            <div class="text-[11px] text-slate-500 mt-0.5">도보·숙소·추위·인파</div>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-stone-50 border border-stone-100">
+                            <div class="text-lg mb-1">🍲</div>
+                            <div class="text-xs font-bold text-slate-700">필수 미식·풍경</div>
+                            <div class="text-[11px] text-slate-500 mt-0.5">12월 맞춤 6선</div>
+                        </div>
+                    </div>
+
+                    <button onclick="startQuiz()" class="w-full py-4 px-6 rounded-2xl bg-sakura-500 hover:bg-sakura-600 active:scale-[0.99] text-white font-bold text-base sm:text-lg shadow-lg shadow-sakura-500/25 transition-all flex items-center justify-center gap-2">
+                        <span>테스트 시작하기</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. 퀴즈 진행 화면 -->
+        <section id="screen-quiz" class="hidden">
+            <div class="bg-white rounded-3xl shadow-xl shadow-stone-200/60 border border-stone-100 p-6 sm:p-9">
+                <!-- 상단 진행률 바 및 이전 버튼 -->
+                <div class="flex items-center justify-between mb-4">
+                    <button id="btn-prev" onclick="prevQuestion()" class="inline-flex items-center gap-1 text-sm font-semibold text-slate-500 hover:text-slate-800 px-2 py-1 -ml-2 rounded-lg transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                        </svg>
+                        <span>이전</span>
+                    </button>
+                    <span id="quiz-step-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-sakura-50 text-sakura-600">
+                        1 / 7
+                    </span>
+                </div>
+
+                <!-- 프로그레스 바 -->
+                <div class="w-full h-2.5 bg-stone-100 rounded-full overflow-hidden mb-8">
+                    <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-sakura-400 to-sakura-600 rounded-full transition-all duration-300 ease-out" style="width: 14.3%;"></div>
+                </div>
+
+                <!-- 질문 영역 -->
+                <div id="quiz-question-container" class="animate-fade-in-up">
+                    <span id="quiz-category" class="inline-block text-xs font-bold uppercase tracking-wider text-orange-500 mb-2">
+                        즐길거리
+                    </span>
+                    <h2 id="quiz-title" class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug mb-2">
+                        질문 제목이 여기에 표시됩니다.
+                    </h2>
+                    <p id="quiz-subtitle" class="text-sm text-slate-500 mb-6">
+                        가장 끌리는 선택지 하나를 골라주세요.
+                    </p>
+
+                    <!-- 선택지 버튼 리스트 -->
+                    <div id="quiz-options" class="space-y-3">
+                        <!-- 자바스크립트로 동적 생성 -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. 결과 분석 중 로딩 화면 -->
+        <section id="screen-loading" class="hidden text-center py-16 animate-fade-in-up">
+            <div class="bg-white rounded-3xl shadow-xl shadow-stone-200/60 border border-stone-100 p-10 max-w-md mx-auto">
+                <div class="w-16 h-16 mx-auto mb-6 rounded-2xl bg-sakura-50 text-sakura-500 flex items-center justify-center animate-bounce">
+                    <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                </div>
+                <h2 class="text-xl font-extrabold text-slate-900 mb-2">최적의 일본 여행지를 분석 중...</h2>
+                <p id="loading-text" class="text-sm text-slate-500 animate-pulse-soft">선택하신 예산과 즐길거리를 조합하고 있어요</p>
+            </div>
+        </section>
+
+        <!-- 4. 결과 화면 -->
+        <section id="screen-result" class="hidden animate-fade-in-up space-y-6">
+            <!-- 메인 결과 카드 -->
+            <div class="bg-white rounded-3xl shadow-xl shadow-stone-200/60 border border-stone-100 overflow-hidden">
+                <!-- 도시별 컬러 및 대표 사진 히어로 영역 -->
+                <div id="result-hero" class="relative px-6 py-10 sm:px-10 sm:py-12 text-white text-center overflow-hidden">
+                    <!-- 도시 대표 배경 사진 -->
+                    <img id="result-hero-img" src="" alt="추천 여행지 대표 사진" class="absolute inset-0 w-full h-full object-cover opacity-35 mix-blend-luminosity scale-105 transition-transform duration-700 pointer-events-none">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/65 via-slate-900/20 to-transparent pointer-events-none"></div>
+
+                    <div class="relative z-10">
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-bold tracking-wide mb-4">
+                            🎄 12월 한정 · 우리 커플 맞춤 일본 여행지
+                        </span>
+
+                        <!-- 도시 커스텀 SVG 아이콘 -->
+                        <div id="result-svg-icon" class="w-24 h-24 mx-auto mb-4 drop-shadow-md"></div>
+
+                        <p id="result-tagline" class="text-sm sm:text-base font-medium text-white/90 mb-1"></p>
+                        <h2 id="result-city-name" class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-3"></h2>
+
+                        <!-- 키워드 해시태그 -->
+                        <div id="result-tags" class="flex flex-wrap justify-center gap-2 mt-4"></div>
+                    </div>
+                </div>
+
+                <!-- 상세 설명 및 핵심 정보 -->
+                <div class="p-6 sm:p-8 space-y-7">
+                    <!-- 추천 이유 요약 -->
+                    <div class="bg-stone-50 rounded-2xl p-5 border border-stone-100">
+                        <h3 class="text-sm font-bold text-slate-900 mb-2 flex items-center gap-1.5">
+                            <span>📌</span> 왜 이곳이 딱 맞을까요?
+                        </h3>
+                        <p id="result-description" class="text-sm sm:text-base text-slate-700 leading-relaxed"></p>
+                        <!-- 사용자의 선택 허용치 요약 뱃지 -->
+                        <div id="result-user-profile" class="hidden mt-4 pt-4 border-t border-stone-200/70">
+                            <div class="text-xs font-bold text-slate-500 mb-2">📏 내가 선택한 여행 허용치 & 필수 취향</div>
+                            <div id="result-profile-tags" class="flex flex-wrap gap-1.5"></div>
+                        </div>
+                    </div>
+
+                    <!-- 핵심 요약 그리드 (예산 / 추천 일정 / 비행시간) -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div class="p-4 rounded-2xl bg-rose-50/60 border border-rose-100">
+                            <div class="text-xs font-semibold text-rose-600 mb-1">💰 예상 경비 (1인)</div>
+                            <div id="result-budget" class="text-sm font-bold text-slate-900"></div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-amber-50/60 border border-amber-100">
+                            <div class="text-xs font-semibold text-amber-700 mb-1">🗓️ 추천 일정</div>
+                            <div id="result-duration" class="text-sm font-bold text-slate-900"></div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-indigo-50/60 border border-indigo-100">
+                            <div class="text-xs font-semibold text-indigo-600 mb-1">✈️ 비행 시간 (인천 기준)</div>
+                            <div id="result-flight" class="text-sm font-bold text-slate-900"></div>
+                        </div>
+                    </div>
+
+                    <!-- 즐길거리 & 먹거리 2단 구성 -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div class="rounded-2xl border border-stone-200/80 p-5">
+                            <h3 class="text-sm font-bold text-slate-900 mb-3 flex items-center gap-1.5">
+                                <span>❄️</span> 12월에 놓치면 안 될 즐길거리
+                            </h3>
+                            <ul id="result-activities" class="space-y-2.5 text-sm text-slate-700"></ul>
+                        </div>
+                        <div class="rounded-2xl border border-stone-200/80 p-5">
+                            <h3 class="text-sm font-bold text-slate-900 mb-3 flex items-center gap-1.5">
+                                <span>🍲</span> 12월에 꼭 먹어야 할 겨울 미식
+                            </h3>
+                            <ul id="result-foods" class="space-y-2.5 text-sm text-slate-700"></ul>
+                        </div>
+                    </div>
+
+                    <!-- 여행 꿀팁 -->
+                    <div class="rounded-2xl bg-emerald-50/70 border border-emerald-100 p-4 sm:p-5 flex items-start gap-3">
+                        <span class="text-xl leading-none mt-0.5">💡</span>
+                        <div>
+                            <div class="text-xs font-bold text-emerald-800 mb-1">12월 현지 여행 꿀팁</div>
+                            <p id="result-tip" class="text-sm text-emerald-950/80 leading-relaxed"></p>
+                        </div>
+                    </div>
+
+                    <!-- 도시별 궁합도 분석 그래프 -->
+                    <div class="pt-2">
+                        <h3 class="text-sm font-bold text-slate-900 mb-4 flex items-center justify-between">
+                            <span>📊 나의 취향과 도시별 매칭률</span>
+                            <span class="text-xs font-normal text-slate-500">선택 항목 기준</span>
+                        </h3>
+                        <div id="result-compatibility-bars" class="space-y-3"></div>
+                    </div>
+
+                    <!-- 차선 추천 여행지 -->
+                    <div id="runner-up-card" class="rounded-2xl bg-stone-50 border border-stone-200/80 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <span class="text-xs font-bold text-slate-500">🥈 두 번째로 잘 어울리는 여행지</span>
+                            <div id="runner-up-name" class="text-base font-extrabold text-slate-900 mt-0.5"></div>
+                            <p id="runner-up-desc" class="text-xs text-slate-600 mt-0.5"></p>
+                        </div>
+                        <button id="runner-up-btn" class="shrink-0 text-xs font-bold text-sakura-600 bg-white border border-sakura-200 hover:bg-sakura-50 px-4 py-2.5 rounded-xl transition-colors">
+                            자세히 보기
+                        </button>
+                    </div>
+
+                    <!-- 하단 액션 버튼들 -->
+                    <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                        <button onclick="copyResultToClipboard()" class="flex-1 py-3.5 px-5 rounded-2xl bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+                            </svg>
+                            <span>결과 텍스트 복사하기</span>
+                        </button>
+                        <button onclick="startQuiz()" class="flex-1 py-3.5 px-5 rounded-2xl bg-sakura-50 hover:bg-sakura-100 text-sakura-600 font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                            </svg>
+                            <span>테스트 다시하기</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 푸터 -->
+    <footer class="w-full py-6 text-center text-xs text-slate-400">
+        <p>© 2026 12월 일본 여행지 테스트 · 로맨틱한 겨울 일본 여행을 계획해 보세요 ✈️</p>
+    </footer>
+
+    <!-- 전체 여행지 탐색 모달 -->
+    <div id="modal-destinations" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden animate-fade-in-up">
+            <div class="px-6 py-4 border-b border-stone-100 flex items-center justify-between">
+                <h3 class="font-extrabold text-lg text-slate-900">❄️ 12월 일본 대표 여행지 6선</h3>
+                <button onclick="closeAllDestinationsModal()" class="p-2 rounded-full hover:bg-stone-100 text-slate-500 transition-colors" aria-label="닫기">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <div id="modal-destinations-list" class="p-6 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- 자바스크립트로 동적 생성 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 토스트 알림 (alert 대신 사용) -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-2">
+        <div class="bg-slate-900 text-white text-sm font-medium px-5 py-3 rounded-2xl shadow-xl flex items-center gap-2">
+            <span>✅</span>
+            <span id="toast-message">결과가 클립보드에 복사되었습니다!</span>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * 1. 12월 한정 일본 대표 여행지 6선 데이터
+         */
+        const DESTINATIONS = {
+            tokyo: {
+                id: 'tokyo',
+                name: '도쿄',
+                enName: 'Tokyo',
+                tagline: '반짝이는 크리스마스 일루미네이션과 트렌디한 연말 데이트',
+                description: '화려한 도심 야경과 탄탄한 대중교통, 미슐랭 미식까지 모두 갖춘 12월 최고의 커플 여행지입니다. 맑은 겨울 하늘 아래 선명하게 보이는 후지산과 도심 곳곳의 크리스마스 마켓이 연말 분위기를 극대화해 줍니다.',
+                tags: ['#롯폰기일루미네이션', '#연말도심데이트', '#오마카세', '#겨울후지산뷰'],
+                budget: '110~150만원',
+                duration: '3박 4일',
+                flight: '약 2시간 20분',
+                activities: [
+                    '롯폰기 힐즈 케야키자카 & 마루노우치 거리 일루미네이션 산책',
+                    '시부야 스카이 전망대에서 감상하는 맑은 12월 석양과 도쿄 야경',
+                    '도쿄 디즈니씨 또는 아자부다이 힐즈 크리스마스 마켓 방문'
+                ],
+                foods: [
+                    '겨울 제철 생선으로 즐기는 정통 오마카세 스시',
+                    '추운 밤 몸을 녹여주는 고급 와규 스키야키 & 몬자야키',
+                    '오모테산도·긴자 감성 카페의 12월 한정 딸기 파르페'
+                ],
+                tip: '12월 도쿄는 서울보다 덜 춥지만(평균 5~12℃) 일교차가 크고 해가 오후 4시 반경 일찍 집니다. 일루미네이션 명소와 전망대 티켓은 최소 2~3주 전에 예약하세요.',
+                heroClass: 'bg-gradient-to-br from-rose-600 via-pink-600 to-indigo-700',
+                badgeColor: 'bg-rose-500',
+                image: 'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=1000&q=80',
+                fallbackText: 'Tokyo+Winter',
+                svg: `<svg viewBox="0 0 100 100" fill="none" class="w-full h-full"><circle cx="50" cy="50" r="46" fill="rgba(255,255,255,0.18)"/><path d="M50 16L43 52H57L50 16Z" fill="#FFF"/><path d="M41 52L34 82H44L47 68H53L56 82H66L59 52H41Z" fill="#FFE4E6"/><rect x="38" y="48" width="24" height="5" rx="2" fill="#FFF"/><circle cx="30" cy="30" r="3" fill="#FDE047"/><circle cx="72" cy="36" r="2.5" fill="#FDE047"/></svg>`
+            },
+            osaka: {
+                id: 'osaka',
+                name: '오사카',
+                enName: 'Osaka',
+                tagline: '활기찬 연말 빛 축제와 실패 없는 겨울 먹방 천국',
+                description: '화려한 네온사인과 미도스지 일루미네이션, 유니버설 스튜디오 재팬의 크리스마스까지 즐길 거리가 넘치는 도시입니다. 찬 바람을 맞으며 따끈한 길거리 음식과 철판 요리를 나누어 먹는 재미가 쏠쏠합니다.',
+                tags: ['#미도스지빛축제', '#USJ크리스마스', '#겨울먹방', '#활기찬연말'],
+                budget: '85~120만원',
+                duration: '2박 3일 ~ 3박 4일',
+                flight: '약 1시간 50분',
+                activities: [
+                    '유니버설 스튜디오 재팬(USJ) 12월 한정 크리스마스 트리 & 퍼레이드',
+                    '도톤보리 강변 야경 & 미도스지 일루미네이션 거리 걷기',
+                    '우메다 공중정원 전망대 & 독일식 크리스마스 마켓 구경'
+                ],
+                foods: [
+                    '갓 구워 김이 모락모락 나는 타코야키 & 철판 오코노미야키',
+                    '겨울밤 웨이팅도 아깝지 않은 로컬 오뎅바 & 꼬치튀김(쿠시카츠)',
+                    '진한 국물의 우동·라멘과 따뜻한 갓 구운 치즈케이크'
+                ],
+                tip: '12월 USJ와 도톤보리 인기 맛집은 연말 인파가 매우 많습니다. 익스프레스 패스나 식당 사전 예약을 활용하면 추위 속 웨이팅을 크게 줄일 수 있어요.',
+                heroClass: 'bg-gradient-to-br from-orange-500 via-rose-500 to-purple-700',
+                badgeColor: 'bg-orange-500',
+                image: 'https://images.unsplash.com/photo-1590559899731-a382839e5549?auto=format&fit=crop&w=1000&q=80',
+                fallbackText: 'Osaka+Winter',
+                svg: `<svg viewBox="0 0 100 100" fill="none" class="w-full h-full"><circle cx="50" cy="50" r="46" fill="rgba(255,255,255,0.18)"/><path d="M26 76H74L68 58H32L26 76Z" fill="#FFF"/><path d="M34 58L38 42H62L66 58H34Z" fill="#FFEDD5"/><path d="M30 42H70L64 34H36L30 42Z" fill="#FFF"/><path d="M40 34L50 22L60 34H40Z" fill="#FDE047"/></svg>`
+            },
+            kyoto: {
+                id: 'kyoto',
+                name: '교토',
+                enName: 'Kyoto',
+                tagline: '12월 초 늦단풍과 고요한 겨울 산책이 어우러진 전통 도시',
+                description: '복잡한 도심에서 벗어나 차분하게 걸으며 일본 특유의 고즈넉한 정취를 느끼고 싶은 커플에게 제격입니다. 12월 초의 마지막 단풍과 정갈한 전통 요리, 따뜻한 료칸 감성이 특별한 추억을 만들어 줍니다.',
+                tags: ['#12월늦단풍', '#고즈넉한산책', '#유도후맛집', '#전통감성'],
+                budget: '95~135만원',
+                duration: '2박 3일 ~ 3박 4일',
+                flight: '약 1시간 50분 (간사이 공항)',
+                activities: [
+                    '청수사(기요미즈데라) & 산넨자카·니넨자카 이른 아침 커플 산책',
+                    '아라시야마 대나무 숲길과 겨울 강변의 도게츠교 감상',
+                    '기온 거리와 카모가와 강변을 따라 걷는 로맨틱한 저녁 데이트'
+                ],
+                foods: [
+                    '차가운 겨울 공기에 딱 맞는 교토 명물 유도후(따뜻한 두부 전골)',
+                    '계절의 미학을 담은 정갈한 교토식 카이세키 & 오반자이 정식',
+                    '우지산 진한 말차 파르페, 호지차 라떼와 전통 화과자'
+                ],
+                tip: '교토는 분지 지형이라 12월 아침·저녁 체감 온도가 오사카보다 훨씬 낮습니다. 많이 걷게 되므로 편한 운동화와 따뜻한 핫팩, 목도리를 꼭 챙기세요.',
+                heroClass: 'bg-gradient-to-br from-emerald-700 via-teal-700 to-slate-800',
+                badgeColor: 'bg-emerald-600',
+                image: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1000&q=80',
+                fallbackText: 'Kyoto+Winter',
+                svg: `<svg viewBox="0 0 100 100" fill="none" class="w-full h-full"><circle cx="50" cy="50" r="46" fill="rgba(255,255,255,0.18)"/><path d="M22 36H78V42H22V36Z" fill="#FFF"/><path d="M28 48H72V53H28V48Z" fill="#D1FAE5"/><rect x="33" y="42" width="6" height="36" fill="#FFF"/><rect x="61" y="42" width="6" height="36" fill="#FFF"/><path d="M18 32C35 26 65 26 82 32L78 36H22L18 32Z" fill="#FDE68A"/></svg>`
+            },
+            fukuoka: {
+                id: 'fukuoka',
+                name: '후쿠오카',
+                enName: 'Fukuoka',
+                tagline: '짧은 동선, 따뜻한 겨울 국물, 크리스마스 마켓과 온천까지',
+                description: '공항에서 시내까지 지하철 5~10분! 이동 스트레스가 가장 적어 가볍게 떠나기 좋은 12월 최고의 휴식·미식 도시입니다. 하카타 크리스마스 마켓의 따뜻한 뱅쇼와 근교 유후인 노천탕까지 알차게 즐길 수 있습니다.',
+                tags: ['#초근접동선', '#하카타크리스마스마켓', '#모츠나베', '#유후인온천'],
+                budget: '70~105만원',
+                duration: '2박 3일',
+                flight: '약 1시간 20분',
+                activities: [
+                    '하카타역 & 텐진 크리스마스 마켓에서 한정판 머그컵에 뱅쇼 마시기',
+                    '유후인 또는 다자이후 근교 당일치기 & 노천 온천 힐링',
+                    '나카스 강변 야경 감상 및 캐널시티·텐진 지하상가 쇼핑'
+                ],
+                foods: [
+                    '겨울밤 소주·하이볼과 찰떡궁합인 진한 국물의 모츠나베(곱창전골)',
+                    '원조 하카타 돈코츠 라멘 & 나카스 야타이(포장마차) 꼬치구이',
+                    '12월 제철을 맞은 후쿠오카 특산품 아마오우 딸기 디저트'
+                ],
+                tip: '하카타와 텐진 크리스마스 마켓에서는 매년 디자인이 바뀌는 한정판 머그컵에 뱅쇼나 핫초코를 담아줍니다. 커플 기념품으로 딱 좋아요!',
+                heroClass: 'bg-gradient-to-br from-amber-600 via-rose-600 to-red-700',
+                badgeColor: 'bg-amber-500',
+                image: 'https://images.unsplash.com/photo-1578469645742-46cae010e5d4?auto=format&fit=crop&w=1000&q=80',
+                fallbackText: 'Fukuoka+Winter',
+                svg: `<svg viewBox="0 0 100 100" fill="none" class="w-full h-full"><circle cx="50" cy="50" r="46" fill="rgba(255,255,255,0.18)"/><path d="M24 56H76C76 70 64 78 50 78C36 78 24 70 24 56Z" fill="#FFF"/><path d="M36 44C36 38 40 36 40 30" stroke="#FEF08A" stroke-width="3.5" stroke-linecap="round"/><path d="M50 42C50 36 54 34 54 28" stroke="#FEF08A" stroke-width="3.5" stroke-linecap="round"/><path d="M64 44C64 38 68 36 68 30" stroke="#FEF08A" stroke-width="3.5" stroke-linecap="round"/></svg>`
+            },
+            sapporo: {
+                id: 'sapporo',
+                name: '삿포로 (홋카이도)',
+                enName: 'Sapporo',
+                tagline: '영화 속 화이트 크리스마스와 눈꽃 온천의 로맨틱한 겨울왕국',
+                description: '추위와 눈길마저 낭만으로 즐길 수 있다면 12월의 삿포로는 단연 압도적인 선택지입니다. 소복이 쌓인 눈밭을 걸으며 즐기는 오타루 운하, 비에이 설경 투어, 그리고 뜨끈한 수프카레와 털게 요리가 겨울 여행의 정점을 찍어줍니다.',
+                tags: ['#화이트크리스마스', '#오타루운하설경', '#수프카레', '#눈꽃온천'],
+                budget: '120~165만원',
+                duration: '3박 4일 ~ 4박 5일',
+                flight: '약 2시간 45분',
+                activities: [
+                    '오도리 공원 화이트 일루미네이션 & 뮌헨 크리스마스 마켓',
+                    '눈 덮인 오타루 운하 야경 산책 & 오르골당 구경',
+                    '비에이·후라노 설원 일일 버스 투어 & 조잔케이 설경 노천탕'
+                ],
+                foods: [
+                    '살이 꽉 찬 홋카이도 겨울 제철 털게·대게 요리 & 카이센동',
+                    '얼어붙은 몸을 단번에 녹여주는 향긋한 삿포로 수프카레 & 미소라멘',
+                    '화롯불에 구워 먹는 징기스칸 양고기와 삿포로 클래식 생맥주'
+                ],
+                tip: '12월 삿포로는 눈길이 매우 미끄럽습니다. 방수·방한 부츠를 신거나 현지 편의점에서 신발용 아이젠을 구매해 착용하면 훨씬 안전하게 다닐 수 있어요.',
+                heroClass: 'bg-gradient-to-br from-sky-600 via-blue-700 to-indigo-900',
+                badgeColor: 'bg-sky-500',
+                image: 'https://images.unsplash.com/photo-1542640244-7e672d6cef4e?auto=format&fit=crop&w=1000&q=80',
+                fallbackText: 'Sapporo+Snow',
+                svg: `<svg viewBox="0 0 100 100" fill="none" class="w-full h-full"><circle cx="50" cy="50" r="46" fill="rgba(255,255,255,0.18)"/><path d="M50 20V80M24 35L76 65M76 35L24 65" stroke="#FFF" stroke-width="4.5" stroke-linecap="round"/><circle cx="50" cy="50" r="8" fill="#BAE6FD"/><circle cx="50" cy="24" r="3" fill="#FFF"/><circle cx="50" cy="76" r="3" fill="#FFF"/></svg>`
+            },
+            okinawa: {
+                id: 'okinawa',
+                name: '오키나와',
+                enName: 'Okinawa',
+                tagline: '한겨울 추위를 피해 떠나는 평균 19℃ 포근한 에메랄드빛 휴양',
+                description: '두꺼운 패딩과 인파를 피해 둘만의 여유로운 휴식을 원한다면 12월의 오키나와가 정답입니다. 선선한 가을 날씨 속에서 렌터카로 해안 도로를 달리고, 야자수 아래 이국적인 크리스마스 분위기를 만끽할 수 있습니다.',
+                tags: ['#따뜻한12월피한지', '#해안도로드라이브', '#여유로운휴양', '#아구흑돼지'],
+                budget: '95~135만원',
+                duration: '3박 4일',
+                flight: '약 2시간 20분',
+                activities: [
+                    '코우리 대교 & 만좌모 에메랄드빛 바다 렌터카 드라이브',
+                    '아메리칸 빌리지의 야자수 크리스마스 트리 & 이국적인 선셋 감상',
+                    '츄라우미 수족관 관람 및 오션뷰 리조트에서 여유로운 호캉스'
+                ],
+                foods: [
+                    '오키나와 특산 아구(흑돼지) 샤부샤부 & 스테이크',
+                    '담백하고 깊은 국물의 오키나와 로컬 소바 & 타코라이스',
+                    '바다를 보며 즐기는 블루씰 아이스크림과 오리온 생맥주'
+                ],
+                tip: '12월 오키나와는 해수욕은 어렵지만 낮 기온 18~21℃로 여행하기 가장 쾌적한 시기입니다. 바닷바람이 불 수 있으니 가벼운 바람막이나 가디건을 챙기세요.',
+                heroClass: 'bg-gradient-to-br from-cyan-500 via-teal-500 to-blue-600',
+                badgeColor: 'bg-cyan-500',
+                image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80',
+                fallbackText: 'Okinawa+Ocean',
+                svg: `<svg viewBox="0 0 100 100" fill="none" class="w-full h-full"><circle cx="50" cy="50" r="46" fill="rgba(255,255,255,0.18)"/><circle cx="64" cy="34" r="10" fill="#FDE047"/><path d="M20 62C28 56 36 56 44 62C52 68 60 68 68 62C74 58 78 58 82 60" stroke="#FFF" stroke-width="5" stroke-linecap="round"/><path d="M22 74C30 68 38 68 46 74C54 80 62 80 70 74C75 71 78 71 80 72" stroke="#CFFAFE" stroke-width="4" stroke-linecap="round"/></svg>`
+            }
+        };
+
+        /**
+         * 2. 12월 여행 허용치 & 블라인드 취향 퀴즈 데이터 (총 7문항)
+         * - 테스트 시작 시 질문 순서가 무작위로 섞입니다.
+         * - shuffleOptions: true 인 문항은 도시 편견을 없애기 위해 선택지 순서도 무작위로 배치됩니다.
+         */
+        const QUESTIONS = [
+            {
+                id: 'walking',
+                category: '도보 허용치',
+                title: '12월 찬 바람 속에서 한 번에 걸을 수 있는 도보 허용치는?',
+                subtitle: '역에서 숙소나 다음 명소로 이동할 때 무리 없다고 느끼는 기준을 골라주세요.',
+                layout: 'list',
+                shuffleOptions: false,
+                options: [
+                    {
+                        emoji: '🚕',
+                        label: '도보 10분 이내! 많이 걷는 건 힘들어요',
+                        desc: '동선이 짧고 역 바로 앞이거나 차량으로 편하게 이동하는 게 최고',
+                        shortTag: '도보 10분 이내',
+                        scores: { fukuoka: 4, okinawa: 4, osaka: 2 }
+                    },
+                    {
+                        emoji: '👟',
+                        label: '15~20분 정도는 구경하며 걸을 수 있어요',
+                        desc: '적당히 걸으며 거리 풍경도 보고 중간중간 카페에서 쉬는 스타일',
+                        shortTag: '도보 20분 OK',
+                        scores: { osaka: 3, sapporo: 3, fukuoka: 2, tokyo: 2 }
+                    },
+                    {
+                        emoji: '🥾',
+                        label: '30분 이상 산책도 거뜬해요!',
+                        desc: '골목길, 사찰, 도심 야경을 두 발로 누비는 게 진짜 여행이죠',
+                        shortTag: '도보 30분+ 거뜬',
+                        scores: { kyoto: 5, tokyo: 4, sapporo: 2 }
+                    }
+                ]
+            },
+            {
+                id: 'weather',
+                category: '12월 추위 & 눈길 허용치',
+                title: '12월 현지 날씨, 어느 정도의 추위까지 괜찮으신가요?',
+                subtitle: '겨울 옷차림과 체감 추위에 대한 나의 허용 범위를 선택해 주세요.',
+                layout: 'list',
+                shuffleOptions: false,
+                options: [
+                    {
+                        emoji: '🌤️',
+                        label: '추운 건 딱 질색! 가벼운 외투로 다닐 수 있었으면',
+                        desc: '두꺼운 패딩 대신 포근한 바람을 맞으며 여유롭게 다니고 싶어요',
+                        shortTag: '추위 NO·포근함 선호',
+                        scores: { okinawa: 5, fukuoka: 2 }
+                    },
+                    {
+                        emoji: '🧣',
+                        label: '서울보다 덜 추운 적당한 겨울 공기(5~12℃)면 OK',
+                        desc: '코트나 경량패딩에 목도리 정도면 충분히 돌아다닐 수 있어요',
+                        shortTag: '적당한 겨울 공기 OK',
+                        scores: { tokyo: 3, osaka: 3, fukuoka: 3, kyoto: 2 }
+                    },
+                    {
+                        emoji: '❄️',
+                        label: '영하권 추위와 미끄러운 눈길도 낭만이라면 완전 OK!',
+                        desc: '방한 부츠와 핫팩으로 무장하고 제대로 된 설경을 즐기고 싶어요',
+                        shortTag: '영하·눈길 낭만 OK',
+                        scores: { sapporo: 5, kyoto: 1 }
+                    }
+                ]
+            },
+            {
+                id: 'stay',
+                category: '숙소 형태 허용치',
+                title: '예산에 맞춰 숙소를 고를 때, 어떤 형태까지 허용 가능하신가요?',
+                subtitle: '숙소 크기, 위치, 분위기 중 타협할 수 있는 기준을 골라주세요.',
+                layout: 'list',
+                shuffleOptions: true,
+                options: [
+                    {
+                        emoji: '🏙️',
+                        label: '방이 좀 좁아도 역세권·도심 한복판이면 OK!',
+                        desc: '잠만 편히 자면 충분! 컴팩트한 비즈니스 호텔도 접근성만 좋으면 만족',
+                        shortTag: '역세권 소형숙소 OK',
+                        scores: { tokyo: 4, osaka: 4, fukuoka: 3 }
+                    },
+                    {
+                        emoji: '♨️',
+                        label: '번화가에서 조금 떨어져도 다다미·온천 감성이 좋아요',
+                        desc: '이동 시간이 조금 늘어나더라도 일본 전통 분위기나 온천욕이 중요해요',
+                        shortTag: '전통·온천 숙소 선호',
+                        scores: { kyoto: 4, fukuoka: 3, sapporo: 2 }
+                    },
+                    {
+                        emoji: '🛏️',
+                        label: '캐리어 2개 넉넉히 펼칠 넓은 객실·뷰가 중요해요',
+                        desc: '답답한 숙소는 싫어요! 리조트형이나 여유로운 크기의 숙소 선호',
+                        shortTag: '넓은 객실·뷰 중시',
+                        scores: { okinawa: 5, sapporo: 3, tokyo: 1 }
+                    }
+                ]
+            },
+            {
+                id: 'transport',
+                category: '이동 & 환승 허용치',
+                title: '현지에서 감당할 수 있는 이동 스트레스 허용치는?',
+                subtitle: '공항 이동부터 시내·근교 이동까지 편하게 느끼는 방식을 골라주세요.',
+                layout: 'list',
+                shuffleOptions: true,
+                options: [
+                    {
+                        emoji: '✈️',
+                        label: '복잡한 환승은 싫어요! 공항에서 가깝고 단순한 동선',
+                        desc: '비행기에서 내리자마자 금방 시내에 닿고 헤맬 일 없는 곳이 좋아요',
+                        shortTag: '단순 동선·초근접',
+                        scores: { fukuoka: 5, osaka: 2 }
+                    },
+                    {
+                        emoji: '🚇',
+                        label: '지하철 노선이 복잡해도 환승하며 다니는 건 자신 있어요',
+                        desc: '구글맵 보면서 척척 갈아타고 도시 구석구석 누비는 게 재밌어요',
+                        shortTag: '지하철 환승 거뜬',
+                        scores: { tokyo: 5, osaka: 4, kyoto: 3 }
+                    },
+                    {
+                        emoji: '🚗',
+                        label: '대중교통보다 렌터카 운전이나 일일투어 버스가 편해요',
+                        desc: '짐 싣고 자유롭게 드라이브하거나 버스로 편하게 명소만 쏙쏙!',
+                        shortTag: '렌터카·투어버스 선호',
+                        scores: { okinawa: 5, sapporo: 4 }
+                    }
+                ]
+            },
+            {
+                id: 'crowd',
+                category: '인파 & 웨이팅 허용치',
+                title: '12월 연말 시즌, 인기 맛집이나 명소 웨이팅은 어디까지 괜찮나요?',
+                subtitle: '북적이는 연말 분위기 속에서 기다릴 수 있는 한계치를 골라주세요.',
+                layout: 'list',
+                shuffleOptions: false,
+                options: [
+                    {
+                        emoji: '🔥',
+                        label: '30분~1시간 줄 서는 것도 핫플·맛집이라면 기꺼이 OK!',
+                        desc: '사람 많고 북적여야 연말 여행 기분이 나죠! 웨이팅 감수 가능',
+                        shortTag: '웨이팅 1시간 OK',
+                        scores: { tokyo: 4, osaka: 4, sapporo: 2 }
+                    },
+                    {
+                        emoji: '⏱️',
+                        label: '15~20분 정도만! 적당히 활기찬 분위기면 좋아요',
+                        desc: '너무 오래 기다리는 건 지치지만 어느 정도의 활기는 괜찮아요',
+                        shortTag: '웨이팅 20분 이내',
+                        scores: { fukuoka: 4, sapporo: 3, kyoto: 2 }
+                    },
+                    {
+                        emoji: '🍃',
+                        label: '줄 서고 인파에 치이는 건 딱 질색! 여유로운 게 최고',
+                        desc: '웨이팅 없이 한적하고 느긋하게 우리 둘만의 시간을 보내고 싶어요',
+                        shortTag: '웨이팅 NO·한적함 선호',
+                        scores: { okinawa: 5, kyoto: 4 }
+                    }
+                ]
+            },
+            {
+                id: 'food',
+                category: '12월 필수 미식',
+                title: '이번 12월 여행에서 "이 음식만큼은 꼭 먹고 싶다!" 하는 메뉴는?',
+                subtitle: '도시 이름은 숨겼어요! 예시 사진을 보고 가장 군침 도는 메뉴를 골라주세요.',
+                layout: 'grid',
+                shuffleOptions: true,
+                options: [
+                    {
+                        emoji: '🍲',
+                        label: '진한 곱창전골(모츠나베) & 원조 돈코츠 라멘',
+                        desc: '겨울밤 야타이(포장마차)에서 즐기는 따끈한 국물과 딸기 디저트',
+                        shortTag: '모츠나베·라멘 필수',
+                        image: 'https://images.unsplash.com/photo-1557872943-16a5ac26437e?auto=format&fit=crop&w=600&q=80',
+                        fallbackText: 'Motsunabe+Ramen',
+                        scores: { fukuoka: 5, osaka: 1 }
+                    },
+                    {
+                        emoji: '🐙',
+                        label: '갓 구운 타코야키, 철판 오코노미야키 & 오뎅바',
+                        desc: '찬 바람 맞으며 호호 불어 먹는 길거리 음식과 시원한 생맥주',
+                        shortTag: '타코야키·철판요리 필수',
+                        image: 'https://images.unsplash.com/photo-1580822184713-fc5400e7fe10?auto=format&fit=crop&w=600&q=80',
+                        fallbackText: 'Takoyaki+StreetFood',
+                        scores: { osaka: 5, fukuoka: 1 }
+                    },
+                    {
+                        emoji: '🍣',
+                        label: '겨울 제철 오마카세 스시 & 정통 와규 스키야키',
+                        desc: '연말 분위기를 제대로 살려줄 미슐랭 맛집과 트렌디한 디저트',
+                        shortTag: '오마카세·스키야키 필수',
+                        image: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=600&q=80',
+                        fallbackText: 'Omakase+Sukiyaki',
+                        scores: { tokyo: 5, kyoto: 1 }
+                    },
+                    {
+                        emoji: '🍵',
+                        label: '따뜻한 유도후(두부 전골), 카이세키 & 진한 말차',
+                        desc: '자극적이지 않고 정갈하게 속을 채워주는 일본 전통 겨울 미식',
+                        shortTag: '유도후·말차 필수',
+                        image: 'https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=600&q=80',
+                        fallbackText: 'Yudofu+Matcha',
+                        scores: { kyoto: 5 }
+                    },
+                    {
+                        emoji: '🦀',
+                        label: '살이 꽉 찬 제철 털게, 향긋한 수프카레 & 징기스칸',
+                        desc: '추운 겨울에 먹어야 제맛인 화롯불 양고기 구이와 신선한 해산물',
+                        shortTag: '털게·수프카레 필수',
+                        image: 'https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=600&q=80',
+                        fallbackText: 'Crab+SoupCurry',
+                        scores: { sapporo: 5 }
+                    },
+                    {
+                        emoji: '🥩',
+                        label: '부드러운 흑돼지 샤부샤부, 로컬 소바 & 블루씰 아이스크림',
+                        desc: '담백한 국물과 달콤한 남국 디저트로 즐기는 이국적인 미식',
+                        shortTag: '흑돼지 샤부·소바 필수',
+                        image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80',
+                        fallbackText: 'Pork+ShabuShabu',
+                        scores: { okinawa: 5 }
+                    }
+                ]
+            },
+            {
+                id: 'scene',
+                category: '12월 필수 풍경',
+                title: '12월 여행 중, 연인과 꼭 마주하고 싶은 순간은?',
+                subtitle: '무작위로 배치된 6가지 겨울 장면 중 가장 설레는 한 가지를 골라주세요.',
+                layout: 'grid',
+                shuffleOptions: true,
+                options: [
+                    {
+                        emoji: '✨',
+                        label: '빌딩 숲을 수놓는 화려한 크리스마스 일루미네이션',
+                        desc: '반짝이는 대도시 거리와 맑은 겨울 하늘 너머 선명한 후지산 뷰',
+                        shortTag: '도심 일루미네이션',
+                        image: 'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=600&q=80',
+                        fallbackText: 'City+Illumination',
+                        scores: { tokyo: 4, osaka: 2 }
+                    },
+                    {
+                        emoji: '☃️',
+                        label: '눈이 소복이 쌓인 운하와 화이트 크리스마스 설원',
+                        desc: '영화 속 한 장면처럼 새하얀 눈밭을 함께 걷는 로맨틱한 겨울',
+                        shortTag: '화이트 크리스마스 설경',
+                        image: 'https://images.unsplash.com/photo-1542640244-7e672d6cef4e?auto=format&fit=crop&w=600&q=80',
+                        fallbackText: 'Snow+Canal',
+                        scores: { sapporo: 5 }
+                    },
+                    {
+                        emoji: '🍁',
+                        label: '12월 초 마지막 늦단풍과 고요한 대나무 숲 산책',
+                        desc: '차분한 겨울 공기 속 전통 거리와 고즈넉한 사찰 데이트',
+                        shortTag: '늦단풍·전통 산책',
+                        image: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=600&q=80',
+                        fallbackText: 'Winter+Temple',
+                        scores: { kyoto: 5 }
+                    },
+                    {
+                        emoji: '🍷',
+                        label: '크리스마스 마켓의 따뜻한 뱅쇼 & 노천 온천 물안개',
+                        desc: '유럽 감성 연말 마켓과 근교 온천 마을을 한 번에 즐기는 하루',
+                        shortTag: '크리스마스마켓·온천',
+                        image: 'https://images.unsplash.com/photo-1578469645742-46cae010e5d4?auto=format&fit=crop&w=600&q=80',
+                        fallbackText: 'Christmas+Market+Onsen',
+                        scores: { fukuoka: 5, kyoto: 1 }
+                    },
+                    {
+                        emoji: '🌊',
+                        label: '에메랄드빛 해안 도로 드라이브 & 야자수 트리',
+                        desc: '한겨울 추위를 잊게 해주는 포근한 햇살과 푸른 바다 전망',
+                        shortTag: '따뜻한 바다 드라이브',
+                        image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80',
+                        fallbackText: 'Warm+Ocean+Drive',
+                        scores: { okinawa: 5 }
+                    },
+                    {
+                        emoji: '🎢',
+                        label: '화려한 테마파크 크리스마스 & 네온사인 강변 야경',
+                        desc: '신나는 어트랙션과 활기찬 연말 빛 축제 속에서 에너지 충전',
+                        shortTag: '테마파크·활기찬 야경',
+                        image: 'https://images.unsplash.com/photo-1590559899731-a382839e5549?auto=format&fit=crop&w=600&q=80',
+                        fallbackText: 'ThemePark+Night',
+                        scores: { osaka: 5, tokyo: 1 }
+                    }
+                ]
+            }
+        ];
+
+        // 앱 상태 관리 변수
+        let activeQuestions = []; // 테스트 시작 시 무작위로 섞인 질문 배열
+        let currentQuestionIndex = 0;
+        let userAnswers = []; // 각 질문에서 선택한 옵션 인덱스 저장
+        let currentResultCityId = null;
+        let toastTimer = null;
+
+        /**
+         * 배열 무작위 셔플 헬퍼 (Fisher-Yates 알고리즘)
+         */
+        function shuffleArray(array) {
+            const copy = [...array];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        // DOM 요소 참조
+        const screens = {
+            intro: document.getElementById('screen-intro'),
+            quiz: document.getElementById('screen-quiz'),
+            loading: document.getElementById('screen-loading'),
+            result: document.getElementById('screen-result')
+        };
+
+        /**
+         * 화면 전환 헬퍼 함수
+         */
+        function showScreen(screenName) {
+            Object.keys(screens).forEach(key => {
+                if (screens[key]) {
+                    screens[key].classList.add('hidden');
+                }
+            });
+            if (screens[screenName]) {
+                screens[screenName].classList.remove('hidden');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /**
+         * 홈(인트로) 화면으로 이동
+         */
+        function resetToHome() {
+            closeAllDestinationsModal();
+            showScreen('intro');
+        }
+
+        /**
+         * 테스트 시작 (질문 및 블라인드 선택지 무작위 배치)
+         */
+        function startQuiz() {
+            activeQuestions = shuffleArray(QUESTIONS).map(q => ({
+                ...q,
+                options: q.shuffleOptions ? shuffleArray(q.options) : [...q.options]
+            }));
+            currentQuestionIndex = 0;
+            userAnswers = new Array(activeQuestions.length).fill(null);
+            renderQuestion();
+            showScreen('quiz');
+        }
+
+        /**
+         * 현재 질문 렌더링
+         */
+        function renderQuestion() {
+            const q = activeQuestions[currentQuestionIndex];
+            const total = activeQuestions.length;
+
+            // 진행률 업데이트
+            document.getElementById('quiz-step-badge').textContent = `${currentQuestionIndex + 1} / ${total}`;
+            document.getElementById('quiz-progress-bar').style.width = `${((currentQuestionIndex + 1) / total) * 100}%`;
+
+            // 이전 버튼 표시 제어
+            const btnPrev = document.getElementById('btn-prev');
+            btnPrev.style.visibility = currentQuestionIndex === 0 ? 'hidden' : 'visible';
+
+            // 애니메이션 재실행을 위한 클래스 리셋
+            const container = document.getElementById('quiz-question-container');
+            container.classList.remove('animate-fade-in-up');
+            void container.offsetWidth; // reflow
+            container.classList.add('animate-fade-in-up');
+
+            // 텍스트 세팅
+            document.getElementById('quiz-category').textContent = `Q${currentQuestionIndex + 1} · ${q.category}`;
+            document.getElementById('quiz-title').textContent = q.title;
+            document.getElementById('quiz-subtitle').textContent = q.subtitle;
+
+            // 선택지 버튼 렌더링 (사진 포함 그리드형 / 텍스트 리스트형 자동 분기)
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = '';
+
+            const isGrid = q.layout === 'grid';
+            optionsContainer.className = isGrid
+                ? 'grid grid-cols-1 sm:grid-cols-2 gap-3.5'
+                : 'space-y-3';
+
+            q.options.forEach((opt, idx) => {
+                const isSelected = userAnswers[currentQuestionIndex] === idx;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => selectOption(idx);
+
+                if (isGrid && opt.image) {
+                    const fallbackUrl = `https://placehold.co/600x400/FFE4E6/E11D48?text=${encodeURIComponent(opt.fallbackText || 'Japan+Travel')}`;
+                    btn.className = `w-full text-left rounded-2xl border-2 overflow-hidden transition-all duration-200 flex flex-col group active:scale-[0.99] ${
+                        isSelected
+                            ? 'border-sakura-500 bg-sakura-50/70 shadow-md ring-2 ring-sakura-200/70'
+                            : 'border-stone-200/80 bg-white hover:border-sakura-300 hover:shadow-md'
+                    }`;
+
+                    btn.innerHTML = `
+                        <div class="relative w-full h-36 sm:h-40 overflow-hidden bg-stone-100">
+                            <img src="${opt.image}" alt="${opt.label}" loading="lazy"
+                                onerror="this.onerror=null; this.src='${fallbackUrl}';"
+                                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/45 via-transparent to-transparent"></div>
+                            <span class="absolute top-2.5 left-2.5 w-9 h-9 rounded-xl bg-white/90 backdrop-blur-xs shadow-xs flex items-center justify-center text-lg">
+                                ${opt.emoji}
+                            </span>
+                            <span class="absolute top-2.5 right-2.5 w-6 h-6 rounded-full border-2 flex items-center justify-center transition-colors ${
+                                isSelected ? 'border-sakura-500 bg-sakura-500 text-white' : 'border-white/90 bg-slate-900/25'
+                            }">
+                                ${isSelected ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
+                            </span>
+                        </div>
+                        <div class="p-4 flex-1 flex flex-col justify-center">
+                            <div class="font-bold text-slate-900 text-sm sm:text-base leading-snug group-hover:text-sakura-600 transition-colors">${opt.label}</div>
+                            <div class="text-xs text-slate-500 mt-1 leading-relaxed">${opt.desc}</div>
+                        </div>
+                    `;
+                } else {
+                    btn.className = `w-full text-left p-4 sm:p-5 rounded-2xl border-2 transition-all duration-200 flex items-center gap-4 group active:scale-[0.99] ${
+                        isSelected
+                            ? 'border-sakura-500 bg-sakura-50/70 shadow-sm'
+                            : 'border-stone-200/80 bg-white hover:border-sakura-300 hover:bg-rose-50/30'
+                    }`;
+
+                    btn.innerHTML = `
+                        <span class="w-11 h-11 sm:w-12 sm:h-12 shrink-0 rounded-xl flex items-center justify-center text-2xl transition-transform group-hover:scale-110 ${
+                            isSelected ? 'bg-white shadow-xs' : 'bg-stone-100/80 group-hover:bg-white'
+                        }">
+                            ${opt.emoji}
+                        </span>
+                        <div class="flex-1 min-w-0">
+                            <div class="font-bold text-slate-900 text-sm sm:text-base leading-snug">${opt.label}</div>
+                            <div class="text-xs sm:text-sm text-slate-500 mt-0.5 leading-snug">${opt.desc}</div>
+                        </div>
+                        <span class="shrink-0 w-6 h-6 rounded-full border-2 flex items-center justify-center transition-colors ${
+                            isSelected ? 'border-sakura-500 bg-sakura-500 text-white' : 'border-stone-300 group-hover:border-sakura-400'
+                        }">
+                            ${isSelected ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
+                        </span>
+                    `;
+                }
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        /**
+         * 선택지 클릭 처리
+         */
+        function selectOption(optionIndex) {
+            userAnswers[currentQuestionIndex] = optionIndex;
+
+            // 선택 효과를 잠시 보여준 뒤 다음 질문으로 이동
+            renderQuestion();
+
+            setTimeout(() => {
+                if (currentQuestionIndex < activeQuestions.length - 1) {
+                    currentQuestionIndex++;
+                    renderQuestion();
+                } else {
+                    analyzeAndShowResult();
+                }
+            }, 220);
+        }
+
+        /**
+         * 이전 질문으로 돌아가기
+         */
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                renderQuestion();
+            }
+        }
+
+        /**
+         * 점수 계산 및 로딩 애니메이션 후 결과 출력
+         */
+        function analyzeAndShowResult() {
+            showScreen('loading');
+
+            // 각 도시별 점수 집계
+            const scores = {
+                tokyo: 0,
+                osaka: 0,
+                kyoto: 0,
+                fukuoka: 0,
+                sapporo: 0,
+                okinawa: 0
+            };
+
+            const selectedTags = [];
+            userAnswers.forEach((ansIdx, qIdx) => {
+                if (ansIdx !== null && activeQuestions[qIdx] && activeQuestions[qIdx].options[ansIdx]) {
+                    const selectedOpt = activeQuestions[qIdx].options[ansIdx];
+                    if (selectedOpt.shortTag) {
+                        selectedTags.push(selectedOpt.shortTag);
+                    }
+                    const optScores = selectedOpt.scores;
+                    Object.keys(optScores).forEach(cityId => {
+                        scores[cityId] += optScores[cityId];
+                    });
+                }
+            });
+
+            // 점수 높은 순으로 정렬
+            const sortedCities = Object.keys(scores)
+                .map(cityId => ({ id: cityId, score: scores[cityId] }))
+                .sort((a, b) => b.score - a.score);
+
+            const loadingMessages = [
+                '도보·추위·숙소 허용치와 필수 미식을 대조하고 있어요...',
+                '이번 12월, 두 분의 허용치에 딱 맞는 일본 도시를 찾았어요!'
+            ];
+            const loadingTextEl = document.getElementById('loading-text');
+            loadingTextEl.textContent = loadingMessages[0];
+
+            setTimeout(() => {
+                loadingTextEl.textContent = loadingMessages[1];
+            }, 600);
+
+            setTimeout(() => {
+                renderResult(sortedCities, selectedTags);
+                showScreen('result');
+            }, 1250);
+        }
+
+        /**
+         * 결과 화면 렌더링
+         */
+        function renderResult(sortedCities, selectedTags = []) {
+            const topCity = DESTINATIONS[sortedCities[0].id];
+            const runnerUp = DESTINATIONS[sortedCities[1].id];
+            currentResultCityId = topCity.id;
+
+            // 히어로 영역 세팅 (대표 사진 포함)
+            const heroEl = document.getElementById('result-hero');
+            heroEl.className = `relative px-6 py-10 sm:px-10 sm:py-12 text-white text-center overflow-hidden ${topCity.heroClass}`;
+            const heroImgEl = document.getElementById('result-hero-img');
+            heroImgEl.src = topCity.image;
+            heroImgEl.alt = `${topCity.name} 대표 사진`;
+            heroImgEl.onerror = function() {
+                this.onerror = null;
+                this.src = `https://placehold.co/900x500/334155/FFFFFF?text=${encodeURIComponent(topCity.fallbackText || topCity.enName)}`;
+            };
+
+            document.getElementById('result-svg-icon').innerHTML = topCity.svg;
+            document.getElementById('result-tagline').textContent = topCity.tagline;
+            document.getElementById('result-city-name').textContent = `${topCity.name} (${topCity.enName})`;
+
+            // 태그 렌더링
+            const tagsEl = document.getElementById('result-tags');
+            tagsEl.innerHTML = topCity.tags
+                .map(tag => `<span class="px-3 py-1 rounded-full bg-white/20 backdrop-blur-xs text-xs font-semibold">${tag}</span>`)
+                .join('');
+
+            // 상세 텍스트 세팅
+            document.getElementById('result-description').textContent = topCity.description;
+
+            // 사용자가 선택한 허용치 프로필 태그 렌더링 (직접 테스트 완료 시에만 표시)
+            const profileWrap = document.getElementById('result-user-profile');
+            const profileTagsEl = document.getElementById('result-profile-tags');
+            if (selectedTags && selectedTags.length > 0) {
+                profileWrap.classList.remove('hidden');
+                profileTagsEl.innerHTML = selectedTags
+                    .map(tag => `<span class="px-2.5 py-1 rounded-lg bg-white border border-stone-200 text-xs font-semibold text-slate-700">#${tag}</span>`)
+                    .join('');
+            } else {
+                profileWrap.classList.add('hidden');
+            }
+
+            document.getElementById('result-budget').textContent = topCity.budget;
+            document.getElementById('result-duration').textContent = topCity.duration;
+            document.getElementById('result-flight').textContent = topCity.flight;
+            document.getElementById('result-tip').textContent = topCity.tip;
+
+            // 즐길거리 리스트
+            document.getElementById('result-activities').innerHTML = topCity.activities
+                .map(item => `<li class="flex items-start gap-2"><span class="text-sakura-500 font-bold">•</span><span>${item}</span></li>`)
+                .join('');
+
+            // 먹거리 리스트
+            document.getElementById('result-foods').innerHTML = topCity.foods
+                .map(item => `<li class="flex items-start gap-2"><span class="text-orange-500 font-bold">•</span><span>${item}</span></li>`)
+                .join('');
+
+            // 도시별 매칭률 막대 그래프 계산 (1위 점수를 기준 94~98%로 정규화하여 직관적 시각화)
+            const maxScore = Math.max(sortedCities[0].score, 1);
+            const barsContainer = document.getElementById('result-compatibility-bars');
+            barsContainer.innerHTML = sortedCities.map((item, index) => {
+                const city = DESTINATIONS[item.id];
+                const rawRatio = item.score / maxScore;
+                const percent = index === 0 ? Math.min(98, Math.max(88, Math.round(rawRatio * 96))) : Math.max(25, Math.round(rawRatio * 92));
+                const barColor = index === 0 ? city.badgeColor : 'bg-slate-300';
+
+                return `
+                    <div>
+                        <div class="flex justify-between text-xs font-semibold mb-1">
+                            <span class="${index === 0 ? 'text-slate-900 font-bold' : 'text-slate-600'}">
+                                ${index === 0 ? '🏆 ' : ''}${city.name}
+                            </span>
+                            <span class="${index === 0 ? 'text-sakura-600 font-bold' : 'text-slate-500'}">${percent}%</span>
+                        </div>
+                        <div class="w-full h-2 bg-stone-100 rounded-full overflow-hidden">
+                            <div class="h-full ${barColor} rounded-full transition-all duration-700" style="width: ${percent}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // 차선 추천 여행지 세팅
+            document.getElementById('runner-up-name').textContent = `${runnerUp.name} (${runnerUp.enName})`;
+            document.getElementById('runner-up-desc').textContent = runnerUp.tagline;
+            document.getElementById('runner-up-btn').onclick = () => previewSpecificCity(runnerUp.id);
+        }
+
+        /**
+         * 특정 도시 결과를 바로 열어볼 수 있는 기능 (차선 추천 또는 전체 보기 모달에서 클릭 시)
+         */
+        function previewSpecificCity(cityId) {
+            closeAllDestinationsModal();
+            const otherCities = Object.keys(DESTINATIONS)
+                .filter(id => id !== cityId)
+                .map((id, idx) => ({ id, score: 10 - idx }));
+            const mockSorted = [{ id: cityId, score: 15 }, ...otherCities];
+            renderResult(mockSorted);
+            showScreen('result');
+        }
+
+        /**
+         * 결과 텍스트 클립보드 복사 (document.execCommand('copy') 사용)
+         */
+        function copyResultToClipboard() {
+            try {
+                const city = DESTINATIONS[currentResultCityId];
+                if (!city) return;
+
+                const shareText = `[12월 한정! 우리 커플 맞춤 일본 여행지 테스트]\n` +
+                    `🎄 12월 추천 여행지: ${city.name} (${city.enName})\n` +
+                    `💬 "${city.tagline}"\n` +
+                    `💰 예상 경비: ${city.budget} / 🗓️ 추천 일정: ${city.duration}\n` +
+                    `🏷️ ${city.tags.join(' ')}`;
+
+                const textarea = document.createElement('textarea');
+                textarea.value = shareText;
+                textarea.style.position = 'fixed';
+                textarea.style.opacity = '0';
+                document.body.appendChild(textarea);
+                textarea.focus();
+                textarea.select();
+
+                const successful = document.execCommand('copy');
+                document.body.removeChild(textarea);
+
+                if (successful) {
+                    showToast('결과가 클립보드에 복사되었습니다!');
+                } else {
+                    showToast('복사에 실패했습니다. 다시 시도해 주세요.');
+                }
+            } catch (err) {
+                showToast('복사 중 오류가 발생했습니다.');
+            }
+        }
+
+        /**
+         * 토스트 메시지 표시
+         */
+        function showToast(message) {
+            const toastEl = document.getElementById('toast');
+            const msgEl = document.getElementById('toast-message');
+            msgEl.textContent = message;
+
+            toastEl.classList.remove('opacity-0', 'translate-y-2');
+            toastEl.classList.add('opacity-100', 'translate-y-0');
+
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toastEl.classList.remove('opacity-100', 'translate-y-0');
+                toastEl.classList.add('opacity-0', 'translate-y-2');
+            }, 2500);
+        }
+
+        /**
+         * 전체 여행지 모달 열기 / 닫기
+         */
+        function openAllDestinationsModal() {
+            const modal = document.getElementById('modal-destinations');
+            const listEl = document.getElementById('modal-destinations-list');
+
+            listEl.innerHTML = Object.values(DESTINATIONS).map(city => {
+                const fallbackUrl = `https://placehold.co/600x360/FFE4E6/E11D48?text=${encodeURIComponent(city.fallbackText || city.enName)}`;
+                return `
+                    <button onclick="previewSpecificCity('${city.id}')" class="text-left rounded-2xl border border-stone-200 hover:border-sakura-300 hover:shadow-md transition-all bg-white group overflow-hidden flex flex-col">
+                        <div class="relative w-full h-32 bg-stone-100 overflow-hidden">
+                            <img src="${city.image}" alt="${city.name} 대표 사진" loading="lazy"
+                                onerror="this.onerror=null; this.src='${fallbackUrl}';"
+                                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                            <span class="absolute top-2.5 right-2.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/90 text-slate-700 shadow-xs">${city.budget.split('~')[0].trim()}~</span>
+                        </div>
+                        <div class="p-4 flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="font-extrabold text-base text-slate-900 group-hover:text-sakura-600 transition-colors mb-1">${city.name}</div>
+                                <p class="text-xs text-slate-600 leading-relaxed mb-3">${city.tagline}</p>
+                            </div>
+                            <div class="flex flex-wrap gap-1">
+                                ${city.tags.slice(0, 3).map(t => `<span class="text-[11px] text-slate-500 bg-stone-50 px-2 py-0.5 rounded-md">${t}</span>`).join('')}
+                            </div>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeAllDestinationsModal() {
+            const modal = document.getElementById('modal-destinations');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // 모달 배경 클릭 시 닫기
+        document.getElementById('modal-destinations').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeAllDestinationsModal();
+            }
+        });
+    </script>
+</body>
+</html>
