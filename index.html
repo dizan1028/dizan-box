@@ -144,23 +144,9 @@
 
         <!-- 카드 1: 규슈 지방 (Kyushu) -->
         <div onclick="selectRegion('kyushu')" class="group cursor-pointer bg-white rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-rose-300 transition-all duration-300 overflow-hidden flex flex-col">
-          <!-- 대표 사진 배너 -->
-          <div class="relative h-56 sm:h-64 overflow-hidden bg-slate-200">
-            <img
-              src="https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&w=1000&q=80"
-              alt="규슈 지방 대표 풍경"
-              onerror="this.onerror=null; this.src='https://placehold.co/1000x600/ffe4e6/be123c?text=KYUSHU+REGION';"
-              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-            />
-            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-900/20 to-transparent"></div>
-            <div class="absolute top-4 left-4 flex items-center gap-2">
-              <span class="px-3 py-1 rounded-full bg-rose-500 text-white text-xs font-extrabold shadow-sm">KYUSHU · 규슈 지방</span>
-              <span class="px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-sm text-slate-800 text-xs font-bold">7개 현</span>
-            </div>
-            <div class="absolute bottom-4 left-5 right-5 text-white">
-              <p class="text-xs font-semibold text-rose-200">♨️ 온천 힐링 · 🌋 활화산 대자연 · 🍜 로컬 미식</p>
-              <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-0.5">규슈 지방 (九州)</h2>
-            </div>
+          <!-- 대표 그래픽 배너 (사내망 차단 없는 내장 SVG 일러스트) -->
+          <div id="kyushuIntroGraphic" class="relative h-56 sm:h-64 overflow-hidden bg-slate-900">
+            <!-- JS init()에서 규슈 대표 일러스트 SVG 렌더링 -->
           </div>
 
           <!-- 소개 본문 & 인포그래픽 지표 -->
@@ -215,23 +201,9 @@
 
         <!-- 카드 2: 간사이 지방 (Kansai) -->
         <div onclick="selectRegion('kansai')" class="group cursor-pointer bg-white rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-indigo-300 transition-all duration-300 overflow-hidden flex flex-col">
-          <!-- 대표 사진 배너 -->
-          <div class="relative h-56 sm:h-64 overflow-hidden bg-slate-200">
-            <img
-              src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1000&q=80"
-              alt="간사이 지방 대표 풍경"
-              onerror="this.onerror=null; this.src='https://placehold.co/1000x600/e0e7ff/3730a3?text=KANSAI+REGION';"
-              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-            />
-            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-900/20 to-transparent"></div>
-            <div class="absolute top-4 left-4 flex items-center gap-2">
-              <span class="px-3 py-1 rounded-full bg-indigo-600 text-white text-xs font-extrabold shadow-sm">KANSAI · 간사이 지방</span>
-              <span class="px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-sm text-slate-800 text-xs font-bold">2부 4현</span>
-            </div>
-            <div class="absolute bottom-4 left-5 right-5 text-white">
-              <p class="text-xs font-semibold text-indigo-200">⛩️ 천년 고도 · 🎡 테마파크 & 쇼핑 · 🦌 사슴 공원 & 온천</p>
-              <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-0.5">간사이 지방 (関西)</h2>
-            </div>
+          <!-- 대표 그래픽 배너 (사내망 차단 없는 내장 SVG 일러스트) -->
+          <div id="kansaiIntroGraphic" class="relative h-56 sm:h-64 overflow-hidden bg-slate-900">
+            <!-- JS init()에서 간사이 대표 일러스트 SVG 렌더링 -->
           </div>
 
           <!-- 소개 본문 & 인포그래픽 지표 -->
@@ -1696,27 +1668,14 @@
      * 초기 실행
      */
     function init() {
+      renderRegionIntroGraphics();
       updateSavedBadge();
       updateHeaderNavState();
       setupKeyboardAccessibility();
     }
 
     /**
-     * SVG 폴리곤 키보드 접근성 지원
-     */
-    function setupKeyboardAccessibility() {
-      document.querySelectorAll('.pref-group').forEach(el => {
-        el.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            openPrefecture(el.dataset.pref);
-          }
-        });
-      });
-    }
-
-    /**
-     * 상단 헤더 내비게이션 활성 상태 갱신
+     * 현재 화면(intro / map / detail) 및 선택 지방에 맞춰 상단 네비게이션 탭 스타일 동기화
      */
     function updateHeaderNavState() {
       const navIntro = document.getElementById('navIntroBtn');
@@ -1727,16 +1686,241 @@
       const activeClass = 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-white text-slate-900 shadow-sm';
       const inactiveClass = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all';
 
-      navIntro.className = currentScreen === 'intro' ? activeClass : inactiveClass;
-      navKyushu.className = (currentScreen !== 'intro' && currentRegion === 'kyushu') ? activeClass : inactiveClass;
-      navKansai.className = (currentScreen !== 'intro' && currentRegion === 'kansai') ? activeClass : inactiveClass;
+      if (navIntro && navKyushu && navKansai) {
+        navIntro.className = currentScreen === 'intro' ? activeClass : inactiveClass;
+        navKyushu.className = (currentScreen !== 'intro' && currentRegion === 'kyushu') ? activeClass : inactiveClass;
+        navKansai.className = (currentScreen !== 'intro' && currentRegion === 'kansai') ? activeClass : inactiveClass;
+      }
 
-      if (currentScreen === 'intro') {
-        mobileHomeBtn.classList.add('hidden');
-        mobileHomeBtn.classList.remove('inline-flex');
-      } else {
-        mobileHomeBtn.classList.remove('hidden');
-        mobileHomeBtn.classList.add('inline-flex');
+      if (mobileHomeBtn) {
+        if (currentScreen === 'intro') {
+          mobileHomeBtn.classList.add('hidden');
+          mobileHomeBtn.classList.remove('inline-flex');
+        } else {
+          mobileHomeBtn.classList.remove('hidden');
+          mobileHomeBtn.classList.add('inline-flex');
+        }
+      }
+    }
+
+    /**
+     * 지도 폴리곤 키보드(Enter / Space) 접근성 이벤트 바인딩
+     */
+    function setupKeyboardAccessibility() {
+      document.querySelectorAll('.pref-group').forEach(group => {
+        group.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            const prefId = group.dataset.pref;
+            if (prefId) openPrefecture(prefId);
+          }
+        });
+      });
+    }
+
+    /**
+     * 외부 이미지 차단 환경(사내망) 완벽 대응용 내장 SVG 일러스트 생성기
+     * 카테고리/테마별로 각기 다른 벡터 풍경 그래픽과 감성 컬러 그라데이션을 생성합니다.
+     */
+    function getSceneIllustrationSVG(sceneType, title = '', subtitle = '') {
+      const scenes = {
+        kyushu: {
+          bg1: '#be123c', bg2: '#fb7185', bg3: '#fef3c7',
+          art: `
+            <circle cx="480" cy="70" r="38" fill="#fde047" opacity="0.85"/>
+            <path d="M0,260 L150,110 L290,260 Z" fill="#881337" opacity="0.65"/>
+            <path d="M160,260 L340,85 L520,260 Z" fill="#4c0519" opacity="0.85"/>
+            <path d="M312,112 L340,85 L368,112 L352,120 L340,110 L328,120 Z" fill="#ffffff" opacity="0.9"/>
+            <path d="M335,78 Q325,52 345,35 Q362,20 350,4" stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.7"/>
+            <path d="M352,78 Q365,55 348,38" stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.5"/>
+            <ellipse cx="140" cy="225" rx="68" ry="18" fill="#38bdf8" opacity="0.85"/>
+            <path d="M115,212 Q110,192 122,180 M140,210 Q135,188 148,175 M165,212 Q160,192 172,180" stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.8"/>
+          `
+        },
+        kansai: {
+          bg1: '#312e81', bg2: '#6366f1', bg3: '#fbcfe8',
+          art: `
+            <circle cx="475" cy="75" r="36" fill="#fef08a" opacity="0.8"/>
+            <path d="M0,260 Q180,195 360,235 T600,215 L600,260 Z" fill="#1e1b4b" opacity="0.7"/>
+            <g transform="translate(150, 75)">
+              <path d="M-15,15 Q75,-5 165,15 L155,28 Q75,12 -5,28 Z" fill="#ef4444"/>
+              <rect x="5" y="42" width="140" height="12" rx="3" fill="#dc2626"/>
+              <rect x="22" y="24" width="14" height="150" fill="#b91c1c"/>
+              <rect x="114" y="24" width="14" height="150" fill="#b91c1c"/>
+              <rect x="68" y="24" width="14" height="22" fill="#b91c1c"/>
+            </g>
+            <g transform="translate(390, 95)" fill="#1e1b4b">
+              <polygon points="45,0 10,30 80,30"/>
+              <rect x="22" y="30" width="46" height="22"/>
+              <polygon points="45,42 4,72 86,72"/>
+              <rect x="18" y="72" width="54" height="26"/>
+              <polygon points="45,86 0,118 90,118"/>
+              <rect x="14" y="118" width="62" height="45"/>
+            </g>
+          `
+        },
+        shrine: {
+          bg1: '#991b1b', bg2: '#f97316', bg3: '#fef08a',
+          art: `
+            <circle cx="300" cy="110" r="65" fill="#fef08a" opacity="0.45"/>
+            <g transform="translate(215, 55)">
+              <path d="M-20,14 Q85,-8 190,14 L180,28 Q85,10 -10,28 Z" fill="#dc2626"/>
+              <rect x="5" y="42" width="160" height="13" rx="3" fill="#b91c1c"/>
+              <rect x="24" y="24" width="16" height="165" fill="#991b1b"/>
+              <rect x="130" y="24" width="16" height="165" fill="#991b1b"/>
+              <rect x="78" y="24" width="14" height="22" fill="#991b1b"/>
+            </g>
+            <path d="M0,235 Q300,210 600,235 L600,260 L0,260 Z" fill="#450a0a" opacity="0.6"/>
+          `
+        },
+        onsen: {
+          bg1: '#065f46', bg2: '#10b981', bg3: '#a7f3d0',
+          art: `
+            <path d="M0,190 Q160,120 340,175 T600,140 L600,260 L0,260 Z" fill="#064e3b" opacity="0.65"/>
+            <ellipse cx="300" cy="205" rx="170" ry="34" fill="#38bdf8" opacity="0.85"/>
+            <ellipse cx="300" cy="205" rx="140" ry="22" fill="#7dd3fc" opacity="0.7"/>
+            <path d="M235,180 Q220,145 242,120 Q260,95 245,70" stroke="#ffffff" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.8"/>
+            <path d="M300,175 Q285,135 308,110 Q328,85 310,55" stroke="#ffffff" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.85"/>
+            <path d="M365,180 Q350,145 372,120 Q390,95 375,70" stroke="#ffffff" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.8"/>
+          `
+        },
+        volcano: {
+          bg1: '#0369a1', bg2: '#38bdf8', bg3: '#bae6fd',
+          art: `
+            <circle cx="110" cy="70" r="32" fill="#fef08a" opacity="0.85"/>
+            <path d="M80,260 L265,85 L335,85 L520,260 Z" fill="#1e293b"/>
+            <path d="M265,85 L335,85 L355,115 L320,108 L300,120 L280,106 L245,115 Z" fill="#f8fafc" opacity="0.85"/>
+            <path d="M295,78 Q275,45 305,25 Q335,10 315,-10" stroke="#ffffff" stroke-width="8" fill="none" stroke-linecap="round" opacity="0.75"/>
+            <path d="M0,225 Q150,212 300,225 T600,225 L600,260 L0,260 Z" fill="#0284c7" opacity="0.9"/>
+          `
+        },
+        castle: {
+          bg1: '#4c1d95', bg2: '#8b5cf6', bg3: '#ddd6fe',
+          art: `
+            <circle cx="485" cy="72" r="34" fill="#fef9c3" opacity="0.8"/>
+            <path d="M120,260 L165,195 L435,195 L480,260 Z" fill="#475569"/>
+            <g transform="translate(220, 45)">
+              <polygon points="80,0 32,34 128,34" fill="#1e293b"/>
+              <rect x="44" y="34" width="72" height="26" fill="#f8fafc"/>
+              <polygon points="80,48 18,84 142,84" fill="#1e293b"/>
+              <rect x="34" y="84" width="92" height="30" fill="#f8fafc"/>
+              <polygon points="80,98 4,136 156,136" fill="#1e293b"/>
+              <rect x="24" y="136" width="112" height="35" fill="#f8fafc"/>
+            </g>
+          `
+        },
+        city: {
+          bg1: '#0f172a', bg2: '#334155', bg3: '#f43f5e',
+          art: `
+            <rect x="55" y="85" width="58" height="175" rx="4" fill="#1e293b"/>
+            <rect x="130" y="50" width="72" height="210" rx="4" fill="#0f172a"/>
+            <rect x="220" y="95" width="64" height="165" rx="4" fill="#1e293b"/>
+            <rect x="305" y="40" width="78" height="220" rx="4" fill="#0f172a"/>
+            <rect x="400" y="75" width="66" height="185" rx="4" fill="#1e293b"/>
+            <rect x="485" y="105" width="60" height="155" rx="4" fill="#0f172a"/>
+            <rect x="145" y="70" width="12" height="12" fill="#fde047"/>
+            <rect x="172" y="70" width="12" height="12" fill="#38bdf8"/>
+            <rect x="145" y="96" width="12" height="12" fill="#fb7185"/>
+            <rect x="322" y="65" width="14" height="14" fill="#fde047"/>
+            <rect x="350" y="65" width="14" height="14" fill="#fde047"/>
+            <rect x="322" y="95" width="14" height="14" fill="#38bdf8"/>
+            <rect x="416" y="95" width="12" height="12" fill="#fb7185"/>
+            <path d="M0,228 Q300,218 600,228 L600,260 L0,260 Z" fill="#e11d48" opacity="0.35"/>
+          `
+        },
+        ocean: {
+          bg1: '#0284c7', bg2: '#06b6d4', bg3: '#fef3c7',
+          art: `
+            <circle cx="460" cy="72" r="36" fill="#fde047" opacity="0.9"/>
+            <path d="M0,165 Q150,145 300,165 T600,165 L600,260 L0,260 Z" fill="#0369a1" opacity="0.75"/>
+            <path d="M0,200 Q150,185 300,200 T600,200 L600,260 L0,260 Z" fill="#38bdf8" opacity="0.8"/>
+            <path d="M0,232 Q250,215 600,238 L600,260 L0,260 Z" fill="#fde68a"/>
+          `
+        },
+        nature: {
+          bg1: '#14532d', bg2: '#16a34a', bg3: '#bbf7d0',
+          art: `
+            <path d="M0,260 L120,90 L240,260 Z" fill="#166534" opacity="0.8"/>
+            <path d="M360,260 L490,80 L600,260 Z" fill="#166534" opacity="0.8"/>
+            <path d="M265,65 L335,65 L350,220 L250,220 Z" fill="#bae6fd" opacity="0.9"/>
+            <path d="M285,65 L285,215 M305,65 L305,215 M322,65 L322,215" stroke="#ffffff" stroke-width="3" opacity="0.75"/>
+            <ellipse cx="300" cy="228" rx="180" ry="26" fill="#0284c7" opacity="0.85"/>
+          `
+        }
+      };
+
+      const s = scenes[sceneType] || scenes.nature;
+      const uid = 'grad_' + Math.random().toString(36).slice(2, 9);
+
+      return `
+        <svg viewBox="0 0 600 260" preserveAspectRatio="xMidYMid slice" class="w-full h-full block">
+          <defs>
+            <linearGradient id="${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${s.bg1}"/>
+              <stop offset="58%" stop-color="${s.bg2}"/>
+              <stop offset="100%" stop-color="${s.bg3}"/>
+            </linearGradient>
+          </defs>
+          <rect width="600" height="260" fill="url(#${uid})"/>
+          ${s.art}
+        </svg>
+      `;
+    }
+
+    /**
+     * 명소 카테고리 및 ID에 따라 적절한 일러스트 테마 자동 매핑
+     */
+    function detectSceneType(id, category = '') {
+      if (id === 'kyushu' || id === 'kansai') return id;
+      const text = (id + ' ' + category).toLowerCase();
+      if (text.includes('온천') || text.includes('힐링')) return 'onsen';
+      if (text.includes('화산') || text.includes('페리')) return 'volcano';
+      if (text.includes('신사') || text.includes('사찰') || text.includes('도리이')) return 'shrine';
+      if (text.includes('성곽') || text.includes('국보') || text.includes('정원')) return 'castle';
+      if (text.includes('야경') || text.includes('쇼핑') || text.includes('미식') || text.includes('테마파크') || text.includes('근대')) return 'city';
+      if (text.includes('해변') || text.includes('해안') || text.includes('항구') || text.includes('호수')) return 'ocean';
+      return 'nature';
+    }
+
+    /**
+     * 첫 화면(규슈 vs 간사이 비교 카드)의 대표 그래픽 배너 렌더링
+     */
+    function renderRegionIntroGraphics() {
+      const kyushuEl = document.getElementById('kyushuIntroGraphic');
+      const kansaiEl = document.getElementById('kansaiIntroGraphic');
+
+      if (kyushuEl) {
+        kyushuEl.innerHTML = `
+          <div class="w-full h-full group-hover:scale-105 transition-transform duration-500">
+            ${getSceneIllustrationSVG('kyushu')}
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-900/20 to-transparent"></div>
+          <div class="absolute top-4 left-4 flex items-center gap-2">
+            <span class="px-3 py-1 rounded-full bg-rose-500 text-white text-xs font-extrabold shadow-sm">KYUSHU · 규슈 지방</span>
+            <span class="px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-sm text-slate-800 text-xs font-bold">7개 현</span>
+          </div>
+          <div class="absolute bottom-4 left-5 right-5 text-white">
+            <p class="text-xs font-semibold text-rose-200">♨️ 온천 힐링 · 🌋 활화산 대자연 · 🍜 로컬 미식</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-0.5">규슈 지방 (九州)</h2>
+          </div>
+        `;
+      }
+
+      if (kansaiEl) {
+        kansaiEl.innerHTML = `
+          <div class="w-full h-full group-hover:scale-105 transition-transform duration-500">
+            ${getSceneIllustrationSVG('kansai')}
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-900/20 to-transparent"></div>
+          <div class="absolute top-4 left-4 flex items-center gap-2">
+            <span class="px-3 py-1 rounded-full bg-indigo-600 text-white text-xs font-extrabold shadow-sm">KANSAI · 간사이 지방</span>
+            <span class="px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-sm text-slate-800 text-xs font-bold">2부 4현</span>
+          </div>
+          <div class="absolute bottom-4 left-5 right-5 text-white">
+            <p class="text-xs font-semibold text-indigo-200">⛩️ 천년 고도 · 🎡 테마파크 & 쇼핑 · 🦌 사슴 공원 & 온천</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-0.5">간사이 지방 (関西)</h2>
+          </div>
+        `;
       }
     }
 
@@ -1864,16 +2048,14 @@
     function renderPreviewCard(prefId) {
       const p = PREFECTURE_DATA[prefId];
       const container = document.getElementById('previewCard');
+      const heroScene = detectSceneType(p.id, p.tags.join(' '));
       container.innerHTML = `
-        <!-- 대표 사진 배너 -->
-        <div class="relative h-44 sm:h-48 w-full bg-slate-200 overflow-hidden">
-          <img
-            src="${p.heroImg}"
-            alt="${p.name} 대표 사진"
-            onerror="this.onerror=null; this.src='https://placehold.co/800x450/e2e8f0/334155?text=${encodeURIComponent(p.enName)}';"
-            class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-          />
-          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-900/20 to-transparent"></div>
+        <!-- 대표 그래픽 배너 (사내망 완벽 호환 내장 SVG) -->
+        <div class="relative h-44 sm:h-48 w-full bg-slate-900 overflow-hidden">
+          <div class="w-full h-full transition-transform duration-500 hover:scale-105">
+            ${getSceneIllustrationSVG(heroScene)}
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-900/20 to-transparent"></div>
           <div class="absolute top-3 left-3 flex items-center gap-1.5">
             <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold text-white ${p.accentBg} shadow-sm">${p.region}</span>
             <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/90 text-slate-800">${p.jpName}</span>
@@ -1932,12 +2114,9 @@
             class="w-full flex items-center justify-between gap-3 p-2.5 rounded-2xl border border-slate-100 hover:border-slate-300 hover:bg-slate-50/80 transition-all text-left group ${matches ? '' : 'opacity-40'}"
           >
             <div class="flex items-center gap-3 min-w-0">
-              <img
-                src="${p.heroImg}"
-                alt="${p.shortName}"
-                onerror="this.onerror=null; this.src='https://placehold.co/120x120/e2e8f0/334155?text=${encodeURIComponent(p.enName)}';"
-                class="w-11 h-11 rounded-xl object-cover shrink-0 border border-slate-200/70"
-              />
+              <div class="w-11 h-11 rounded-xl shrink-0 border border-slate-200/70 flex items-center justify-center text-xl shadow-xs" style="background-color: ${p.hex}22;">
+                ${p.emoji}
+              </div>
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5">
                   <span class="w-2 h-2 rounded-full shrink-0" style="background-color: ${p.hex};"></span>
@@ -2019,9 +2198,10 @@
     function renderDetailContent(prefId) {
       const p = PREFECTURE_DATA[prefId];
       const container = document.getElementById('detailContent');
+      const heroScene = detectSceneType(p.id, p.tags.join(' '));
 
       container.innerHTML = `
-        <!-- 1. 상단 히어로 인포그래픽 배너 (대표 사진 포함) -->
+        <!-- 1. 상단 히어로 인포그래픽 배너 (내장 SVG 일러스트 포함) -->
         <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden mb-6">
           <div class="grid grid-cols-1 lg:grid-cols-12">
             <!-- 좌측 텍스트 & 지표 -->
@@ -2061,53 +2241,53 @@
               </div>
             </div>
 
-            <!-- 우측 대표 풍경 사진 -->
-            <div class="lg:col-span-5 relative min-h-[240px] sm:min-h-[300px] bg-slate-200">
-              <img
-                src="${p.heroImg}"
-                alt="${p.name} 대표 풍경"
-                onerror="this.onerror=null; this.src='https://placehold.co/900x700/e2e8f0/334155?text=${encodeURIComponent(p.enName)}';"
-                class="w-full h-full object-cover"
-              />
-              <div class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-slate-900/70 backdrop-blur-sm text-white text-[11px] font-semibold">
-                📸 ${p.name} 대표 풍경
+            <!-- 우측 대표 풍경 그래픽 -->
+            <div class="lg:col-span-5 relative min-h-[240px] sm:min-h-[300px] bg-slate-900 overflow-hidden">
+              <div class="w-full h-full">
+                ${getSceneIllustrationSVG(heroScene)}
+              </div>
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>
+              <div class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-slate-900/75 backdrop-blur-sm text-white text-[11px] font-semibold">
+                🎨 ${p.name} 테마 그래픽
               </div>
             </div>
           </div>
         </div>
 
-        <!-- 2. 대표 관광명소 TOP 4 (각 명소 대표 사진 + 관심 담기 기능) -->
+        <!-- 2. 대표 관광명소 TOP 4 (각 명소 테마 일러스트 + 관심 담기 기능) -->
         <div class="mb-6">
           <div class="flex items-center justify-between mb-4">
             <div>
               <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">필수 방문 관광명소 TOP 4</h2>
-              <p class="text-xs text-slate-500 mt-0.5">실제 풍경 사진을 참고해 마음에 드는 장소를 '관심 담기'로 저장해 보세요.</p>
+              <p class="text-xs text-slate-500 mt-0.5">핵심 특징과 팁을 참고해 마음에 드는 장소를 '관심 담기'로 저장해 보세요.</p>
             </div>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
             ${p.spots.map((spot, idx) => {
               const isSaved = savedSpotIds.includes(spot.id);
+              const spotScene = detectSceneType(spot.id, spot.category + ' ' + spot.name);
               return `
                 <div class="bg-white rounded-3xl border border-slate-200/80 overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
                   <div>
-                    <!-- 명소 대표 사진 -->
-                    <div class="relative h-48 sm:h-52 w-full bg-slate-200 overflow-hidden">
-                      <img
-                        src="${spot.img}"
-                        alt="${spot.name}"
-                        onerror="this.onerror=null; this.src='https://placehold.co/700x420/e2e8f0/334155?text=${encodeURIComponent(spot.name)}';"
-                        class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
-                      />
+                    <!-- 명소 테마 그래픽 -->
+                    <div class="relative h-44 sm:h-48 w-full bg-slate-900 overflow-hidden">
+                      <div class="w-full h-full hover:scale-105 transition-transform duration-500">
+                        ${getSceneIllustrationSVG(spotScene)}
+                      </div>
+                      <div class="absolute inset-0 bg-gradient-to-t from-slate-950/65 via-transparent to-transparent"></div>
                       <div class="absolute top-3 left-3 flex items-center gap-1.5">
                         <span class="w-7 h-7 rounded-xl bg-slate-900/85 text-white font-extrabold text-xs flex items-center justify-center shadow-sm">0${idx + 1}</span>
-                        <span class="px-2.5 py-1 rounded-xl bg-white/90 backdrop-blur-sm text-slate-800 text-[11px] font-bold shadow-sm">${spot.category}</span>
+                        <span class="px-2.5 py-1 rounded-xl bg-white/95 text-slate-800 text-[11px] font-bold shadow-sm">${spot.category}</span>
+                      </div>
+                      <div class="absolute bottom-3 left-4 right-4 text-white">
+                        <span class="text-xs font-bold text-white/90">${p.emoji} ${p.shortName} 대표 명소</span>
                       </div>
                       <button onclick="toggleSaveSpot('${spot.id}', '${p.id}')"
                         class="absolute top-3 right-3 inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold shadow-sm transition-all ${
                           isSaved
                             ? 'bg-amber-400 text-slate-900'
-                            : 'bg-white/90 backdrop-blur-sm text-slate-700 hover:bg-white'
+                            : 'bg-white/95 text-slate-700 hover:bg-white'
                         }">
                         <svg class="w-3.5 h-3.5" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                           <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
@@ -2265,12 +2445,9 @@
       container.innerHTML = items.map(({ pref, spot }) => `
         <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-200/70">
           <div class="flex items-center gap-3 min-w-0">
-            <img
-              src="${spot.img}"
-              alt="${spot.name}"
-              onerror="this.onerror=null; this.src='https://placehold.co/100x100/e2e8f0/334155?text=SPOT';"
-              class="w-12 h-12 rounded-xl object-cover shrink-0"
-            />
+            <div class="w-11 h-11 rounded-xl shrink-0 flex items-center justify-center text-xl border border-slate-200/70" style="background-color: ${pref.hex}22;">
+              ${pref.emoji}
+            </div>
             <div class="min-w-0">
               <div class="flex items-center gap-1.5 flex-wrap">
                 <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold text-white ${pref.accentBg}">${pref.region.split('·')[0].trim()} · ${pref.shortName}</span>
